@@ -1,155 +1,2926 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meu plano de corrida</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Barlow:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#FBFAF1;--card:#fff;--ink:#26300F;--mut:#5B6733;--line:#DDE0BF;--w:#C9CE94;--l:#747E3A;--f:#3F4725;--btn:#3F4725;--btnt:#FBFAF1;--ok:#55701F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D230D;--card:#29311A;--ink:#F1F2DC;--mut:#B4BC8A;--line:#424B25;--w:#6F7A3B;--l:#A9B35C;--f:#E3E8A8;--btn:#B5BB69;--btnt:#1D230D;--ok:#A9C25A}}
-:root[data-theme="dark"]{--bg:#1D230D;--card:#29311A;--ink:#F1F2DC;--mut:#B4BC8A;--line:#424B25;--w:#6F7A3B;--l:#A9B35C;--f:#E3E8A8;--btn:#B5BB69;--btnt:#1D230D;--ok:#A9C25A}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
-.w{max-width:560px;margin:0 auto;padding:16px 14px 110px}
-h1{font:700 30px/1.1 Fraunces,Georgia,serif;margin:6px 0 2px}
-h2{font:700 22px/1.15 Fraunces,Georgia,serif;margin:18px 0 8px}
-.sub{color:var(--mut);margin:0 0 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-.card h3{font:700 20px/1.2 Fraunces,Georgia,serif;margin:2px 0 4px}
-.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
-.meta{color:var(--mut);font-size:14px;margin:2px 0 8px}
-.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:10px 0}
-.bar i{display:block;height:100%}.bar .w{background:var(--w)}.bar .l{background:var(--l)}.bar .f{background:var(--f)}
-.bar .w,.bar .l,.bar .f{max-width:none;padding:0;margin:0}
-.btn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--btn);color:var(--btnt);font:600 17px Barlow,sans-serif;cursor:pointer;margin:8px 0}
-.btn.s{background:none;color:var(--ink);border:1px solid var(--line)}
-.btn.sm{display:inline-block;width:auto;min-height:44px;padding:0 16px;font-size:15px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.strip{display:flex;gap:6px;margin:6px 0}
-.dc{flex:1;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 0;font-size:13px;color:var(--mut)}
-.dc b{display:block;font-size:17px;color:var(--ink)}
-.dc.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.dc.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.dc.ok b{color:#fff}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
-.chip{flex:0 0 auto;min-width:46px;min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:700 16px Barlow,sans-serif;cursor:pointer}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.fin:not(.on){border-color:var(--ok);color:var(--ok)}
-.step{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.dot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}.dot.w{background:var(--w)}.dot.l{background:var(--l)}.dot.f{background:var(--f)}
-.step .t{flex:1}.step small{color:var(--mut);display:block}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-.tabs button{flex:1;min-height:58px;border:0;background:none;color:var(--mut);font:600 14px Barlow,sans-serif;cursor:pointer}
-.tabs button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
-.big{font:700 72px/1 Fraunces,Georgia,serif;text-align:center;margin:18px 0 4px}
-.cen{text-align:center}.cue{font:700 26px/1.2 Fraunces,Georgia,serif;text-align:center}
-.pr{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:14px 0}.pr i{display:block;height:100%;background:var(--ok)}
-input[type=date],textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-.rp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.rp button{min-height:56px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:600 13px Barlow,sans-serif;cursor:pointer}.rp button.on{background:var(--ink);color:var(--bg)}
-.stat{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}
-details summary{cursor:pointer;color:var(--mut);padding:8px 0;min-height:44px}
-button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--l);outline-offset:2px}
-.note{font-size:13px;color:var(--mut)}
-</style></head><body><div class="w"><div id="app"></div></div><nav class="tabs" id="nav" aria-label="Menu"></nav>
-<script>
-const $=s=>document.querySelector(s),LS='run1';
-let S={st:'',done:{},vz:1};try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const dt=s=>new Date(s+'T00:00:00'),addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const L=(a,b,n)=>({k:'cl',a,b,n}),T=(a,n)=>({k:'cl',a,b:2,n,h:1}),F=m=>({k:'fa',m}),G=(a,n)=>({k:'pg',a,n}),B=(a,b)=>({k:'bl',a,b}),C=c=>({k:'co',c});
-const PLAN=[[L(2,1,8),T(1,6),L(2,2,5)],[L(3,1,7),F(20),L(2,2,5)],[L(4,1,6),T(2,5),L(3,2,4)],[L(3,1,5),F(15),L(2,2,4)],[L(5,1,5),T(2,5),L(4,2,4)],[L(6,1,5),F(25),L(5,2,3)],[L(8,1,4),T(3,4),L(6,2,3)],[L(6,1,4),F(20),L(4,2,3)],[L(10,1,3),G(4,3),L(8,2,3)],[B(15,15),T(3,5),L(12,2,2)],[C(25),F(30),C(15)],[C(30),T(2,4),C(20)]];
-const SLOT=['Corrida longa','','Corrida leve'],DAYS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],WD=[0,2,4];
-function build(x,slot){
- let st=[],ds,ti=SLOT[slot];
- if(x.k==='cl'){for(let i=0;i<x.n;i++){st.push({t:x.h?'f':'l',m:x.a});if(i<x.n-1)st.push({t:'w',m:x.b})}ds=(x.h?'Corra mais forte por ':'Corra ')+x.a+' min'+(x.h?'':' em ritmo leve')+' e caminhe '+x.b+' min. Repita '+x.n+' vezes.';if(slot===1)ti='Corrida com tiros'}
- else if(x.k==='fa'){let r=x.m;while(r>=4){st.push({t:'l',m:3},{t:'f',m:1});r-=4}if(r>0)st.push({t:'l',m:r});ds='Durante '+x.m+' min, alterne 3 min de corrida leve com 1 min um pouco mais forte.';ti='Mudança de ritmo'}
- else if(x.k==='pg'){const X=['bem leve','um pouco mais rápido','ainda um pouco mais rápido, sem ficar ofegante'];for(let i=0;i<x.n;i++){st.push({t:i===x.n-1?'f':'l',m:x.a,x:X[i]});if(i<x.n-1)st.push({t:'w',m:2})}ds=x.n+' blocos de '+x.a+' min correndo, com 2 min de caminhada entre eles. Cada bloco um pouco mais rápido que o anterior.';ti='Progressivo'}
- else if(x.k==='bl'){st.push({t:'l',m:x.a},{t:'w',m:1},{t:'l',m:x.b});ds='Corra '+x.a+' min, caminhe 1 min e corra mais '+x.b+' min, tudo em ritmo leve.'}
- else{st.push({t:'l',m:x.c});ds='Corra '+x.c+' min direto, em ritmo leve.'}
- st=[{t:'w',m:5,x:'aquecimento'},...st,{t:'w',m:5,x:'desaquecimento'}];
- const tot=st.reduce((a,s)=>a+s.m,0),run=st.filter(s=>s.t!=='w').reduce((a,s)=>a+s.m,0);
- return{ti,ds,st,tot,run}
-}
-const WK=PLAN.map(w=>w.map((x,i)=>build(x,i)));
-const lab=s=>s.t==='w'?(s.x==='aquecimento'?'Caminhe rápido (aquecimento)':s.x==='desaquecimento'?'Caminhe devagar (desaquecimento)':'Caminhe para recuperar'):s.t==='l'?'Corra em ritmo leve'+(s.x?' — '+s.x:''):'Corra um pouco mais forte';
-const hint=s=>s.t==='w'?'Na esteira, de partida: 5,5 a 6 km/h':s.t==='l'?'Esforço 4 de 10: dá para conversar. Esteira: 7,5 a 8 km/h':'Esforço 6 de 10: poucas palavras por vez. Esteira: 8,5 a 9 km/h';
-const bar=w=>'<div class="bar">'+w.st.map(s=>'<i class="'+s.t+'" style="flex:'+s.m+'"></i>').join('')+'</div>';
-const today=()=>iso(new Date());
-function pos(){if(!S.st)return null;const d=Math.round((dt(today())-dt(S.st))/864e5);return{d,w:Math.floor(d/7)+1,i:d%7}}
-const id=(w,i)=>w+'-'+i,when=(w,i)=>addD(dt(S.st),(w-1)*7+WD[i]),fd=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});
-let V='h',wsel=1,sel=null,Gs=null,rpe=0,msg='';
-function wcard(w,i,big){
- const x=WK[w-1][i],dn=S.done[id(w,i)];
- return`<div class="card"><span class="tag">${S.st?fd(when(w,i)):DAYS[WD[i]]} · semana ${w}</span><h3>${x.ti}</h3><div class="meta">${x.tot} min no total · ${x.run} min correndo${dn?' · feito':''}</div>${bar(x)}<div>${x.ds}</div><button class="btn ${big?'':'s'}" data-o="${w},${i}">${big?(dn?'Ver treino':'Ver treino e iniciar'):'Abrir'}</button></div>`}
-function hoje(){
- const p=pos();
- if(!S.st){const m=new Date();m.setDate(m.getDate()+((8-m.getDay())%7||7));return`<h1>Meu plano de corrida</h1><p class="sub">12 semanas até 30 minutos correndo direto.</p><div class="card"><h3>Quando você começa?</h3><p class="meta">Escolha a segunda-feira da semana 1.</p><input type="date" id="sd" value="${iso(m)}" aria-label="Data de início"><button class="btn" data-sd>Começar o plano</button></div>`}
- if(p.d<0){return`<h1>Falta pouco</h1><p class="sub">Seu plano começa em ${-p.d} ${p.d===-1?'dia':'dias'}, na ${fd(dt(S.st))}.</p>${wcard(1,0,1)}`}
- if(p.w>12)return`<h1>Plano concluído</h1><p class="sub">Você terminou as 12 semanas. Veja a aba Progresso.</p>`;
- const w=p.w,k=WD.indexOf(p.i);
- const strip=DAYS.map((n,j)=>{const si=WD.indexOf(j),ok=si>=0&&S.done[id(w,si)];return`<div class="dc ${j===p.i?'on':''} ${ok?'ok':''}">${n.slice(0,3)}<b>${si>=0?(ok?'✓':'●'):'·'}</b></div>`}).join('');
- let nx=null;for(let j=0;j<3;j++)if(!S.done[id(w,j)]&&WD[j]>=p.i){nx=j;break}
- let c='';
- if(k>=0&&!S.done[id(w,k)])c=wcard(w,k,1);
- else if(k>=0)c=`<div class="card"><h3>Treino de hoje concluído</h3><p class="meta">Bom trabalho! Descanse e hidrate.</p></div>`+(nx!==null?wcard(w,nx,0):'');
- else c=`<div class="card"><h3>Hoje é dia sem corrida</h3><p class="meta">Descanse ou faça seu funcional.</p></div>`+(nx!==null?wcard(w,nx,1):'');
- return`<h1>Semana ${w} de 12</h1><p class="sub">${fd(new Date())}</p><div class="strip">${strip}</div>${c}`}
-function plano(){
- const chips=WK.map((_,j)=>{const w=j+1,n=[0,1,2].filter(i=>S.done[id(w,i)]).length;return`<button class="chip ${w===wsel?'on':''} ${n===3?'fin':''}" data-ws="${w}" aria-label="Semana ${w}">${w}</button>`}).join('');
- return`<h1>Plano de 12 semanas</h1><div class="chips">${chips}</div><h2>Semana ${wsel}${[4,8].includes(wsel)?' · semana leve':''}</h2>`+[0,1,2].map(i=>wcard(wsel,i,0)).join('')}
-function detalhe(){
- const[w,i]=sel,x=WK[w-1][i],dn=S.done[id(w,i)];
- return`<button class="btn s sm" data-bk>‹ Voltar</button><h1>${x.ti}</h1><p class="sub">Semana ${w} · ${DAYS[WD[i]]} · ${x.tot} min no total</p>${bar(x)}<div class="card">${x.ds}<div class="note">Caminhada de aquecimento e desaquecimento de 5 min cada, já incluída.</div></div>${dn?`<div class="card"><b>Feito em ${fd(dt(dn.d))}</b><div class="meta">${dn.rpe?'Esforço: '+['','muito fácil','fácil','ok','difícil','muito difícil'][dn.rpe]:''}${dn.note?' · '+esc(dn.note):''}</div><button class="btn s" data-un>Desfazer</button></div>`:`<button class="btn" data-go>Iniciar treino guiado</button><button class="btn s" data-mk>Marcar como feito</button>`}<details><summary>Ver todos os passos (${x.st.length})</summary>${x.st.map((s,j)=>`<div class="step"><span class="dot ${s.t}"></span><div class="t">${lab(s)}<small>${hint(s)}</small></div><b>${s.m} min</b></div>`).join('')}</details>`}
-function guiado(){
- return`<div class="cen"><span class="tag" id="gp"></span></div><div class="big" id="gt"></div><div class="cue" id="gc"></div><div class="pr"><i id="gb" style="width:0"></i></div><p class="cen meta" id="gn"></p><button class="btn" data-pz id="gz">Pausar</button><div class="row"><button class="btn s sm" data-sk>Pular passo</button><button class="btn s sm" data-fn>Encerrar</button></div><label class="row note"><input type="checkbox" data-vz ${S.vz?'checked':''}> Avisos por voz</label>`}
-function fim(){
- const[w,i]=sel,x=WK[w-1][i];
- return`<h1>Treino concluído</h1><p class="sub">${x.ti} · semana ${w}</p><div class="card"><b>Como foi o esforço?</b><div class="rp">${['Muito fácil','Fácil','Ok','Difícil','Muito difícil'].map((n,j)=>`<button data-rp="${j+1}" class="${rpe===j+1?'on':''}">${n}</button>`).join('')}</div><textarea id="nt" rows="3" placeholder="Anotação (opcional): como se sentiu, dores, clima"></textarea></div><button class="btn" data-sv>Salvar</button>`}
-function prog(){
- const ks=Object.keys(S.done),mi=ks.reduce((a,k)=>{const[w,i]=k.split('-');return a+WK[w-1][i].run},0);
- const logs=ks.sort((a,b)=>S.done[b].d<S.done[a].d?-1:1).slice(0,6).map(k=>{const[w,i]=k.split('-'),d=S.done[k];return`<div class="stat"><span>${WK[w-1][i].ti} · sem. ${w}</span><span>${fd(dt(d.d))}</span></div>`}).join('');
- return`<h1>Progresso</h1><div class="card"><div class="stat"><span>Treinos concluídos</span><b>${ks.length} de 36</b></div><div class="stat"><span>Minutos correndo</span><b>${mi}</b></div></div><div class="pr"><i style="width:${Math.round(ks.length/36*100)}%"></i></div><h2>Últimos treinos</h2><div class="card">${logs||'<span class="meta">Nenhum treino concluído ainda.</span>'}</div><h2>Ajustes</h2><div class="card"><label class="meta">Início do plano (segunda-feira da semana 1)</label><input type="date" id="sd2" value="${S.st}"><button class="btn s" data-sd2>Salvar data</button><button class="btn s" data-rs>Apagar progresso</button></div>`}
-function render(){
- const m={h:hoje,p:plano,pr:prog,d:detalhe,g:guiado,f:fim}[V];
- $('#app').innerHTML=m();
- const g=V==='g';$('#nav').style.display=g?'none':'flex';
- $('#nav').innerHTML=[['h','Hoje'],['p','Plano'],['pr','Progresso']].map(t=>`<button data-v="${t[0]}" class="${V===t[0]||(V==='d'&&t[0]==='p')?'on':''}">${t[1]}</button>`).join('');
- if(g)tick(true);
-}
-/* treino guiado */
-let ws=null,tm=null,lock=null;
-function beep(){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.25)}catch(e){}try{navigator.vibrate&&navigator.vibrate(250)}catch(e){}}
-function say(t){if(!S.vz)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u)}catch(e){}}
-const fs=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-function startStep(i){const s=ws.x.st[i];ws.i=i;ws.end=Date.now()+s.m*60000;ws.rem=s.m*60;beep();say(lab(s)+', '+s.m+(s.m===1?' minuto':' minutos'))}
-function startG(){const[w,i]=sel;ws={x:WK[w-1][i],i:0,pz:0};V='g';startStep(0);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}clearInterval(tm);tm=setInterval(()=>tick(false),250);render()}
-function tick(force){
- if(!ws)return;const s=ws.x.st[ws.i];
- if(!ws.pz){ws.rem=Math.max(0,Math.ceil((ws.end-Date.now())/1000));if(ws.rem<=0){if(ws.i>=ws.x.st.length-1){endG();return}startStep(ws.i+1)}}
- const st=ws.x.st[ws.i],nx=ws.x.st[ws.i+1],el=ws.x.st.slice(0,ws.i).reduce((a,q)=>a+q.m*60,0)+(st.m*60-ws.rem);
- if(!$('#gt'))return;
- $('#gp').textContent='Passo '+(ws.i+1)+' de '+ws.x.st.length;$('#gt').textContent=fs(ws.rem);$('#gc').textContent=lab(st);
- $('#gb').style.width=Math.round(el/(ws.x.tot*60)*100)+'%';$('#gn').textContent=nx?'A seguir: '+lab(nx)+' ('+nx.m+' min)':'Último passo';
-}
-function endG(){clearInterval(tm);tm=null;ws=null;try{speechSynthesis.cancel();lock&&lock.release()}catch(e){}beep();V='f';rpe=0;render()}
-function stopG(){clearInterval(tm);tm=null;ws=null;try{speechSynthesis.cancel();lock&&lock.release()}catch(e){}}
-document.addEventListener('click',e=>{
- const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.v){V=d.v;sel=null}
- else if(d.ws)wsel=+d.ws;
- else if(d.o){sel=d.o.split(',').map(Number);V='d'}
- else if(d.bk)V='p';
- else if(d.sd!==undefined){const v=$('#sd').value;if(v){S.st=v;save()}}
- else if(d.sd2!==undefined){const v=$('#sd2').value;if(v){S.st=v;save()}}
- else if(d.go!==undefined){startG();return}
- else if(d.pz!==undefined){if(ws.pz){ws.pz=0;ws.end=Date.now()+ws.rem*1000;t.textContent='Pausar'}else{ws.pz=1;t.textContent='Continuar'}return}
- else if(d.sk!==undefined){if(ws.i>=ws.x.st.length-1){endG();return}startStep(ws.i+1);tick(false);return}
- else if(d.fn!==undefined){if(confirm('Encerrar o treino agora?')){const x=ws.x;stopG();V='d'}else return}
- else if(d.mk!==undefined){V='f';rpe=0}
- else if(d.rp){rpe=+d.rp;$('#app').querySelectorAll('.rp button').forEach(b=>b.classList.toggle('on',b.dataset.rp==rpe));return}
- else if(d.sv!==undefined){const[w,i]=sel,x=WK[w-1][i];S.done[id(w,i)]={d:today(),rpe,note:$('#nt').value.trim().slice(0,200),min:x.tot,run:x.run};save();V='h'}
- else if(d.un!==undefined){const[w,i]=sel;delete S.done[id(w,i)];save()}
- else if(d.rs!==undefined){if(t.dataset.a){S.done={};save();delete t.dataset.a}else{t.dataset.a=1;t.textContent='Toque de novo para confirmar';return}}
- else return;
- render();scrollTo(0,0)});
-document.addEventListener('change',e=>{if(e.target.dataset.vz!==undefined){S.vz=e.target.checked?1:0;save()}});
-render();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano 10K • Ciclo 12 Semanas (Esteira &amp; Smartwatch)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgBase: '#0B0F17',
+            bgCard: '#131A26',
+            bgElevated: '#1A2333',
+            borderSubtle: '#232F44',
+            limeRun: '#C8F542',
+            cyanFunc: '#38BDF8',
+            amberTempo: '#FB923C',
+            purpleRegen: '#A78BFA',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos base e ajustes finos estilo Runna */
+    html, body {
+      background-color: #0B0F17;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Barra de rolagem discreta para seletor de semanas */
+    .week-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+    .week-strip::-webkit-scrollbar-track {
+      background: #0B0F17;
+      border-radius: 9999px;
+    }
+    .week-strip::-webkit-scrollbar-thumb {
+      background: #232F44;
+      border-radius: 9999px;
+    }
+    .week-strip::-webkit-scrollbar-thumb:hover {
+      background: #334463;
+    }
+
+    /* Efeitos sutis de profundidade e brilho */
+    .glow-lime {
+      box-shadow: 0 0 26px rgba(200, 245, 66, 0.14);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.12);
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-enter {
+      animation: slideFadeIn 0.24s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-bgBase text-slate-100 antialiased selection:bg-limeRun selection:text-bgBase pb-16">
+
+  <!-- ===================================================================== -->
+  <!-- CABEÇALHO FIXO: IDENTIDADE, SELETOR DE ESTEIRA E RESUMO DE PROGRESSO  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-borderSubtle/90 bg-bgBase/95 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
+
+      <!-- Linha Superior: Logo + Seletor Rápido de Velocidade na Esteira + Reset -->
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+
+        <!-- Título da Plataforma -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-limeRun text-bgBase font-black text-base tracking-tighter shadow-lg">
+              10K
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                  Plano 10K <span class="text-limeRun">• Ciclo 12 Semanas</span>
+                </h1>
+                <span id="headerPhaseBadge" class="rounded-full border border-limeRun/30 bg-limeRun/10 px-2.5 py-0.5 text-[11px] font-bold text-limeRun">
+                  Fase 1: Base e Ritmo
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">
+                Corrida na Esteira / Rua (3x/sem) + Funcional com Personal (3x/sem)
+              </p>
+            </div>
+          </div>
+
+          <!-- Botão Reset Mobile -->
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="inline-flex lg:hidden items-center gap-1.5 rounded-xl border border-borderSubtle bg-bgCard px-3 py-2 text-xs font-semibold text-slate-400 transition hover:border-rose-500/50 hover:text-rose-400"
+            title="Reiniciar progresso do ciclo"
+          >
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Resetar</span>
+          </button>
+        </div>
+
+        <!-- Controles Direitos: Perfil de Velocidade na Esteira + Reset Desktop -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 sm:justify-end">
+          <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-borderSubtle bg-bgCard p-1.5 w-full sm:w-auto">
+            <span class="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+              <svg class="h-3.5 w-3.5 text-limeRun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Esteira:
+            </span>
+            <div class="grid grid-cols-3 gap-1 flex-1 sm:flex-initial">
+              <button
+                type="button"
+                data-speed-profile="comfort"
+                onclick="setSpeedProfile('comfort')"
+                class="speed-profile-btn rounded-xl px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-300 transition text-center"
+              >
+                Confortável (-0,5)
+              </button>
+              <button
+                type="button"
+                data-speed-profile="standard"
+                onclick="setSpeedProfile('standard')"
+                class="speed-profile-btn rounded-xl bg-limeRun px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-bgBase transition text-center"
+              >
+                Padrão 5k→10k
+              </button>
+              <button
+                type="button"
+                data-speed-profile="strong"
+                onclick="setSpeedProfile('strong')"
+                class="speed-profile-btn rounded-xl px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-300 transition text-center"
+              >
+                Forte (+0,5)
+              </button>
+            </div>
+          </div>
+
+          <!-- Botão Reset Desktop -->
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="hidden lg:inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-bgCard px-3 py-2 text-xs font-semibold text-slate-400 transition hover:border-rose-500/50 hover:text-rose-400 active:scale-95"
+            title="Reiniciar ciclo de 12 semanas"
+          >
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Resetar Ciclo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Progresso em Tempo Real (KPIs) -->
+      <div class="mt-3 grid grid-cols-2 gap-2.5 border-t border-borderSubtle/70 pt-3 sm:grid-cols-4 lg:gap-4">
+        <!-- Progresso Total -->
+        <div class="col-span-2 sm:col-span-1 rounded-xl border border-borderSubtle/80 bg-bgCard/90 px-3 py-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-400">Progresso Geral</span>
+            <span id="hdrPercent" class="font-mono font-extrabold text-limeRun">0%</span>
+          </div>
+          <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-bgBase">
+            <div id="hdrProgressBar" class="h-full rounded-full bg-limeRun transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Treinos Concluídos (71 totais) -->
+        <div class="rounded-xl border border-borderSubtle/80 bg-bgCard/90 px-3 py-2 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold text-slate-400">Treinos Concluídos</p>
+            <p class="font-mono text-sm sm:text-base font-extrabold text-white">
+              <span id="hdrTotalDone">0</span> <span class="text-xs font-normal text-slate-400">/ 71</span>
+            </p>
+          </div>
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-limeRun/15 text-limeRun font-mono text-xs font-bold">
+            ✓
+          </span>
+        </div>
+
+        <!-- Detalhe Corridas + Funcionais -->
+        <div class="rounded-xl border border-borderSubtle/80 bg-bgCard/90 px-3 py-2 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold text-slate-400">Modalidades</p>
+            <div class="flex items-center gap-2 font-mono text-xs sm:text-sm font-bold">
+              <span class="text-limeRun" title="Corridas concluídas"><span id="hdrRunDone">0</span>/35 corr</span>
+              <span class="text-slate-600">•</span>
+              <span class="text-cyanFunc" title="Funcionais concluídos"><span id="hdrFuncDone">0</span>/36 func</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quilometragem Acumulada -->
+        <div class="col-span-2 sm:col-span-1 rounded-xl border border-borderSubtle/80 bg-bgCard/90 px-3 py-2 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold text-slate-400">Volume Acumulado</p>
+            <p class="font-mono text-sm sm:text-base font-extrabold text-white">
+              <span id="hdrKmDone" class="text-limeRun">0,0</span>
+              <span class="text-xs font-normal text-slate-400">/ 199,0 km</span>
+            </p>
+          </div>
+          <span class="rounded-lg border border-borderSubtle bg-bgBase px-2 py-1 font-mono text-[10px] font-semibold text-slate-300">
+            Incl. 1%
+          </span>
+        </div>
+      </div>
+
+      <!-- Abas Principais de Navegação -->
+      <nav aria-label="Navegação Principal" class="mt-3 flex gap-1.5 overflow-x-auto pt-1">
+        <button
+          type="button"
+          data-main-tab="weekly"
+          onclick="switchMainTab('weekly')"
+          class="main-tab-btn inline-flex items-center gap-2 rounded-xl bg-limeRun px-4 py-2 text-xs sm:text-sm font-extrabold text-bgBase transition flex-shrink-0"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Plano Semanal</span>
+        </button>
+
+        <button
+          type="button"
+          data-main-tab="overview"
+          onclick="switchMainTab('overview')"
+          class="main-tab-btn inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-bgCard px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition flex-shrink-0"
+        >
+          <svg class="h-4 w-4 text-cyanFunc" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Visão Geral 12 Semanas</span>
+        </button>
+
+        <button
+          type="button"
+          data-main-tab="guide"
+          onclick="switchMainTab('guide')"
+          class="main-tab-btn inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-bgCard px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition flex-shrink-0"
+        >
+          <svg class="h-4 w-4 text-amberTempo" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Guia Esteira &amp; Smartwatch</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL                                                    -->
+  <!-- ===================================================================== -->
+  <main class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: PLANO SEMANAL                                                -->
+    <!-- =================================================================== -->
+    <section id="tabWeekly" class="space-y-5">
+
+      <!-- Seletor Horizontal das 12 Semanas -->
+      <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3.5 sm:p-4">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+            Navegar pelas 12 Semanas
+          </span>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-purpleRegen"></span> Regenerativa / Polimento
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-limeRun"></span> Pico / Desafio 10K
+            </span>
+          </div>
+        </div>
+
+        <div id="weekSelectorStrip" class="week-strip flex gap-2.5 overflow-x-auto pb-2">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Banner da Semana Selecionada + Filtros de Modalidade -->
+      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-borderSubtle bg-bgCard p-4 sm:p-5 lg:flex-row lg:items-center">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 id="wkTitle" class="text-xl sm:text-2xl font-extrabold text-white">Semana 1</h2>
+            <span id="wkBadge" class="rounded-lg bg-limeRun/15 px-2.5 py-1 text-xs font-bold text-limeRun">
+              Base Aeróbica
+            </span>
+            <span id="wkMeta" class="rounded-lg border border-borderSubtle bg-bgBase px-2.5 py-1 font-mono text-xs text-slate-300">
+              0/6 concluídos • 13,2 km
+            </span>
+          </div>
+          <p id="wkFocus" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Adaptação gradual à esteira/rua com tiros curtos de 400m, corrida leve aeróbica e longão de 5,0 km.
+          </p>
+        </div>
+
+        <!-- Filtros Rápidos -->
+        <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-borderSubtle bg-bgBase p-1.5 self-start lg:self-center">
+          <button
+            type="button"
+            data-filter="all"
+            onclick="setWorkoutFilter('all')"
+            class="filter-btn rounded-lg bg-limeRun px-3 py-1.5 text-xs font-bold text-bgBase transition"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            data-filter="run"
+            onclick="setWorkoutFilter('run')"
+            class="filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition"
+          >
+            Corrida
+          </button>
+          <button
+            type="button"
+            data-filter="func"
+            onclick="setWorkoutFilter('func')"
+            class="filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition"
+          >
+            Funcional
+          </button>
+          <button
+            type="button"
+            data-filter="pending"
+            onclick="setWorkoutFilter('pending')"
+            class="filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition"
+          >
+            Pendentes
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade Responsiva dos 7 Dias da Semana -->
+      <div id="daysCardsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <!-- Cards dos dias renderizados via JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: VISÃO GERAL 12 SEMANAS                                       -->
+    <!-- =================================================================== -->
+    <section id="tabOverview" class="hidden space-y-6">
+
+      <!-- Gráfico de Barras Interativo de Volume Semanal -->
+      <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 sm:p-6">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">
+              Evolução do Volume Semanal (km) &amp; Cargas de Treino
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Clique em qualquer barra para abrir diretamente os treinos daquela semana.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-3 w-3 rounded-sm bg-limeRun"></span> Base / Construção
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-3 w-3 rounded-sm bg-amberTempo"></span> Tempo Run / Pico
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-3 w-3 rounded-sm bg-purpleRegen"></span> Regenerativa / Polimento
+            </span>
+          </div>
+        </div>
+
+        <!-- Container das 12 Barras -->
+        <div id="overviewBarChart" class="mt-6 grid grid-cols-12 items-end gap-1.5 sm:gap-3 h-56 pt-8 pb-2 px-1 border-b border-borderSubtle">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Semanas 4 e 8 possuem descarga de ~20% para absorção articular e muscular.</span>
+          <span class="font-mono text-slate-300">Preenchimento interno = km já concluídos</span>
+        </div>
+      </div>
+
+      <!-- Cards das 3 Macro-Fases do Ciclo -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-limeRun/30 bg-bgCard p-5">
+          <span class="rounded-lg bg-limeRun/15 px-2.5 py-1 text-xs font-bold text-limeRun">
+            Fase 1 • Semanas 1 a 4
+          </span>
+          <h3 class="mt-3 text-base font-extrabold text-white">Adaptação &amp; Base Aeróbica</h3>
+          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+            Tiros curtos de 400m na esteira para economia de movimento, corridas leves em Zona 2 e evolução do longão de 5,0 km até 6,0 km, fechando com a Semana 4 regenerativa.
+          </p>
+          <div class="mt-3 border-t border-borderSubtle pt-2.5 text-[11px] text-cyanFunc font-semibold">
+            Funcional Personal: Força de base, core e estabilidade (Carga Moderada → Baixa na S4).
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-amberTempo/30 bg-bgCard p-5">
+          <span class="rounded-lg bg-amberTempo/15 px-2.5 py-1 text-xs font-bold text-amberTempo">
+            Fase 2 • Semanas 5 a 8
+          </span>
+          <h3 class="mt-3 text-base font-extrabold text-white">Resistência &amp; Ritmo Sustentado</h3>
+          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+            Evolução para tiros de 600m e 800m, estreia do Tempo Run em ritmo de prova e avanço do longão até 8,5 km na Semana 7, seguido de descarga estratégica na Semana 8.
+          </p>
+          <div class="mt-3 border-t border-borderSubtle pt-2.5 text-[11px] text-cyanFunc font-semibold">
+            Funcional Personal: Blindagem articular sem fadigar pernas pré-longão (Carga Moderada → Baixa na S8).
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-purpleRegen/30 bg-bgCard p-5">
+          <span class="rounded-lg bg-purpleRegen/15 px-2.5 py-1 text-xs font-bold text-purpleRegen">
+            Fase 3 • Semanas 9 a 12
+          </span>
+          <h3 class="mt-3 text-base font-extrabold text-white">Pico 9,5 km, Polimento &amp; 10K</h3>
+          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+            Semanas 9 e 10 atingem o pico de 9,0 km e 9,5 km. Nas Semanas 11 e 12 (Polimento), o volume cai drasticamente para você chegar descansada ao desafio final de 10 km!
+          </p>
+          <div class="mt-3 border-t border-borderSubtle pt-2.5 text-[11px] text-cyanFunc font-semibold">
+            Funcional Personal: Manutenção nas S9–S10 e queda de ~30% na carga nas S11–S12.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela Resumida das 12 Semanas -->
+      <div class="overflow-hidden rounded-2xl border border-borderSubtle bg-bgCard">
+        <div class="border-b border-borderSubtle px-5 py-4">
+          <h3 class="text-sm sm:text-base font-extrabold text-white">Mapa Completo das 12 Semanas</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-borderSubtle bg-bgBase text-[11px] uppercase tracking-wider text-slate-400">
+              <tr>
+                <th class="px-4 py-3">Semana</th>
+                <th class="px-4 py-3">Foco / Status</th>
+                <th class="px-4 py-3">Corrida 1 (Tiros)</th>
+                <th class="px-4 py-3">Corrida 2 (Leve/Ritmo)</th>
+                <th class="px-4 py-3">Corrida 3 (Longão)</th>
+                <th class="px-4 py-3">Carga Personal</th>
+                <th class="px-4 py-3 text-right">Volume</th>
+              </tr>
+            </thead>
+            <tbody id="overviewTableBody" class="divide-y divide-borderSubtle/70">
+              <!-- Renderizado via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: GUIA ESTEIRA & SMARTWATCH                                    -->
+    <!-- =================================================================== -->
+    <section id="tabGuide" class="hidden space-y-6">
+
+      <!-- Banner Explicativo do Perfil Selecionado -->
+      <div class="rounded-2xl border border-limeRun/30 bg-bgCard p-5 sm:p-6">
+        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div>
+            <span class="rounded-full bg-limeRun/15 px-3 py-1 text-xs font-bold text-limeRun">
+              Tabela Calibrada ao Vivo
+            </span>
+            <h2 class="mt-2 text-lg sm:text-xl font-extrabold text-white">
+              Guia de Velocidades na Esteira &amp; Métricas do Smartwatch
+            </h2>
+            <p class="mt-1 text-xs sm:text-sm text-slate-300">
+              Perfil ativo no topo: <strong id="guideActiveProfileLabel" class="text-limeRun">Padrão 5k→10k (0,0 km/h)</strong>. Ao trocar o perfil no cabeçalho, todas as velocidades abaixo são recalculadas automaticamente.
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderSubtle bg-bgBase p-3.5 text-xs text-slate-300 max-w-md">
+            <p class="font-bold text-limeRun flex items-center gap-1.5">
+              <span>📐</span> Regra da Inclinação 1% na Esteira
+            </p>
+            <p class="mt-1 text-slate-400 leading-relaxed">
+              Ajuste a esteira em <strong>1,0% de inclinação</strong> nos blocos principais para compensar a ausência de resistência do vento e reproduzir o gasto energético real da corrida na rua.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela Cruzada: RPE x Velocidade Esteira x Inclinação x Zonas Smartwatch -->
+      <div class="overflow-hidden rounded-2xl border border-borderSubtle bg-bgCard">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="border-b border-borderSubtle bg-bgBase text-[11px] uppercase tracking-wider text-slate-400">
+              <tr>
+                <th class="px-4 py-3.5">Esforço (RPE)</th>
+                <th class="px-4 py-3.5">Estímulo / Etapa do Treino</th>
+                <th class="px-4 py-3.5">Velocidade Esteira</th>
+                <th class="px-4 py-3.5">Inclinação</th>
+                <th class="px-4 py-3.5">Zona FC Smartwatch</th>
+                <th class="px-4 py-3.5">Carga de Treinamento</th>
+              </tr>
+            </thead>
+            <tbody id="guideReferenceTableBody" class="divide-y divide-borderSubtle/80">
+              <!-- Renderizado via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cards de Boas Práticas: Esteira + Personal + Smartwatch -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-5 space-y-2.5">
+          <div class="flex items-center gap-2 text-cyanFunc">
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyanFunc/15 font-bold">⌚</span>
+            <h3 class="text-base font-extrabold text-white">Como usar o Smartwatch nas Aulas com Personal</h3>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed list-disc pl-5">
+            <li>Inicie a atividade como <strong>"Treino Funcional"</strong> ou <strong>"Treino de Força"</strong> no relógio para que ele contabilize corretamente o <em>Training Load</em> semanal.</li>
+            <li>Nos dias anteriores a tiros (Dia 1) ou ao longão (Dia 5), monitore a FC para que ela permaneça majoritariamente em <strong>Zona 2 a Zona 3 (60%–78% FCmáx)</strong>, evitando picos exaustivos.</li>
+            <li>Registre o valor de Carga de Treino (ex.: 45, 70, 95) nas anotações do card de funcional para acompanhar se a semana está equilibrada.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-5 space-y-2.5">
+          <div class="flex items-center gap-2 text-limeRun">
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-limeRun/15 font-bold">🏃</span>
+            <h3 class="text-base font-extrabold text-white">Dicas Práticas para Treinar na Esteira</h3>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed list-disc pl-5">
+            <li><strong>Transição nos tiros:</strong> Lembre-se que a esteira leva de 4 a 6 segundos para acelerar ou desacelerar; comece a ajustar a velocidade 3 segundos antes de iniciar cada bloco de 400m ou 800m.</li>
+            <li><strong>Cadência leve:</strong> Evite dar passadas muito longas tentando alcançar a frente da esteira; mantenha passos curtos e rápidos logo abaixo do quadril.</li>
+            <li><strong>Hidratação visível:</strong> Como não há vento natural em ambientes fechados, você sua mais — deixe sua garrafa sempre no suporte da esteira nos treinos acima de 40 minutos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL CUSTOMIZADO DE CONFIRMAÇÃO PARA RESETAR PROGRESSO               -->
+  <!-- ===================================================================== -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalHeading"
+  >
+    <div class="w-full max-w-md rounded-2xl border border-borderSubtle bg-bgCard p-6 shadow-2xl">
+      <div class="flex items-center gap-3 text-rose-400">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 id="resetModalHeading" class="text-lg font-extrabold text-white">Reiniciar Progresso do Ciclo?</h3>
+      </div>
+      <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Todos os 71 treinos marcados como concluídos e suas anotações pessoais de esteira e smartwatch serão limpos. O perfil de velocidade selecionado será mantido.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeResetModal()"
+          class="rounded-xl border border-borderSubtle bg-bgBase px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          onclick="confirmResetProgress()"
+          class="rounded-xl bg-rose-500 px-4 py-2 text-xs font-bold text-white hover:bg-rose-600 transition"
+        >
+          Sim, Reiniciar Ciclo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="toastBox"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 rounded-xl border border-limeRun/40 bg-bgCard px-4 py-3 text-xs font-semibold text-white shadow-2xl">
+      <span class="h-2 w-2 rounded-full bg-limeRun"></span>
+      <span id="toastText">Atualizado!</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DADOS COMPLETOS DAS 12 SEMANAS + LÓGICA INTERATIVA        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * PERFIS DE VELOCIDADE NA ESTEIRA (Offset em km/h aplicado às faixas base)
+     */
+    const SPEED_PROFILES = {
+      comfort: {
+        id: 'comfort',
+        label: 'Confortável (-0,5 km/h)',
+        offset: -0.5,
+      },
+      standard: {
+        id: 'standard',
+        label: 'Padrão 5k→10k (0,0 km/h)',
+        offset: 0.0,
+      },
+      strong: {
+        id: 'strong',
+        label: 'Forte (+0,5 km/h)',
+        offset: 0.5,
+      },
+    };
+
+    /**
+     * DADOS COMPLETOS DAS 12 SEMANAS (84 DIAS = 35 CORRIDAS + 36 FUNCIONAIS + 13 DESCANSOS)
+     * - Soma exata de corridas: 199,0 km
+     * - Cada corrida possui velocidades base [min, max] em km/h para aquecimento, bloco principal, recuperação (se houver) e volta à calma.
+     * - Cada aula de funcional com personal traz RPE, Zona de FC no Smartwatch, Carga de Treinamento e Alinhamento Estratégico.
+     */
+    const PLAN_12_WEEKS = [
+      // ==================== SEMANA 1 ====================
+      {
+        week: 1,
+        phase: 'Fase 1: Base e Ritmo',
+        badge: 'Base Aeróbica',
+        badgeType: 'base',
+        focus: 'Adaptação gradual à esteira com tiros curtos de 400m, corrida leve aeróbica e longão de 5,0 km.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Abertura da semana • Estabilidade e Core',
+            duration: '45–50 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 – Zona 3 (65%–78% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Alinhe com seu personal para priorizar força de base, estabilidade de quadril e core, evitando fadiga extrema de quadríceps/panturrilhas antes dos tiros de amanhã.',
+            coachTip: 'Ative a modalidade "Treino Funcional" no smartwatch para registrar sua carga basal da semana.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 4.2,
+            duration: '34–38 min',
+            title: 'Corrida 1: Tiros Curtos de Adaptação',
+            subtitle: '4x 400m firmes (pausa 90s)',
+            rpe: 'RPE 8/10',
+            mainSpeedRange: [9.8, 10.4],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote bem leve (~1,3 km) com inclinação 0,5%–1%.', speedRange: [7.2, 7.8] },
+            mainSet: { text: '4 repetições de 400 metros em ritmo firme e postura leve.', speedRange: [9.8, 10.4] },
+            recovery: { text: '90 segundos de caminhada rápida ou trote muito leve entre cada tiro.', speedRange: [5.2, 6.2] },
+            cooldown: { text: '5 min de trote solto / caminhada (~0,6 km) zerando a inclinação.', speedRange: [5.5, 6.8] },
+            coachTip: 'Aumente a velocidade da esteira 3 segundos antes de iniciar cada tiro de 400m.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Recuperação ativa pós-tiros',
+            duration: '45 min',
+            rpe: 'RPE 5,5–6/10',
+            hrZone: 'Zona 2 (60%–72% FCmáx)',
+            trainingLoad: 'Moderada / Controlada',
+            alignment: 'Como você fez tiros ontem, sugira ao personal enfatizar membros superiores, postura e mobilidade torácica/tornozelo, mantendo pernas em estímulo leve.',
+            coachTip: 'Ótimo dia para observar no relógio se sua frequência cardíaca de repouso recuperou bem após os tiros.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'easy',
+            distanceKm: 4.0,
+            duration: '28–32 min',
+            title: 'Corrida 2: Corrida Leve Aeróbica',
+            subtitle: '4,0 km contínuos em ritmo confortável',
+            rpe: 'RPE 5/10',
+            mainSpeedRange: [8.0, 8.6],
+            incline: '1,0%',
+            warmup: { text: 'Primeiros 5 min em trote progressivo bem suave.', speedRange: [7.0, 7.6] },
+            mainSet: { text: '4,0 km contínuos em ritmo confortável (conseguindo falar frases completas).', speedRange: [8.0, 8.6] },
+            cooldown: { text: '3 min de caminhada leve para baixar os batimentos.', speedRange: [5.0, 5.5] },
+            coachTip: 'Se sentir qualquer peso muscular da aula anterior, fique no limite inferior da faixa de velocidade.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Pré-Longão • Preservação muscular',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 – Zona 3 (65%–76% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Véspera do longão: peça ao personal para evitar saltos intensos, pliometria ou cargas máximas de pernas hoje.',
+            coachTip: 'Termine a sessão com sensação de energia sobrando para correr os 5 km amanhã.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 5.0,
+            duration: '35–40 min',
+            title: 'Corrida 3: Longão de Construção',
+            subtitle: '5,0 km em ritmo constante e controlado',
+            rpe: 'RPE 6/10',
+            mainSpeedRange: [8.2, 8.8],
+            incline: '1,0%',
+            warmup: { text: 'Primeiro 1,0 km em ritmo bem tranquilo para aquecer articulações.', speedRange: [7.4, 7.9] },
+            mainSet: { text: '4,0 km contínuos em ritmo constante de longão, mantendo respiração ritmada.', speedRange: [8.2, 8.8] },
+            cooldown: { text: '4 min de caminhada leve na esteira.', speedRange: [5.0, 5.5] },
+            coachTip: 'Você já domina os 5 km! Use este treino para calibrar seu conforto na esteira com inclinação 1%.'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Dia obrigatório sem impacto',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso / < 60% FCmáx)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Dia livre de esteira e funcional. Caminhada leve de passeio opcional e foco em sono reparador (7h30–8h) e hidratação.',
+            coachTip: 'Confira no smartwatch seu índice de recuperação e prontidão para iniciar a Semana 2.'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 2 ====================
+      {
+        week: 2,
+        phase: 'Fase 1: Base e Ritmo',
+        badge: 'Base Aeróbica',
+        badgeType: 'base',
+        focus: 'Evolução sutil de volume (14,5 km) com 4 tiros de 400m mais consistentes e longão de 5,5 km.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Força funcional e controle pélvico',
+            duration: '45–50 min',
+            rpe: 'RPE 6,5/10',
+            hrZone: 'Zona 2 – Zona 3 (65%–80% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Comunique ao personal que amanhã há treino de tiros: mantenha foco em estabilidade unilateral e core sem levar pernas à falha.',
+            coachTip: 'Monitore o tempo na Zona 3 pelo relógio para manter o treino eficiente sem desgaste excessivo.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 4.5,
+            duration: '35–39 min',
+            title: 'Corrida 1: Tiros Curtos de Adaptação',
+            subtitle: '4x 400m com ritmo uniforme',
+            rpe: 'RPE 8/10',
+            mainSpeedRange: [9.9, 10.5],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote leve (~1,3 km) soltando braços e pernas.', speedRange: [7.2, 7.8] },
+            mainSet: { text: '4x 400 metros sustentando exatamente a mesma velocidade do 1º ao 4º tiro.', speedRange: [9.9, 10.5] },
+            recovery: { text: '90 segundos de caminhada ou trote leve entre cada repetição.', speedRange: [5.2, 6.2] },
+            cooldown: { text: '6 min de desaquecimento suave (~0,7 km).', speedRange: [5.5, 6.8] },
+            coachTip: 'Evite acelerar demais no 1º tiro; consistência constrói economia de corrida.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Superiores, postura e mobilidade',
+            duration: '45 min',
+            rpe: 'RPE 5,5–6/10',
+            hrZone: 'Zona 2 (60%–72% FCmáx)',
+            trainingLoad: 'Moderada / Controlada',
+            alignment: 'Sessão ideal para o personal trabalhar tronco, ombros e mobilidade de quadril enquanto suas panturrilhas se recuperam.',
+            coachTip: 'Um tronco firme evita desperdício de energia lateral nos quilômetros finais.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'easy',
+            distanceKm: 4.5,
+            duration: '31–35 min',
+            title: 'Corrida 2: Corrida Leve Aeróbica',
+            subtitle: '4,5 km contínuos em Zona Aeróbica',
+            rpe: 'RPE 5/10',
+            mainSpeedRange: [8.0, 8.6],
+            incline: '1,0%',
+            warmup: { text: '5 min iniciais bem soltos.', speedRange: [7.0, 7.6] },
+            mainSet: { text: '4,5 km contínuos em ritmo aeróbico confortável.', speedRange: [8.0, 8.6] },
+            cooldown: { text: '3 min de caminhada leve.', speedRange: [5.0, 5.5] },
+            coachTip: 'Mantenha passadas curtas e silenciosas na lona da esteira.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Condicionamento leve pré-longão',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 – Zona 3 (65%–76% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Reforce com o personal que amanhã você fará 5,5 km (seu primeiro treino acima de 5 km): preserve pernas hoje.',
+            coachTip: 'Observe no smartwatch se sua Carga de Treinamento semanal está subindo de forma gradual.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 5.5,
+            duration: '38–43 min',
+            title: 'Corrida 3: Longão de Construção',
+            subtitle: '5,5 km — superando a barreira dos 5 km!',
+            rpe: 'RPE 6/10',
+            mainSpeedRange: [8.3, 8.9],
+            incline: '1,0%',
+            warmup: { text: '1,0 km leve para entrar no ritmo.', speedRange: [7.4, 7.9] },
+            mainSet: { text: '4,5 km contínuos em ritmo de longão estável.', speedRange: [8.3, 8.9] },
+            cooldown: { text: '4 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Novo recorde de distância no ciclo! Hidrate-se bem durante o treino.'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Recuperação muscular completa',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Sem treinos estruturados hoje. Priorize alimentação equilibrada e descanso.',
+            coachTip: 'Você concluiu 14,5 km na semana com excelente controle.'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 3 ====================
+      {
+        week: 3,
+        phase: 'Fase 1: Base e Ritmo',
+        badge: 'Base Aeróbica',
+        badgeType: 'base',
+        focus: 'Subida para 5 tiros de 400m e longão de 6,0 km antes da primeira semana regenerativa.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Força unilateral e estabilidade',
+            duration: '50 min',
+            rpe: 'RPE 6,5–7/10',
+            hrZone: 'Zona 2 – Zona 3 (68%–80% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Última semana cheia antes da descarga: peça ao personal foco em estabilidade de tornozelo/quadril e core, mantendo margem de 2–3 repetições nas pernas.',
+            coachTip: 'Acompanhe no relógio o equilíbrio entre esforço percebido e frequência cardíaca.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 5.0,
+            duration: '38–42 min',
+            title: 'Corrida 1: Tiros Curtos de Adaptação',
+            subtitle: '5x 400m (1 tiro a mais!)',
+            rpe: 'RPE 8/10',
+            mainSpeedRange: [10.0, 10.6],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote leve (~1,4 km).', speedRange: [7.3, 7.9] },
+            mainSet: { text: '5 repetições de 400 metros em ritmo firme e controlado.', speedRange: [10.0, 10.6] },
+            recovery: { text: '90 segundos de caminhada ou trote leve entre cada repetição.', speedRange: [5.2, 6.2] },
+            cooldown: { text: '6 min de trote solto (~0,7 km).', speedRange: [5.5, 6.8] },
+            coachTip: 'Adicionamos o 5º tiro hoje. Mantenha os ombros baixos e o olhar à frente.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Tronco, postura e mobilidade',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 (60%–74% FCmáx)',
+            trainingLoad: 'Moderada / Controlada',
+            alignment: 'Sugira ao personal foco em membros superiores, anti-rotação de core e soltura de cadeia posterior.',
+            coachTip: 'Mantém o gasto calórico sem competir com a recuperação das pernas.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'easy',
+            distanceKm: 5.0,
+            duration: '34–38 min',
+            title: 'Corrida 2: Corrida Leve Aeróbica',
+            subtitle: '5,0 km contínuos em ritmo confortável',
+            rpe: 'RPE 5/10',
+            mainSpeedRange: [8.1, 8.7],
+            incline: '1,0%',
+            warmup: { text: '5 min iniciais suaves.', speedRange: [7.1, 7.6] },
+            mainSet: { text: '5,0 km contínuos em Zona 2 aeróbica.', speedRange: [8.1, 8.7] },
+            cooldown: { text: '3 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Sua corrida leve do meio de semana já alcançou os 5 km!'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Pré-Longão de 6,0 km',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 – Zona 3 (65%–76% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Avise o personal que amanhã há longão de 6,0 km: evite exercícios excêntricos pesados de pernas.',
+            coachTip: 'Finalize com alongamento dinâmico leve.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 6.0,
+            duration: '41–46 min',
+            title: 'Corrida 3: Longão de Construção',
+            subtitle: '6,0 km — marco importante de resistência!',
+            rpe: 'RPE 6/10',
+            mainSpeedRange: [8.4, 9.0],
+            incline: '1,0%',
+            warmup: { text: '1,2 km bem tranquilo.', speedRange: [7.4, 7.9] },
+            mainSet: { text: '4,8 km contínuos em ritmo constante de longão.', speedRange: [8.4, 9.0] },
+            cooldown: { text: '4 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: '6 km concluídos! Na próxima semana faremos descarga regenerativa para consolidar esse ganho.'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Fechamento do 1º bloco de carga',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Descanso completo antes da Semana 4 Regenerativa.',
+            coachTip: 'Excelente consistência nas primeiras 3 semanas!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 4 (REGENERATIVA) ====================
+      {
+        week: 4,
+        phase: 'Fase 1: Base e Ritmo',
+        badge: 'Semana Regenerativa',
+        badgeType: 'regen',
+        focus: 'Descarga estratégica (-20% de volume) na esteira e redução de intensidade no funcional para supercompensação.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Semana Regenerativa • Mobilidade & Core',
+            duration: '40 min',
+            rpe: 'RPE 4,5–5/10',
+            hrZone: 'Zona 1 – Zona 2 (55%–68% FCmáx)',
+            trainingLoad: 'Baixa / Regenerativa',
+            alignment: 'Avise seu personal que esta é sua Semana Regenerativa: peça redução de ~25% na carga/intensidade, focando em mobilidade articular e core leve.',
+            coachTip: 'A Carga de Treinamento no smartwatch deve cair visivelmente nesta semana.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 3.8,
+            duration: '28–32 min',
+            title: 'Corrida 1: Tiros Curtos Soltos (Regenerativo)',
+            subtitle: '4x 200m fluidos sem exaustão',
+            rpe: 'RPE 7/10',
+            mainSpeedRange: [9.8, 10.3],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote bem leve (~1,3 km).', speedRange: [7.0, 7.6] },
+            mainSet: { text: '4x 200 metros fluidos apenas para manter o estímulo neuromuscular.', speedRange: [9.8, 10.3] },
+            recovery: { text: '90 segundos de caminhada leve entre repetições.', speedRange: [5.0, 5.8] },
+            cooldown: { text: '8 min de trote muito leve (~0,9 km).', speedRange: [5.5, 6.6] },
+            coachTip: 'Treino curto e prazeroso para manter a leveza nas pernas.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Semana Regenerativa • Postura e Soltura',
+            duration: '40 min',
+            rpe: 'RPE 4,5–5/10',
+            hrZone: 'Zona 1 – Zona 2 (55%–68% FCmáx)',
+            trainingLoad: 'Baixa / Regenerativa',
+            alignment: 'Sessão leve de membros superiores, respiração e mobilidade torácica com o personal.',
+            coachTip: 'Saia da aula sentindo-se mais descansada do que entrou.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'easy',
+            distanceKm: 3.5,
+            duration: '25–28 min',
+            title: 'Corrida 2: Trote Regenerativo',
+            subtitle: '3,5 km bem soltos',
+            rpe: 'RPE 4,5/10',
+            mainSpeedRange: [7.8, 8.3],
+            incline: '0,5%–1,0%',
+            warmup: { text: '4 min caminhando/trotando suave.', speedRange: [6.5, 7.2] },
+            mainSet: { text: '3,5 km em ritmo bem confortável, sem pressão de tempo.', speedRange: [7.8, 8.3] },
+            cooldown: { text: '3 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Mantenha a FC em Zona 2 baixa no relógio durante todo o trote.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Semana Regenerativa • Equilíbrio & Core',
+            duration: '35–40 min',
+            rpe: 'RPE 4,5–5/10',
+            hrZone: 'Zona 1 – Zona 2 (55%–68% FCmáx)',
+            trainingLoad: 'Baixa / Regenerativa',
+            alignment: 'Peça ao personal foco em estabilidade de tornozelo, equilíbrio e liberação miofascial leve.',
+            coachTip: 'Prepara seu corpo para entrar com energia total na Fase 2.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 5.0,
+            duration: '35–39 min',
+            title: 'Corrida 3: Longão Regenerativo',
+            subtitle: '5,0 km confortáveis',
+            rpe: 'RPE 5,5/10',
+            mainSpeedRange: [8.1, 8.6],
+            incline: '1,0%',
+            warmup: { text: '1,0 km bem leve.', speedRange: [7.2, 7.7] },
+            mainSet: { text: '4,0 km em ritmo tranquilo de longão.', speedRange: [8.1, 8.6] },
+            cooldown: { text: '4 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Perceba como 5 km agora parecem muito mais fáceis do que na Semana 1!'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Transição para a Fase 2',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Descanso completo para iniciar a Fase 2 (Resistência & Ritmo Sustentado).',
+            coachTip: 'Primeiro mês concluído com sucesso!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 5 ====================
+      {
+        week: 5,
+        phase: 'Fase 2: Resistência e Ritmo',
+        badge: 'Início Fase 2',
+        badgeType: 'tempo',
+        focus: 'Início da Fase 2: tiros sobem para 600m, corrida leve de 5,0 km e longão de 6,5 km.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Retomada de força funcional & core',
+            duration: '50 min',
+            rpe: 'RPE 6,5–7/10',
+            hrZone: 'Zona 2 – Zona 3 (68%–80% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Retomamos a carga normal: sugira ao personal fortalecer cadeia posterior, panturrilhas e core, preservando frescor para os tiros de 600m de amanhã.',
+            coachTip: 'Panturrilhas fortes protegem seus tendões agora que os longões passam de 6 km.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 5.5,
+            duration: '40–44 min',
+            title: 'Corrida 1: Intervalado Médio (600m)',
+            subtitle: '4x 600m em ritmo firme (pausa 2 min)',
+            rpe: 'RPE 8/10',
+            mainSpeedRange: [9.8, 10.4],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote leve (~1,4 km).', speedRange: [7.3, 7.9] },
+            mainSet: { text: '4 repetições de 600 metros em ritmo firme e constante.', speedRange: [9.8, 10.4] },
+            recovery: { text: '2 minutos de trote leve ou caminhada rápida entre blocos.', speedRange: [5.4, 6.4] },
+            cooldown: { text: '6 min de desaquecimento (~0,7 km).', speedRange: [5.5, 6.8] },
+            coachTip: 'Como o tiro aumentou de 400m para 600m, dose o ritmo para manter qualidade até o 4º bloco.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Superiores & Estabilidade Postural',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 (60%–74% FCmáx)',
+            trainingLoad: 'Moderada / Controlada',
+            alignment: 'Foco em membros superiores e anti-rotação de tronco com o personal enquanto as pernas absorvem os tiros de 600m.',
+            coachTip: 'Acompanhe no relógio a recuperação da frequência cardíaca entre séries.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'easy',
+            distanceKm: 5.0,
+            duration: '34–38 min',
+            title: 'Corrida 2: Corrida Leve Aeróbica',
+            subtitle: '5,0 km contínuos em ritmo confortável',
+            rpe: 'RPE 5/10',
+            mainSpeedRange: [8.2, 8.8],
+            incline: '1,0%',
+            warmup: { text: '5 min iniciais progressivos.', speedRange: [7.1, 7.7] },
+            mainSet: { text: '5,0 km contínuos em ritmo aeróbico estável.', speedRange: [8.2, 8.8] },
+            cooldown: { text: '3 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Na semana que vem, este treino de quinta-feira evoluirá para o Tempo Run!'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Pré-Longão de 6,5 km',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 – Zona 3 (65%–76% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Alinhe com o personal para evitar sobrecarga de membros inferiores antes do longão de 6,5 km de amanhã.',
+            coachTip: 'Hidrate-se bem ao longo do dia.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 6.5,
+            duration: '44–49 min',
+            title: 'Corrida 3: Longão de Resistência',
+            subtitle: '6,5 km — novo recorde pessoal!',
+            rpe: 'RPE 6/10',
+            mainSpeedRange: [8.4, 9.0],
+            incline: '1,0%',
+            warmup: { text: '1,3 km em ritmo bem tranquilo.', speedRange: [7.4, 8.0] },
+            mainSet: { text: '5,2 km contínuos em ritmo constante de longão.', speedRange: [8.4, 9.0] },
+            cooldown: { text: '4 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: '6,5 km concluídos! Leve uma garrafa de água para beber pequenos goles a cada 15 minutos.'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Dia de recuperação completa',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Descanso completo de corrida e funcional.',
+            coachTip: 'Ótima evolução de resistência aeróbica!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 6 ====================
+      {
+        week: 6,
+        phase: 'Fase 2: Resistência e Ritmo',
+        badge: 'Tempo Run & 7K',
+        badgeType: 'tempo',
+        focus: 'Avanço para 5x 600m, estreia do Tempo Run (5,2 km) e conquista da marca de 7,0 km no longão.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Força de base e estabilidade de quadril',
+            duration: '50 min',
+            rpe: 'RPE 6,5–7/10',
+            hrZone: 'Zona 2 – Zona 3 (68%–80% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Peça ao personal manutenção de força funcional e core sem fadiga residual excessiva nas coxas.',
+            coachTip: 'Mantenha atenção à simetria dos movimentos unilaterais.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 5.8,
+            duration: '42–46 min',
+            title: 'Corrida 1: Intervalado Médio (600m)',
+            subtitle: '5x 600m em ritmo firme (pausa 2 min)',
+            rpe: 'RPE 8/10',
+            mainSpeedRange: [9.9, 10.5],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote leve (~1,4 km).', speedRange: [7.3, 7.9] },
+            mainSet: { text: '5 repetições de 600 metros em ritmo firme e cadência rápida.', speedRange: [9.9, 10.5] },
+            recovery: { text: '2 minutos de trote leve ou caminhada entre cada tiro.', speedRange: [5.4, 6.4] },
+            cooldown: { text: '6 min de desaquecimento (~0,7 km).', speedRange: [5.5, 6.8] },
+            coachTip: 'Total de 3 km de estímulo rápido somados ao aquecimento e volta à calma.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Superiores & Mobilidade Articular',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 (60%–74% FCmáx)',
+            trainingLoad: 'Moderada / Controlada',
+            alignment: 'Dia ideal para trabalhar tronco, braços e mobilidade enquanto suas pernas se preparam para o primeiro Tempo Run amanhã.',
+            coachTip: 'Controle respiratório durante toda a aula.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'tempo',
+            distanceKm: 5.2,
+            duration: '35–39 min',
+            title: 'Corrida 2: Estreia do Tempo Run (Ritmo)',
+            subtitle: '5,2 km totais (bloco forte de 2,5 km)',
+            rpe: 'RPE 7,5/10',
+            mainSpeedRange: [9.2, 9.8],
+            incline: '1,0%',
+            warmup: { text: '1,5 km em ritmo leve para aquecer.', speedRange: [7.5, 8.1] },
+            mainSet: { text: '2,5 km contínuos em ritmo sustentado de prova (esforço firme, sem sprint).', speedRange: [9.2, 9.8] },
+            cooldown: { text: '1,2 km final bem solto para volta à calma.', speedRange: [6.8, 7.5] },
+            coachTip: 'O Tempo Run ensina seu corpo a sustentar o ritmo dos 10 km com conforto mental.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Pré-Longão de 7,0 km',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 – Zona 3 (65%–76% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Comunique ao personal o longão de 7,0 km amanhã: priorize core e superiores sem impacto nas pernas.',
+            coachTip: 'Evite exercícios novos que gerem dor muscular tardia.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 7.0,
+            duration: '47–52 min',
+            title: 'Corrida 3: Longão de 7,0 km',
+            subtitle: '70% da distância oficial dos 10 km!',
+            rpe: 'RPE 6/10',
+            mainSpeedRange: [8.4, 9.0],
+            incline: '1,0%',
+            warmup: { text: '1,5 km em ritmo bem tranquilo.', speedRange: [7.4, 8.0] },
+            mainSet: { text: '5,5 km contínuos em ritmo de longão uniforme.', speedRange: [8.4, 9.0] },
+            cooldown: { text: '4 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Metade do ciclo concluída com 7 km completos! Excelente marco.'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Fechamento da Semana 6',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Dia livre para recuperação total.',
+            coachTip: 'Você já corre 70% da prova com segurança!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 7 ====================
+      {
+        week: 7,
+        phase: 'Fase 2: Resistência e Ritmo',
+        badge: 'Tiros 800m & 8,5K',
+        badgeType: 'tempo',
+        focus: 'Evolução dos tiros para 4x 800m, Tempo Run com 3 km fortes e longão de 8,5 km.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Blindagem articular para volume alto',
+            duration: '50 min',
+            rpe: 'RPE 6,5/10',
+            hrZone: 'Zona 2 – Zona 3 (68%–78% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Semana de 20 km na corrida: peça ao personal foco em estabilidade de quadril/core e força controlada, sem exaustão muscular.',
+            coachTip: 'Nesta etapa, o funcional protege suas articulações enquanto a corrida exige mais.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 6.2,
+            duration: '44–48 min',
+            title: 'Corrida 1: Intervalado Longo (800m)',
+            subtitle: '4x 800m em ritmo forte (pausa 2 min)',
+            rpe: 'RPE 8,5/10',
+            mainSpeedRange: [9.8, 10.4],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote leve (~1,4 km).', speedRange: [7.4, 8.0] },
+            mainSet: { text: '4 repetições de 800 metros em ritmo forte e estável.', speedRange: [9.8, 10.4] },
+            recovery: { text: '2 minutos de trote leve ou caminhada entre cada bloco de 800m.', speedRange: [5.4, 6.4] },
+            cooldown: { text: '6 min de desaquecimento (~0,7 km).', speedRange: [5.5, 6.8] },
+            coachTip: 'Nos tiros de 800m, controle os primeiros 400m para não perder velocidade na segunda metade.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Superiores & Mobilidade pós-800m',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 (60%–73% FCmáx)',
+            trainingLoad: 'Moderada / Controlada',
+            alignment: 'Sessão de membros superiores, postura e mobilidade para aliviar a rigidez dos tiros de 800m.',
+            coachTip: 'Verifique no relógio se sua FC cai rapidamente nos intervalos de descanso.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'tempo',
+            distanceKm: 5.3,
+            duration: '36–40 min',
+            title: 'Corrida 2: Tempo Run (3,0 km fortes)',
+            subtitle: '5,3 km totais (bloco sustentado de 3,0 km)',
+            rpe: 'RPE 7,5/10',
+            mainSpeedRange: [9.3, 9.9],
+            incline: '1,0%',
+            warmup: { text: '1,3 km em ritmo leve para aquecer.', speedRange: [7.5, 8.1] },
+            mainSet: { text: '3,0 km contínuos sustentando ritmo de prova.', speedRange: [9.3, 9.9] },
+            cooldown: { text: '1,0 km final bem leve para volta à calma.', speedRange: [6.8, 7.5] },
+            coachTip: 'Mantenha cadência firme e respiração controlada durante os 3 km centrais.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Pré-Longão de 8,5 km',
+            duration: '40–45 min',
+            rpe: 'RPE 5,5–6/10',
+            hrZone: 'Zona 2 (60%–74% FCmáx)',
+            trainingLoad: 'Moderada / Leve',
+            alignment: 'Véspera do maior longão até aqui (8,5 km): solicite ao personal treino focado em core e superiores sem desgaste nas pernas.',
+            coachTip: 'Priorize hidratação e carboidratos no jantar.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 8.5,
+            duration: '57–63 min',
+            title: 'Corrida 3: Longão de 8,5 km',
+            subtitle: 'Salto de confiança próximo aos 10 km!',
+            rpe: 'RPE 6,5/10',
+            mainSpeedRange: [8.4, 9.0],
+            incline: '1,0%',
+            warmup: { text: '1,5 km bem tranquilo.', speedRange: [7.4, 8.0] },
+            mainSet: { text: '7,0 km contínuos em ritmo de longão estável.', speedRange: [8.4, 9.0] },
+            cooldown: { text: '4 min de caminhada e hidratação.', speedRange: [5.0, 5.5] },
+            coachTip: '8,5 km completos! Você já está a apenas 1,5 km da distância da prova.'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Pausa obrigatória após 8,5 km',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Descanso total. Semana que vem teremos a 2ª semana regenerativa antes do bloco de pico!',
+            coachTip: 'Excelente trabalho na Semana 7!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 8 (REGENERATIVA) ====================
+      {
+        week: 8,
+        phase: 'Fase 2: Resistência e Ritmo',
+        badge: 'Semana Regenerativa',
+        badgeType: 'regen',
+        focus: 'Segunda semana regenerativa (-25% de volume): recupera músculos e tendões antes das semanas de pico (S9–S10).',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Semana Regenerativa • Mobilidade & Core',
+            duration: '40 min',
+            rpe: 'RPE 4,5–5/10',
+            hrZone: 'Zona 1 – Zona 2 (55%–68% FCmáx)',
+            trainingLoad: 'Baixa / Regenerativa',
+            alignment: 'Comunique ao personal a 2ª Semana Regenerativa: reduza intensidade e cargas em ~25%, priorizando mobilidade de quadril/tornozelo e core suave.',
+            coachTip: 'Acompanhe no smartwatch a queda saudável da Carga de Treinamento.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 4.5,
+            duration: '32–36 min',
+            title: 'Corrida 1: Tiros Controlados (Regenerativo)',
+            subtitle: '4x 400m fluidos com pausa ampla',
+            rpe: 'RPE 7,5/10',
+            mainSpeedRange: [9.9, 10.4],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote bem leve (~1,4 km).', speedRange: [7.2, 7.7] },
+            mainSet: { text: '4x 400 metros soltos e técnicos.', speedRange: [9.9, 10.4] },
+            recovery: { text: '90 segundos de caminhada leve entre repetições.', speedRange: [5.0, 5.8] },
+            cooldown: { text: '7 min de trote leve (~0,8 km).', speedRange: [5.5, 6.7] },
+            coachTip: 'Mantém a agilidade sem acumular cansaço.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Semana Regenerativa • Postura e Soltura',
+            duration: '40 min',
+            rpe: 'RPE 4,5–5/10',
+            hrZone: 'Zona 1 – Zona 2 (55%–68% FCmáx)',
+            trainingLoad: 'Baixa / Regenerativa',
+            alignment: 'Sessão leve de membros superiores, respiração e mobilidade com o personal.',
+            coachTip: 'Use a aula para soltar tensões acumuladas.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'easy',
+            distanceKm: 4.0,
+            duration: '28–31 min',
+            title: 'Corrida 2: Corrida Leve Regenerativa',
+            subtitle: '4,0 km bem confortáveis',
+            rpe: 'RPE 4,5/10',
+            mainSpeedRange: [8.0, 8.5],
+            incline: '0,5%–1,0%',
+            warmup: { text: '4 min iniciais suaves.', speedRange: [6.8, 7.4] },
+            mainSet: { text: '4,0 km em Zona 2 confortável.', speedRange: [8.0, 8.5] },
+            cooldown: { text: '3 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Corra pela sensação de leveza.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Semana Regenerativa • Estabilidade Suave',
+            duration: '35–40 min',
+            rpe: 'RPE 4,5–5/10',
+            hrZone: 'Zona 1 – Zona 2 (55%–68% FCmáx)',
+            trainingLoad: 'Baixa / Regenerativa',
+            alignment: 'Treino leve de equilíbrio, core e alongamento ativo com o personal.',
+            coachTip: 'Pernas totalmente frescas para entrar na Fase 3.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 6.5,
+            duration: '44–48 min',
+            title: 'Corrida 3: Longão Regenerativo',
+            subtitle: '6,5 km em ritmo tranquilo',
+            rpe: 'RPE 5,5/10',
+            mainSpeedRange: [8.2, 8.8],
+            incline: '1,0%',
+            warmup: { text: '1,2 km bem leve.', speedRange: [7.3, 7.8] },
+            mainSet: { text: '5,3 km em ritmo confortável de longão.', speedRange: [8.2, 8.8] },
+            cooldown: { text: '4 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Baterias recarregadas para as semanas de pico (S9 e S10)!'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Pronta para a Fase 3: Pico & Polimento',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Descanso completo antes das 4 semanas finais do ciclo.',
+            coachTip: 'Dois terços da jornada concluídos!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 9 ====================
+      {
+        week: 9,
+        phase: 'Fase 3: Pico e Polimento',
+        badge: 'Construção de Pico',
+        badgeType: 'tempo',
+        focus: 'Avanço para 5x 800m, Tempo Run de 6,0 km (3,5 km fortes) e longão de 9,0 km.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Manutenção de força sem dor tardia',
+            duration: '45–50 min',
+            rpe: 'RPE 6,5/10',
+            hrZone: 'Zona 2 – Zona 3 (66%–78% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Entramos na Fase 3: alinhe com o personal para manter força funcional com 2–3 repetições na reserva, sem gerar dor muscular nas pernas.',
+            coachTip: 'Foco em qualidade técnica e estabilidade de core.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 7.0,
+            duration: '49–53 min',
+            title: 'Corrida 1: Intervalado Longo (5x 800m)',
+            subtitle: '5x 800m em ritmo forte (pausa 2 min)',
+            rpe: 'RPE 8,5/10',
+            mainSpeedRange: [9.9, 10.5],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote leve (~1,4 km).', speedRange: [7.4, 8.0] },
+            mainSet: { text: '5 repetições de 800 metros em ritmo forte e consistente.', speedRange: [9.9, 10.5] },
+            recovery: { text: '2 minutos de trote leve ou caminhada entre cada bloco.', speedRange: [5.4, 6.4] },
+            cooldown: { text: '6 min de desaquecimento (~0,7 km).', speedRange: [5.5, 6.8] },
+            coachTip: '4,0 km totais em ritmo de tiro somados ao aquecimento e volta à calma!'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Superiores & Mobilidade pós-5x800m',
+            duration: '45 min',
+            rpe: 'RPE 6/10',
+            hrZone: 'Zona 2 (60%–73% FCmáx)',
+            trainingLoad: 'Moderada / Controlada',
+            alignment: 'Priorize tronco, postura e mobilidade com o personal para recuperar as pernas para o Tempo Run de amanhã.',
+            coachTip: 'Acompanhe sua FC de recuperação no relógio.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'tempo',
+            distanceKm: 6.0,
+            duration: '40–44 min',
+            title: 'Corrida 2: Tempo Run (3,5 km fortes)',
+            subtitle: '6,0 km totais (bloco sustentado de 3,5 km)',
+            rpe: 'RPE 7,5–8/10',
+            mainSpeedRange: [9.3, 9.9],
+            incline: '1,0%',
+            warmup: { text: '1,5 km em ritmo leve para aquecer.', speedRange: [7.5, 8.1] },
+            mainSet: { text: '3,5 km contínuos sustentando o ritmo alvo da prova de 10 km.', speedRange: [9.3, 9.9] },
+            cooldown: { text: '1,0 km final bem solto.', speedRange: [6.8, 7.5] },
+            coachTip: 'Treino-chave para ganhar confiança no ritmo dos 10 km.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Pré-Longão de 9,0 km',
+            duration: '40 min',
+            rpe: 'RPE 5,5–6/10',
+            hrZone: 'Zona 2 (60%–73% FCmáx)',
+            trainingLoad: 'Moderada / Leve',
+            alignment: 'Véspera dos 9,0 km: peça ao personal treino leve focado em core e superiores sem impacto.',
+            coachTip: 'Deixe roupa, tênis e garrafa separados para amanhã.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 9.0,
+            duration: '60–66 min',
+            title: 'Corrida 3: Longão de 9,0 km',
+            subtitle: 'Apenas 1 km abaixo da distância oficial!',
+            rpe: 'RPE 6,5/10',
+            mainSpeedRange: [8.5, 9.1],
+            incline: '1,0%',
+            warmup: { text: '1,5 km bem controlado.', speedRange: [7.5, 8.0] },
+            mainSet: { text: '7,5 km contínuos em ritmo constante de longão.', speedRange: [8.5, 9.1] },
+            cooldown: { text: '4 min de caminhada e hidratação.', speedRange: [5.0, 5.5] },
+            coachTip: '9 km concluídos! Você já provou que tem resistência para os 10 km.'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Recuperação antes da Semana de Pico',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Descanso completo antes da Semana 10 (Pico do Ciclo).',
+            coachTip: 'Sono de qualidade e boa alimentação hoje!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 10 (PICO 9,5 KM) ====================
+      {
+        week: 10,
+        phase: 'Fase 3: Pico e Polimento',
+        badge: 'Pico 9,5 km',
+        badgeType: 'peak',
+        focus: 'Semana ápice do ciclo (23,2 km): 5x 800m, Tempo Run de 6,5 km (4 km fortes) e ensaio geral de 9,5 km.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Semana de Pico • Manutenção & Core',
+            duration: '45 min',
+            rpe: 'RPE 6–6,5/10',
+            hrZone: 'Zona 2 – Zona 3 (65%–76% FCmáx)',
+            trainingLoad: 'Moderada',
+            alignment: 'Semana de maior volume de corrida do ciclo: alinhe com o personal para manter estímulo neuromuscular sem fadiga muscular.',
+            coachTip: 'A partir da próxima semana, a carga do funcional também entra em polimento.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 7.2,
+            duration: '50–54 min',
+            title: 'Corrida 1: Intervalado de Pico (5x 800m)',
+            subtitle: '5x 800m consolidando velocidade',
+            rpe: 'RPE 8,5/10',
+            mainSpeedRange: [10.0, 10.6],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote leve (~1,5 km).', speedRange: [7.4, 8.0] },
+            mainSet: { text: '5 repetições de 800 metros com postura firme e cadência rápida.', speedRange: [10.0, 10.6] },
+            recovery: { text: '2 minutos de trote leve ou caminhada entre cada bloco.', speedRange: [5.4, 6.4] },
+            cooldown: { text: '6 min de desaquecimento (~0,8 km).', speedRange: [5.5, 6.8] },
+            coachTip: 'Compare sua sensação com a Semana 7: sua evolução é nítida!'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Superiores & Mobilidade Articular',
+            duration: '40–45 min',
+            rpe: 'RPE 5,5–6/10',
+            hrZone: 'Zona 2 (60%–72% FCmáx)',
+            trainingLoad: 'Moderada / Controlada',
+            alignment: 'Foco em tronco, mobilidade e recuperação ativa antes do maior Tempo Run do plano amanhã.',
+            coachTip: 'Mantenha excelente hidratação.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'tempo',
+            distanceKm: 6.5,
+            duration: '43–47 min',
+            title: 'Corrida 2: Tempo Run de Pico (4,0 km fortes)',
+            subtitle: '6,5 km totais (bloco sustentado de 4,0 km)',
+            rpe: 'RPE 8/10',
+            mainSpeedRange: [9.4, 10.0],
+            incline: '1,0%',
+            warmup: { text: '1,5 km em ritmo leve para aquecer.', speedRange: [7.5, 8.1] },
+            mainSet: { text: '4,0 km contínuos sustentando ritmo de prova nos 10 km.', speedRange: [9.4, 10.0] },
+            cooldown: { text: '1,0 km final bem leve.', speedRange: [6.8, 7.5] },
+            coachTip: 'Maior bloco contínuo em ritmo de prova de todo o ciclo!'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Véspera do Ensaio Geral de 9,5 km',
+            duration: '35–40 min',
+            rpe: 'RPE 5–5,5/10',
+            hrZone: 'Zona 2 (58%–70% FCmáx)',
+            trainingLoad: 'Leve / Controlada',
+            alignment: 'Avise o personal que amanhã você fará o longão máximo de 9,5 km: faça apenas mobilidade, core leve e superiores.',
+            coachTip: 'Nenhum exercício de impacto ou carga nas pernas hoje.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 9.5,
+            duration: '63–69 min',
+            title: 'Corrida 3: Longão de Pico (9,5 km)',
+            subtitle: 'Ensaio geral completo para os 10 km!',
+            rpe: 'RPE 6,5/10',
+            mainSpeedRange: [8.5, 9.1],
+            incline: '1,0%',
+            warmup: { text: '1,5 km bem controlado.', speedRange: [7.5, 8.0] },
+            mainSet: { text: '8,0 km contínuos em ritmo constante de longão. Teste tênis, meia, roupa e hidratação da prova.', speedRange: [8.5, 9.1] },
+            cooldown: { text: '5 min de caminhada e hidratação.', speedRange: [5.0, 5.5] },
+            coachTip: '9,5 km concluídos! O trabalho pesado está feito — agora entramos no Polimento!'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Início do Polimento (Taper)',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Parabéns pelo pico do ciclo! Nas próximas 2 semanas reduzimos o volume para você chegar inteira aos 10 km.',
+            coachTip: 'Celebre a conclusão dos 9,5 km!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 11 (POLIMENTO) ====================
+      {
+        week: 11,
+        phase: 'Fase 3: Pico e Polimento',
+        badge: 'Polimento',
+        badgeType: 'regen',
+        focus: 'Redução de ~40% no volume de corrida e queda de ~30% na carga do funcional para supercompensação.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Polimento • Carga Reduzida (-30%)',
+            duration: '40 min',
+            rpe: 'RPE 5/10',
+            hrZone: 'Zona 1 – Zona 2 (58%–70% FCmáx)',
+            trainingLoad: 'Leve / Polimento',
+            alignment: 'Comunique ao personal o início do Polimento (faltam 2 semanas para os 10 km): reduza cargas e volume em ~30%, mantendo tônus e mobilidade sem fadiga.',
+            coachTip: 'Seu smartwatch deve mostrar o Status de Treino entrando em "Pico / Recuperação".'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'interval',
+            distanceKm: 4.5,
+            duration: '32–36 min',
+            title: 'Corrida 1: Tiros Curtos de Polimento',
+            subtitle: '4x 400m no ritmo alvo dos 10 km',
+            rpe: 'RPE 7/10',
+            mainSpeedRange: [9.4, 10.0],
+            incline: '1,0%',
+            warmup: { text: '10 min de trote bem leve (~1,4 km).', speedRange: [7.2, 7.8] },
+            mainSet: { text: '4x 400 metros exatamente na velocidade alvo da sua prova de 10 km.', speedRange: [9.4, 10.0] },
+            recovery: { text: '90 segundos de caminhada leve entre repetições.', speedRange: [5.0, 5.8] },
+            cooldown: { text: '7 min de trote leve (~0,8 km).', speedRange: [5.5, 6.7] },
+            coachTip: 'Serve para memorizar a velocidade confortável e eficiente da prova.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Polimento • Superiores & Mobilidade',
+            duration: '35–40 min',
+            rpe: 'RPE 5/10',
+            hrZone: 'Zona 1 – Zona 2 (58%–68% FCmáx)',
+            trainingLoad: 'Leve / Polimento',
+            alignment: 'Sessão curta e leve de membros superiores, core e mobilidade articular com o personal.',
+            coachTip: 'Saia da aula sentindo-se leve e disposta.'
+          },
+          {
+            day: 4,
+            type: 'run',
+            category: 'tempo',
+            distanceKm: 4.0,
+            duration: '28–31 min',
+            title: 'Corrida 2: Tempo Run Curto de Polimento',
+            subtitle: '4,0 km totais (bloco de 2,0 km em ritmo de prova)',
+            rpe: 'RPE 7/10',
+            mainSpeedRange: [9.3, 9.9],
+            incline: '1,0%',
+            warmup: { text: '1,2 km em ritmo leve.', speedRange: [7.4, 7.9] },
+            mainSet: { text: '2,0 km contínuos na velocidade alvo dos 10 km.', speedRange: [9.3, 9.9] },
+            cooldown: { text: '0,8 km final bem solto.', speedRange: [6.5, 7.2] },
+            coachTip: 'Curto e preciso para manter o ritmo vivo sem gastar reservas.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Polimento • Soltura & Core Leve',
+            duration: '35 min',
+            rpe: 'RPE 4,5–5/10',
+            hrZone: 'Zona 1 – Zona 2 (55%–68% FCmáx)',
+            trainingLoad: 'Leve / Polimento',
+            alignment: 'Peça ao personal apenas mobilidade dinâmica, core leve e alongamento suave — zero carga nas pernas.',
+            coachTip: 'Evite qualquer exercício diferente da sua rotina.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'long',
+            distanceKm: 6.0,
+            duration: '41–45 min',
+            title: 'Corrida 3: Longão Reduzido de Polimento',
+            subtitle: '6,0 km confortáveis',
+            rpe: 'RPE 5,5/10',
+            mainSpeedRange: [8.3, 8.9],
+            incline: '1,0%',
+            warmup: { text: '1,2 km bem leve.', speedRange: [7.3, 7.8] },
+            mainSet: { text: '4,8 km em ritmo confortável de longão.', speedRange: [8.3, 8.9] },
+            cooldown: { text: '4 min de caminhada.', speedRange: [5.0, 5.5] },
+            coachTip: 'Último longão antes da semana dos 10 km! Aproveite a sensação de facilidade.'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Descanso Total & Recuperação',
+            subtitle: 'Entrando na Semana do Desafio 10K!',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Durma bem e reforce a hidratação. A grande semana chegou!',
+            coachTip: 'Tudo pronto para a Semana 12!'
+          }
+        ]
+      },
+
+      // ==================== SEMANA 12 (DESAFIO 10 KM) ====================
+      {
+        week: 12,
+        phase: 'Fase 3: Pico e Polimento',
+        badge: 'Desafio 10 km',
+        badgeType: 'race',
+        focus: 'Semana da conquista! Ativação leve no início da semana, descanso total pré-prova e seus 10 km contínuos no Dia 6.',
+        days: [
+          {
+            day: 1,
+            type: 'func',
+            title: 'Funcional 1: Aula com Personal',
+            subtitle: 'Semana da Prova • Mobilidade & Ativação',
+            duration: '30–35 min',
+            rpe: 'RPE 4–4,5/10',
+            hrZone: 'Zona 1 – Zona 2 (55%–66% FCmáx)',
+            trainingLoad: 'Baixa / Regenerativa',
+            alignment: 'Semana dos 10 km! Alinhe com o personal uma aula puramente de mobilidade articular e ativação leve de core, sem qualquer desgaste muscular.',
+            coachTip: 'Você deve sair da aula sentindo energia e leveza.'
+          },
+          {
+            day: 2,
+            type: 'run',
+            category: 'easy',
+            distanceKm: 3.3,
+            duration: '24–27 min',
+            title: 'Corrida 1: Trote de Ativação Pré-Prova',
+            subtitle: '2,8 km leves + 3 acelerações curtas de 80m',
+            rpe: 'RPE 5/10',
+            mainSpeedRange: [8.0, 8.5],
+            incline: '0,5%–1,0%',
+            warmup: { text: '4 min de caminhada e trote suave.', speedRange: [6.5, 7.2] },
+            mainSet: { text: '2,4 km de trote bem leve seguidos de 3 acelerações curtas de 80m (~25s cada) com 1 min de caminhada entre elas.', speedRange: [8.0, 8.5] },
+            cooldown: { text: '3 min de caminhada leve.', speedRange: [5.0, 5.5] },
+            coachTip: 'As 3 acelerações curtas (a ~9,8 km/h) deixam as pernas reativas sem gastar energia.'
+          },
+          {
+            day: 3,
+            type: 'func',
+            title: 'Funcional 2: Aula com Personal',
+            subtitle: 'Semana da Prova • Soltura & Respiração',
+            duration: '30 min',
+            rpe: 'RPE 3,5–4/10',
+            hrZone: 'Zona 1 – Zona 2 (50%–65% FCmáx)',
+            trainingLoad: 'Baixa / Regenerativa',
+            alignment: 'Sessão curta de mobilidade torácica, alongamento dinâmico e respiração com o personal.',
+            coachTip: 'Faltam apenas 3 dias para os seus 10 km!'
+          },
+          {
+            day: 4,
+            type: 'rest',
+            title: 'Descanso Ativo & Preparação Pré-10K',
+            subtitle: 'Preservação total de energia (sem corrida)',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação Total',
+            alignment: 'Dia sem corrida para maximizar seus estoques de glicogênio muscular. Hidrate-se bem e evite ficar muito tempo em pé.',
+            coachTip: 'Revise seu planejamento nutricional e o horário da corrida de sábado.'
+          },
+          {
+            day: 5,
+            type: 'func',
+            title: 'Funcional 3: Aula com Personal',
+            subtitle: 'Véspera dos 10 km • Liberação & Mobilidade',
+            duration: '20–25 min',
+            rpe: 'RPE 3/10',
+            hrZone: 'Zona 1 (< 60% FCmáx)',
+            trainingLoad: 'Mínima / Soltura',
+            alignment: 'Véspera do desafio! Faça com seu personal apenas 20 min de alongamentos suaves, mobilidade leve e liberação miofascial — zero força ou impacto.',
+            coachTip: 'Separe tênis, meias, roupa, relógio carregado e garrafa de água antes de dormir.'
+          },
+          {
+            day: 6,
+            type: 'run',
+            category: 'race',
+            distanceKm: 10.0,
+            duration: '63–70 min',
+            title: 'CORRIDA 2: DESAFIO / PROVA 10 KM!',
+            subtitle: '10,0 km contínuos — A grande conquista!',
+            rpe: 'RPE 8,5/10',
+            mainSpeedRange: [9.0, 9.7],
+            incline: '1,0%',
+            warmup: { text: '6 min de caminhada + 4 min de trote bem leve antes de iniciar os 10 km.', speedRange: [6.8, 7.6] },
+            mainSet: { text: 'Estratégia 10 km: Km 1–3 controlados (limite inferior da faixa); Km 4–7 encaixe seu ritmo firme; Km 8–10 acelere progressivamente até completar 10,0 km!', speedRange: [9.0, 9.7] },
+            cooldown: { text: '6 min de caminhada leve, hidratação e comemoração!', speedRange: [4.8, 5.5] },
+            coachTip: 'Você treinou 12 semanas com inteligência e disciplina. Confie no seu corpo e conquiste seus 10 km!'
+          },
+          {
+            day: 7,
+            type: 'rest',
+            title: 'Celebração & Recuperação Pós-10K',
+            subtitle: 'Parabéns, corredora de 10 km!',
+            duration: 'Livre',
+            rpe: 'RPE 1/10',
+            hrZone: 'Zona 1 (Repouso)',
+            trainingLoad: 'Recuperação & Celebração',
+            alignment: 'Descanse, celebre sua conquista e registre seu tempo final e métricas do smartwatch nas anotações da Semana 12!',
+            coachTip: 'Missão cumprida: 12 semanas, 71 treinos e 10 km conquistados!'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * ESTADO GLOBAL PERSISTIDO NO LOCALSTORAGE
+     */
+    const STORAGE_KEY = 'plano_10k_12semanas_esteira_v2';
+
+    const DEFAULT_STATE = {
+      activeTab: 'weekly', // 'weekly' | 'overview' | 'guide'
+      selectedWeek: 1,
+      workoutFilter: 'all', // 'all' | 'run' | 'func' | 'pending'
+      speedProfile: 'standard', // 'comfort' | 'standard' | 'strong'
+      completed: {}, // { "w1-d1": true }
+      notes: {}, // { "w1-d1": { metric1: "", metric2: "", text: "" } }
+      openNotes: {} // { "w1-d1": true }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(saved);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          completed: parsed.completed || {},
+          notes: parsed.notes || {},
+          openNotes: parsed.openNotes || {}
+        };
+      } catch (e) {
+        console.warn('Erro ao carregar localStorage:', e);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Erro ao salvar localStorage:', e);
+      }
+    }
+
+    /**
+     * UTILITÁRIOS DE FORMATAÇÃO E CÁLCULO DE VELOCIDADE NA ESTEIRA
+     */
+    function getActiveProfile() {
+      return SPEED_PROFILES[state.speedProfile] || SPEED_PROFILES.standard;
+    }
+
+    function formatSpeedNumber(val) {
+      return val.toFixed(1).replace('.', ',');
+    }
+
+    function formatSpeedRange(baseRange) {
+      const offset = getActiveProfile().offset;
+      const minVal = Math.max(4.5, baseRange[0] + offset);
+      const maxVal = Math.max(minVal + 0.3, baseRange[1] + offset);
+      return `${formatSpeedNumber(minVal)} – ${formatSpeedNumber(maxVal)} km/h`;
+    }
+
+    function formatKm(val) {
+      return val.toFixed(1).replace('.', ',');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastText');
+      txt.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    /**
+     * AÇÕES DE NAVEGAÇÃO E INTERAÇÃO
+     */
+    function switchMainTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      renderAll();
+    }
+
+    function selectWeek(weekNum) {
+      state.selectedWeek = weekNum;
+      if (state.activeTab !== 'weekly') {
+        state.activeTab = 'weekly';
+      }
+      saveState();
+      renderAll();
+    }
+
+    function setWorkoutFilter(filterId) {
+      state.workoutFilter = filterId;
+      saveState();
+      renderWeeklyTab();
+    }
+
+    function setSpeedProfile(profileId) {
+      if (!SPEED_PROFILES[profileId]) return;
+      state.speedProfile = profileId;
+      saveState();
+      renderAll();
+      showToast(`Esteira ajustada: ${SPEED_PROFILES[profileId].label}`);
+    }
+
+    function toggleCompleteWorkout(key, label) {
+      const wasDone = Boolean(state.completed[key]);
+      if (wasDone) {
+        delete state.completed[key];
+        showToast(`Treino reaberto: ${label}`);
+      } else {
+        state.completed[key] = true;
+        showToast(`Concluído! ${label} ✓`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleNoteDrawer(key) {
+      state.openNotes[key] = !state.openNotes[key];
+      saveState();
+      renderWeeklyTab();
+    }
+
+    function updateWorkoutNote(key, field, value) {
+      if (!state.notes[key]) {
+        state.notes[key] = { metric1: '', metric2: '', text: '' };
+      }
+      state.notes[key][field] = value;
+      saveState();
+    }
+
+    function saveNoteWithFeedback(key) {
+      saveState();
+      showToast('Anotações salvas automaticamente ✓');
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      state.completed = {};
+      state.notes = {};
+      state.openNotes = {};
+      saveState();
+      closeResetModal();
+      renderAll();
+      showToast('Ciclo de 12 semanas reiniciado!');
+    }
+
+    /**
+     * RENDERIZAÇÃO DO CABEÇALHO E PROGRESSO EM TEMPO REAL
+     */
+    function renderHeaderAndStats() {
+      let totalWorkouts = 0; // 71
+      let doneWorkouts = 0;
+      let runTotal = 0; // 35
+      let runDone = 0;
+      let funcTotal = 0; // 36
+      let funcDone = 0;
+      let kmTotal = 0; // 199.0
+      let kmDone = 0;
+
+      PLAN_12_WEEKS.forEach((w) => {
+        w.days.forEach((d) => {
+          const key = `w${w.week}-d${d.day}`;
+          const isDone = Boolean(state.completed[key]);
+
+          if (d.type === 'run') {
+            totalWorkouts++;
+            runTotal++;
+            kmTotal += d.distanceKm;
+            if (isDone) {
+              doneWorkouts++;
+              runDone++;
+              kmDone += d.distanceKm;
+            }
+          } else if (d.type === 'func') {
+            totalWorkouts++;
+            funcTotal++;
+            if (isDone) {
+              doneWorkouts++;
+              funcDone++;
+            }
+          }
+        });
+      });
+
+      const pct = totalWorkouts > 0 ? Math.round((doneWorkouts / totalWorkouts) * 100) : 0;
+
+      document.getElementById('hdrPercent').textContent = `${pct}%`;
+      document.getElementById('hdrProgressBar').style.width = `${pct}%`;
+      document.getElementById('hdrTotalDone').textContent = doneWorkouts;
+      document.getElementById('hdrRunDone').textContent = runDone;
+      document.getElementById('hdrFuncDone').textContent = funcDone;
+      document.getElementById('hdrKmDone').textContent = formatKm(kmDone);
+
+      // Badge da fase atual no cabeçalho baseada na semana selecionada
+      const currentWeekObj = PLAN_12_WEEKS.find((w) => w.week === state.selectedWeek) || PLAN_12_WEEKS[0];
+      document.getElementById('headerPhaseBadge').textContent = currentWeekObj.phase;
+
+      // Estilo dos botões de Perfil de Velocidade na Esteira
+      document.querySelectorAll('.speed-profile-btn').forEach((btn) => {
+        const prof = btn.getAttribute('data-speed-profile');
+        if (prof === state.speedProfile) {
+          btn.className = 'speed-profile-btn rounded-xl bg-limeRun px-2.5 py-1.5 text-[11px] sm:text-xs font-extrabold text-bgBase transition text-center shadow-sm';
+        } else {
+          btn.className = 'speed-profile-btn rounded-xl px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition text-center';
+        }
+      });
+
+      // Estilo das 3 Abas Principais
+      document.querySelectorAll('.main-tab-btn').forEach((btn) => {
+        const tab = btn.getAttribute('data-main-tab');
+        if (tab === state.activeTab) {
+          btn.className = 'main-tab-btn inline-flex items-center gap-2 rounded-xl bg-limeRun px-4 py-2 text-xs sm:text-sm font-extrabold text-bgBase transition flex-shrink-0 shadow-md';
+        } else {
+          btn.className = 'main-tab-btn inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-bgCard px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition flex-shrink-0';
+        }
+      });
+
+      // Exibir apenas a aba ativa
+      document.getElementById('tabWeekly').classList.toggle('hidden', state.activeTab !== 'weekly');
+      document.getElementById('tabOverview').classList.toggle('hidden', state.activeTab !== 'overview');
+      document.getElementById('tabGuide').classList.toggle('hidden', state.activeTab !== 'guide');
+    }
+
+    /**
+     * RENDERIZAÇÃO DA ABA 1: PLANO SEMANAL
+     */
+    function renderWeeklyTab() {
+      const currentWeekObj = PLAN_12_WEEKS.find((w) => w.week === state.selectedWeek) || PLAN_12_WEEKS[0];
+
+      // 1. Seletor Horizontal das 12 Semanas
+      const stripEl = document.getElementById('weekSelectorStrip');
+      stripEl.innerHTML = PLAN_12_WEEKS.map((w) => {
+        const activeDays = w.days.filter((d) => d.type !== 'rest');
+        const doneInWeek = activeDays.filter((d) => state.completed[`w${w.week}-d${d.day}`]).length;
+        const totalInWeek = activeDays.length; // 6 na S1-S11, 5 na S12
+        const isSelected = w.week === state.selectedWeek;
+        const isWeekComplete = doneInWeek === totalInWeek;
+
+        let dotHtml = '';
+        if (w.badgeType === 'regen') {
+          dotHtml = '<span class="h-2 w-2 rounded-full bg-purpleRegen" title="Semana Regenerativa"></span>';
+        } else if (w.badgeType === 'peak' || w.badgeType === 'race') {
+          dotHtml = '<span class="h-2 w-2 rounded-full bg-limeRun" title="Pico / Desafio 10K"></span>';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectWeek(${w.week})"
+            class="flex min-w-[116px] flex-shrink-0 flex-col justify-between rounded-xl border p-3 text-left transition ${
+              isSelected
+                ? 'border-limeRun bg-limeRun/10 shadow-md'
+                : 'border-borderSubtle bg-bgBase hover:border-slate-600'
+            }"
+          >
+            <div class="flex w-full items-center justify-between gap-1">
+              <span class="text-xs font-extrabold ${isSelected ? 'text-limeRun' : 'text-white'}">
+                Semana ${w.week}
+              </span>
+              ${dotHtml}
+            </div>
+            <span class="mt-0.5 truncate w-full text-[11px] font-medium ${
+              w.badgeType === 'regen'
+                ? 'text-purpleRegen'
+                : w.badgeType === 'race' || w.badgeType === 'peak'
+                ? 'text-limeRun'
+                : 'text-slate-400'
+            }">
+              ${w.badge}
+            </span>
+            <div class="mt-2.5 flex w-full items-center justify-between border-t border-borderSubtle/60 pt-1.5">
+              <span class="font-mono text-[11px] font-bold ${isWeekComplete ? 'text-limeRun' : 'text-slate-300'}">
+                ${doneInWeek}/${totalInWeek}
+              </span>
+              ${isWeekComplete ? '<span class="text-[10px] font-extrabold text-limeRun">✓ OK</span>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 2. Banner da Semana Selecionada
+      const weekActiveDays = currentWeekObj.days.filter((d) => d.type !== 'rest');
+      const weekDoneCount = weekActiveDays.filter((d) => state.completed[`w${currentWeekObj.week}-d${d.day}`]).length;
+      const weekKm = currentWeekObj.days
+        .filter((d) => d.type === 'run')
+        .reduce((acc, d) => acc + d.distanceKm, 0);
+
+      document.getElementById('wkTitle').textContent = `Semana ${currentWeekObj.week}`;
+      const badgeEl = document.getElementById('wkBadge');
+      badgeEl.textContent = currentWeekObj.badge;
+      if (currentWeekObj.badgeType === 'regen') {
+        badgeEl.className = 'rounded-lg bg-purpleRegen/15 px-2.5 py-1 text-xs font-bold text-purpleRegen';
+      } else if (currentWeekObj.badgeType === 'tempo') {
+        badgeEl.className = 'rounded-lg bg-amberTempo/15 px-2.5 py-1 text-xs font-bold text-amberTempo';
+      } else {
+        badgeEl.className = 'rounded-lg bg-limeRun/15 px-2.5 py-1 text-xs font-bold text-limeRun';
+      }
+
+      document.getElementById('wkMeta').textContent = `${weekDoneCount}/${weekActiveDays.length} concluídos • ${formatKm(weekKm)} km`;
+      document.getElementById('wkFocus').textContent = currentWeekObj.focus;
+
+      // Estilo dos botões de Filtro
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const f = btn.getAttribute('data-filter');
+        if (f === state.workoutFilter) {
+          btn.className = 'filter-btn rounded-lg bg-limeRun px-3 py-1.5 text-xs font-bold text-bgBase transition';
+        } else {
+          btn.className = 'filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition';
+        }
+      });
+
+      // 3. Filtragem e Renderização dos Cards dos 7 Dias
+      const filteredDays = currentWeekObj.days.filter((d) => {
+        const key = `w${currentWeekObj.week}-d${d.day}`;
+        const isDone = Boolean(state.completed[key]);
+        if (state.workoutFilter === 'run') return d.type === 'run';
+        if (state.workoutFilter === 'func') return d.type === 'func';
+        if (state.workoutFilter === 'pending') return d.type !== 'rest' && !isDone;
+        return true;
+      });
+
+      const gridEl = document.getElementById('daysCardsGrid');
+
+      if (filteredDays.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-borderSubtle bg-bgCard p-8 text-center">
+            <p class="text-base font-bold text-white">Nenhum treino pendente nesta visualização!</p>
+            <p class="mt-1 text-xs text-slate-400">Todos os treinos filtrados desta semana já foram concluídos.</p>
+            <button
+              type="button"
+              onclick="setWorkoutFilter('all')"
+              class="mt-4 rounded-xl bg-limeRun px-4 py-2 text-xs font-extrabold text-bgBase"
+            >
+              Mostrar Todos os Dias
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = filteredDays
+        .map((d) => {
+          const key = `w${currentWeekObj.week}-d${d.day}`;
+          const isDone = Boolean(state.completed[key]);
+          const noteObj = state.notes[key] || { metric1: '', metric2: '', text: '' };
+          const isNoteOpen = Boolean(state.openNotes[key]);
+          const hasSavedNote = Boolean(noteObj.metric1 || noteObj.metric2 || noteObj.text);
+
+          // ==================== CARD DE CORRIDA ====================
+          if (d.type === 'run') {
+            const isHighIntensity = d.category === 'interval' || d.category === 'tempo' || d.category === 'race';
+            const accentText = isHighIntensity ? 'text-amberTempo' : 'text-limeRun';
+            const accentBg = isHighIntensity ? 'bg-amberTempo/15 border-amberTempo/30' : 'bg-limeRun/15 border-limeRun/30';
+            const categoryLabel =
+              d.category === 'interval'
+                ? 'Tiros / Intervalado'
+                : d.category === 'tempo'
+                ? 'Tempo Run (Ritmo)'
+                : d.category === 'race'
+                ? 'Prova 10 km'
+                : d.category === 'long'
+                ? 'Longão'
+                : 'Corrida Leve';
+
+            const mainSpeedText = formatSpeedRange(d.mainSpeedRange);
+            const warmupSpeedText = formatSpeedRange(d.warmup.speedRange);
+            const mainSetSpeedText = formatSpeedRange(d.mainSet.speedRange);
+            const cooldownSpeedText = formatSpeedRange(d.cooldown.speedRange);
+            const recoveryHtml = d.recovery
+              ? `
+                <div class="rounded-xl border border-borderSubtle/80 bg-bgBase/80 p-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recuperação entre tiros</span>
+                    <span class="font-mono text-xs font-bold text-slate-200">${formatSpeedRange(d.recovery.speedRange)}</span>
+                  </div>
+                  <p class="mt-1 text-xs text-slate-300 leading-relaxed">${d.recovery.text}</p>
+                </div>
+              `
+              : '';
+
+            return `
+              <article class="card-enter flex flex-col justify-between rounded-2xl border ${
+                isDone ? 'border-limeRun/50 bg-bgCard/90' : 'border-borderSubtle bg-bgCard'
+              } p-4 sm:p-5 transition hover:border-slate-600">
+                <div>
+                  <!-- Topo do Card: Dia + Badge Modalidade + Distância/Duração -->
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="rounded-lg bg-bgBase border border-borderSubtle px-2.5 py-1 font-mono text-xs font-bold text-slate-300">
+                        Dia ${d.day}
+                      </span>
+                      <span class="rounded-lg border px-2.5 py-1 text-xs font-bold ${accentBg} ${accentText}">
+                        ${categoryLabel}
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-xs text-slate-300">
+                      <span class="font-bold text-white">${formatKm(d.distanceKm)} km</span>
+                      <span class="text-slate-600">•</span>
+                      <span>${d.duration}</span>
+                    </div>
+                  </div>
+
+                  <!-- Título e Subtítulo -->
+                  <h3 class="mt-3 text-base sm:text-lg font-extrabold text-white leading-snug">
+                    ${d.title}
+                  </h3>
+                  <p class="mt-0.5 text-xs font-medium text-slate-400">${d.subtitle}</p>
+
+                  <!-- Destaque: Velocidade Sugerida na Esteira + RPE + Inclinação -->
+                  <div class="mt-3.5 rounded-xl border border-limeRun/35 bg-limeRun/10 p-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-limeRun">
+                        Velocidade Sugerida na Esteira
+                      </span>
+                      <span class="rounded-md bg-bgBase/90 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-200">
+                        ${d.rpe} • Incl. ${d.incline}
+                      </span>
+                    </div>
+                    <p class="mt-1 font-mono text-lg sm:text-xl font-black text-white">
+                      ${mainSpeedText}
+                    </p>
+                  </div>
+
+                  <!-- Estrutura em Etapas com Velocidades Específicas -->
+                  <div class="mt-3.5 space-y-2">
+                    <div class="rounded-xl border border-borderSubtle/80 bg-bgBase/80 p-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Aquecimento</span>
+                        <span class="font-mono text-xs font-bold text-limeRun">${warmupSpeedText}</span>
+                      </div>
+                      <p class="mt-1 text-xs text-slate-300 leading-relaxed">${d.warmup.text}</p>
+                    </div>
+
+                    <div class="rounded-xl border border-borderSubtle/80 bg-bgBase/80 p-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider ${accentText}">2. Bloco Principal</span>
+                        <span class="font-mono text-xs font-bold ${accentText}">${mainSetSpeedText}</span>
+                      </div>
+                      <p class="mt-1 text-xs text-slate-200 leading-relaxed">${d.mainSet.text}</p>
+                    </div>
+
+                    ${recoveryHtml}
+
+                    <div class="rounded-xl border border-borderSubtle/80 bg-bgBase/80 p-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">3. Volta à Calma</span>
+                        <span class="font-mono text-xs font-bold text-slate-300">${cooldownSpeedText}</span>
+                      </div>
+                      <p class="mt-1 text-xs text-slate-300 leading-relaxed">${d.cooldown.text}</p>
+                    </div>
+                  </div>
+
+                  <!-- Dica do Treinador -->
+                  <div class="mt-3 rounded-xl border border-borderSubtle/60 bg-bgElevated/60 px-3 py-2.5 text-xs text-slate-300 leading-relaxed">
+                    <span class="font-bold text-limeRun">Dica:</span> ${d.coachTip}
+                  </div>
+                </div>
+
+                <!-- Rodapé do Card: Botão Concluir + Anotações Pessoais -->
+                <div class="mt-4 pt-3 border-t border-borderSubtle/70 space-y-2.5">
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onclick="toggleCompleteWorkout('${key}', '${d.title.replace(/'/g, '')}')"
+                      class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold transition active:scale-[0.99] ${
+                        isDone
+                          ? 'bg-limeRun text-bgBase shadow-md'
+                          : 'bg-bgElevated text-white border border-borderSubtle hover:border-limeRun/60 hover:text-limeRun'
+                      }"
+                    >
+                      <span>${isDone ? '✓ Treino Concluído' : 'Concluir Treino'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="toggleNoteDrawer('${key}')"
+                      class="inline-flex items-center gap-1.5 rounded-xl border ${
+                        hasSavedNote || isNoteOpen
+                          ? 'border-limeRun/50 bg-limeRun/10 text-limeRun'
+                          : 'border-borderSubtle bg-bgBase text-slate-300 hover:text-white'
+                      } px-3 py-2.5 text-xs font-semibold transition"
+                      title="Abrir anotações da esteira e smartwatch"
+                    >
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                      <span>Notas</span>
+                    </button>
+                  </div>
+
+                  <!-- Gaveta Expansível de Anotações Pessoais (Corrida) -->
+                  ${
+                    isNoteOpen
+                      ? `
+                        <div class="rounded-xl border border-borderSubtle bg-bgBase p-3 space-y-2.5">
+                          <div class="grid grid-cols-2 gap-2">
+                            <div>
+                              <label class="block text-[10px] font-bold uppercase text-slate-400">Vel. Esteira Usada</label>
+                              <input
+                                type="text"
+                                placeholder="Ex: 8,6 km/h"
+                                value="${escapeHtml(noteObj.metric1)}"
+                                oninput="updateWorkoutNote('${key}', 'metric1', this.value)"
+                                class="mt-1 w-full rounded-lg border border-borderSubtle bg-bgCard px-2.5 py-1.5 font-mono text-xs text-white focus:border-limeRun focus:outline-none"
+                              />
+                            </div>
+                            <div>
+                              <label class="block text-[10px] font-bold uppercase text-slate-400">FC Média / Carga</label>
+                              <input
+                                type="text"
+                                placeholder="Ex: 152 bpm"
+                                value="${escapeHtml(noteObj.metric2)}"
+                                oninput="updateWorkoutNote('${key}', 'metric2', this.value)"
+                                class="mt-1 w-full rounded-lg border border-borderSubtle bg-bgCard px-2.5 py-1.5 font-mono text-xs text-white focus:border-limeRun focus:outline-none"
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-400">Sensações &amp; Observações</label>
+                            <textarea
+                              rows="2"
+                              placeholder="Como você se sentiu na esteira hoje?"
+                              oninput="updateWorkoutNote('${key}', 'text', this.value)"
+                              class="mt-1 w-full rounded-lg border border-borderSubtle bg-bgCard px-2.5 py-1.5 text-xs text-white focus:border-limeRun focus:outline-none"
+                            >${escapeHtml(noteObj.text)}</textarea>
+                          </div>
+                          <div class="flex justify-end">
+                            <button
+                              type="button"
+                              onclick="saveNoteWithFeedback('${key}')"
+                              class="rounded-lg bg-limeRun/20 border border-limeRun/40 px-3 py-1 text-[11px] font-bold text-limeRun hover:bg-limeRun hover:text-bgBase transition"
+                            >
+                              Salvar Anotação
+                            </button>
+                          </div>
+                        </div>
+                      `
+                      : ''
+                  }
+                </div>
+              </article>
+            `;
+          }
+
+          // ==================== CARD DE FUNCIONAL (PERSONAL TRAINER) ====================
+          if (d.type === 'func') {
+            return `
+              <article class="card-enter flex flex-col justify-between rounded-2xl border ${
+                isDone ? 'border-cyanFunc/60 bg-bgCard/90' : 'border-borderSubtle bg-bgCard'
+              } p-4 sm:p-5 transition hover:border-slate-600">
+                <div>
+                  <!-- Topo do Card -->
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="rounded-lg bg-bgBase border border-borderSubtle px-2.5 py-1 font-mono text-xs font-bold text-slate-300">
+                        Dia ${d.day}
+                      </span>
+                      <span class="rounded-lg border border-cyanFunc/35 bg-cyanFunc/15 px-2.5 py-1 text-xs font-bold text-cyanFunc">
+                        Personal Trainer
+                      </span>
+                    </div>
+                    <span class="font-mono text-xs text-slate-300">${d.duration}</span>
+                  </div>
+
+                  <!-- Título e Subtítulo -->
+                  <h3 class="mt-3 text-base sm:text-lg font-extrabold text-white leading-snug">
+                    ${d.title}
+                  </h3>
+                  <p class="mt-0.5 text-xs font-medium text-slate-400">${d.subtitle}</p>
+
+                  <!-- Parâmetros Alvo no Smartwatch (RPE + Zonas FC + Carga de Treinamento) -->
+                  <div class="mt-3.5 rounded-xl border border-cyanFunc/35 bg-cyanFunc/10 p-3 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-cyanFunc">
+                        Parâmetros Alvo • Smartwatch
+                      </span>
+                      <span class="rounded-md bg-bgBase/90 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                        ${d.rpe}
+                      </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <div class="rounded-lg border border-borderSubtle/80 bg-bgBase/85 px-2.5 py-2">
+                        <span class="block text-[10px] font-bold uppercase text-slate-400">Zona FC Sugerida</span>
+                        <span class="mt-0.5 block font-mono text-xs font-bold text-cyanFunc">${d.hrZone}</span>
+                      </div>
+                      <div class="rounded-lg border border-borderSubtle/80 bg-bgBase/85 px-2.5 py-2">
+                        <span class="block text-[10px] font-bold uppercase text-slate-400">Carga de Treinamento</span>
+                        <span class="mt-0.5 block font-mono text-xs font-bold text-white">${d.trainingLoad}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Alinhamento Estratégico com o Personal Trainer -->
+                  <div class="mt-3.5 rounded-xl border border-borderSubtle/80 bg-bgBase/85 p-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-cyanFunc flex items-center gap-1.5">
+                      <span>🤝</span> Alinhamento com seu Personal
+                    </span>
+                    <p class="mt-1.5 text-xs text-slate-200 leading-relaxed">
+                      ${d.alignment}
+                    </p>
+                  </div>
+
+                  <!-- Dica Smartwatch -->
+                  <div class="mt-3 rounded-xl border border-borderSubtle/60 bg-bgElevated/60 px-3 py-2.5 text-xs text-slate-300 leading-relaxed">
+                    <span class="font-bold text-cyanFunc">Smartwatch:</span> ${d.coachTip}
+                  </div>
+                </div>
+
+                <!-- Rodapé do Card: Botão Concluir Aula + Anotações Smartwatch -->
+                <div class="mt-4 pt-3 border-t border-borderSubtle/70 space-y-2.5">
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onclick="toggleCompleteWorkout('${key}', '${d.title.replace(/'/g, '')}')"
+                      class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold transition active:scale-[0.99] ${
+                        isDone
+                          ? 'bg-cyanFunc text-bgBase shadow-md'
+                          : 'bg-bgElevated text-white border border-borderSubtle hover:border-cyanFunc/60 hover:text-cyanFunc'
+                      }"
+                    >
+                      <span>${isDone ? '✓ Aula Concluída' : 'Concluir Aula'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="toggleNoteDrawer('${key}')"
+                      class="inline-flex items-center gap-1.5 rounded-xl border ${
+                        hasSavedNote || isNoteOpen
+                          ? 'border-cyanFunc/50 bg-cyanFunc/10 text-cyanFunc'
+                          : 'border-borderSubtle bg-bgBase text-slate-300 hover:text-white'
+                      } px-3 py-2.5 text-xs font-semibold transition"
+                      title="Registrar Carga de Treino e FC do Smartwatch"
+                    >
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                      <span>Relógio</span>
+                    </button>
+                  </div>
+
+                  <!-- Gaveta Expansível de Anotações Smartwatch (Funcional) -->
+                  ${
+                    isNoteOpen
+                      ? `
+                        <div class="rounded-xl border border-borderSubtle bg-bgBase p-3 space-y-2.5">
+                          <div class="grid grid-cols-2 gap-2">
+                            <div>
+                              <label class="block text-[10px] font-bold uppercase text-slate-400">Carga Treino (Relógio)</label>
+                              <input
+                                type="text"
+                                placeholder="Ex: 68 (Moderada)"
+                                value="${escapeHtml(noteObj.metric1)}"
+                                oninput="updateWorkoutNote('${key}', 'metric1', this.value)"
+                                class="mt-1 w-full rounded-lg border border-borderSubtle bg-bgCard px-2.5 py-1.5 font-mono text-xs text-white focus:border-cyanFunc focus:outline-none"
+                              />
+                            </div>
+                            <div>
+                              <label class="block text-[10px] font-bold uppercase text-slate-400">FC Média (bpm)</label>
+                              <input
+                                type="text"
+                                placeholder="Ex: 134 bpm"
+                                value="${escapeHtml(noteObj.metric2)}"
+                                oninput="updateWorkoutNote('${key}', 'metric2', this.value)"
+                                class="mt-1 w-full rounded-lg border border-borderSubtle bg-bgCard px-2.5 py-1.5 font-mono text-xs text-white focus:border-cyanFunc focus:outline-none"
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-400">Observações da Aula</label>
+                            <textarea
+                              rows="2"
+                              placeholder="Ex: Foco em core e superiores, pernas bem leves..."
+                              oninput="updateWorkoutNote('${key}', 'text', this.value)"
+                              class="mt-1 w-full rounded-lg border border-borderSubtle bg-bgCard px-2.5 py-1.5 text-xs text-white focus:border-cyanFunc focus:outline-none"
+                            >${escapeHtml(noteObj.text)}</textarea>
+                          </div>
+                          <div class="flex justify-end">
+                            <button
+                              type="button"
+                              onclick="saveNoteWithFeedback('${key}')"
+                              class="rounded-lg bg-cyanFunc/20 border border-cyanFunc/40 px-3 py-1 text-[11px] font-bold text-cyanFunc hover:bg-cyanFunc hover:text-bgBase transition"
+                            >
+                              Salvar Registro
+                            </button>
+                          </div>
+                        </div>
+                      `
+                      : ''
+                  }
+                </div>
+              </article>
+            `;
+          }
+
+          // ==================== CARD DE DESCANSO ====================
+          return `
+            <article class="card-enter flex flex-col justify-between rounded-2xl border border-borderSubtle/80 bg-bgCard/60 p-4 sm:p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded-lg bg-bgBase border border-borderSubtle px-2.5 py-1 font-mono text-xs font-bold text-slate-400">
+                      Dia ${d.day}
+                    </span>
+                    <span class="rounded-lg border border-purpleRegen/30 bg-purpleRegen/10 px-2.5 py-1 text-xs font-bold text-purpleRegen">
+                      Descanso &amp; Recuperação
+                    </span>
+                  </div>
+                  <span class="font-mono text-xs text-slate-400">${d.rpe}</span>
+                </div>
+
+                <h3 class="mt-3 text-base sm:text-lg font-extrabold text-slate-100 leading-snug">
+                  ${d.title}
+                </h3>
+                <p class="mt-0.5 text-xs font-medium text-slate-400">${d.subtitle}</p>
+
+                <div class="mt-3.5 rounded-xl border border-borderSubtle/70 bg-bgBase/70 p-3 space-y-2 text-xs text-slate-300 leading-relaxed">
+                  <p><strong class="text-purpleRegen">Zona FC:</strong> ${d.hrZone}</p>
+                  <p>${d.alignment}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-borderSubtle/60 text-xs text-slate-400">
+                <span class="font-bold text-purpleRegen">Nota:</span> ${d.coachTip}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * RENDERIZAÇÃO DA ABA 2: VISÃO GERAL 12 SEMANAS
+     */
+    function renderOverviewTab() {
+      const chartEl = document.getElementById('overviewBarChart');
+      const tbodyEl = document.getElementById('overviewTableBody');
+
+      const weeksSummary = PLAN_12_WEEKS.map((w) => {
+        const runs = w.days.filter((d) => d.type === 'run');
+        const funcs = w.days.filter((d) => d.type === 'func');
+        const plannedKm = runs.reduce((acc, r) => acc + r.distanceKm, 0);
+        const doneKm = runs
+          .filter((r) => state.completed[`w${w.week}-d${r.day}`])
+          .reduce((acc, r) => acc + r.distanceKm, 0);
+
+        const activeTotal = runs.length + funcs.length;
+        const activeDone = [...runs, ...funcs].filter((x) => state.completed[`w${w.week}-d${x.day}`]).length;
+
+        return {
+          week: w.week,
+          phase: w.phase,
+          badge: w.badge,
+          badgeType: w.badgeType,
+          plannedKm,
+          doneKm,
+          activeTotal,
+          activeDone,
+          run1: runs[0] ? `${formatKm(runs[0].distanceKm)} km (${runs[0].subtitle.split('(')[0].trim()})` : '—',
+          run2: runs[1] ? `${formatKm(runs[1].distanceKm)} km (${runs[1].title.replace('Corrida 2: ', '')})` : '—',
+          run3: runs[2]
+            ? `${formatKm(runs[2].distanceKm)} km (${runs[2].title.replace('Corrida 3: ', '')})`
+            : w.week === 12
+            ? '10,0 km (Prova Final!)'
+            : '—',
+          funcLoad: funcs[0] ? funcs[0].trainingLoad : 'Moderada'
+        };
+      });
+
+      const maxKm = Math.max(...weeksSummary.map((s) => s.plannedKm), 24);
+
+      chartEl.innerHTML = weeksSummary
+        .map((s) => {
+          const barHeightPct = Math.max(20, Math.round((s.plannedKm / maxKm) * 100));
+          const innerFillPct = s.plannedKm > 0 ? Math.min(100, Math.round((s.doneKm / s.plannedKm) * 100)) : 0;
+
+          let outerClass = 'border-limeRun/50 bg-limeRun/20';
+          let innerClass = 'bg-limeRun';
+          if (s.badgeType === 'tempo' || s.badgeType === 'peak') {
+            outerClass = 'border-amberTempo/50 bg-amberTempo/20';
+            innerClass = 'bg-amberTempo';
+          } else if (s.badgeType === 'regen') {
+            outerClass = 'border-purpleRegen/50 bg-purpleRegen/20';
+            innerClass = 'bg-purpleRegen';
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectWeek(${s.week})"
+              title="Abrir Semana ${s.week} (${s.badge}): ${formatKm(s.doneKm)} / ${formatKm(s.plannedKm)} km"
+              class="group flex h-full flex-col items-center justify-end focus:outline-none"
+            >
+              <span class="mb-1.5 font-mono text-[10px] sm:text-xs font-bold text-slate-300 group-hover:text-limeRun">
+                ${formatKm(s.plannedKm)}
+              </span>
+              <div
+                style="height: ${barHeightPct}%"
+                class="relative w-full max-w-[42px] overflow-hidden rounded-t-xl border transition-all duration-300 ${outerClass} group-hover:scale-105 group-hover:brightness-125"
+              >
+                <div
+                  style="height: ${innerFillPct}%"
+                  class="absolute bottom-0 left-0 right-0 transition-all duration-500 ${innerClass}"
+                ></div>
+              </div>
+              <span class="mt-2 font-mono text-[11px] font-extrabold text-slate-300 group-hover:text-white">
+                S${s.week}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+
+      tbodyEl.innerHTML = weeksSummary
+        .map((s) => {
+          const badgeClass =
+            s.badgeType === 'regen'
+              ? 'bg-purpleRegen/15 text-purpleRegen'
+              : s.badgeType === 'tempo' || s.badgeType === 'peak'
+              ? 'bg-amberTempo/15 text-amberTempo'
+              : 'bg-limeRun/15 text-limeRun';
+
+          return `
+            <tr
+              onclick="selectWeek(${s.week})"
+              class="cursor-pointer transition hover:bg-bgElevated/80"
+            >
+              <td class="px-4 py-3 font-mono font-extrabold text-white whitespace-nowrap">
+                Semana ${s.week}
+                <span class="ml-1.5 text-[11px] font-normal text-slate-400">(${s.activeDone}/${s.activeTotal})</span>
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="rounded-md px-2 py-0.5 text-[11px] font-bold ${badgeClass}">
+                  ${s.badge}
+                </span>
+              </td>
+              <td class="px-4 py-3 text-slate-300">${s.run1}</td>
+              <td class="px-4 py-3 text-slate-300">${s.run2}</td>
+              <td class="px-4 py-3 text-slate-200 font-medium">${s.run3}</td>
+              <td class="px-4 py-3 text-cyanFunc font-medium whitespace-nowrap">${s.funcLoad}</td>
+              <td class="px-4 py-3 text-right font-mono font-bold text-limeRun whitespace-nowrap">
+                ${formatKm(s.plannedKm)} km
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * RENDERIZAÇÃO DA ABA 3: GUIA ESTEIRA & SMARTWATCH
+     */
+    function renderGuideTab() {
+      const profile = getActiveProfile();
+      document.getElementById('guideActiveProfileLabel').textContent = profile.label;
+
+      const rows = [
+        {
+          rpe: 'RPE 1 – 3',
+          rpeBadge: 'bg-purpleRegen/15 text-purpleRegen',
+          stimulus: 'Caminhada de Recuperação / Soltura Pós-Treino',
+          speedRange: [4.8, 5.6],
+          incline: '0,0% – 0,5%',
+          hrZone: 'Zona 1 (< 60% FCmáx)',
+          load: 'Mínima / Recuperação Ativa'
+        },
+        {
+          rpe: 'RPE 4 – 5',
+          rpeBadge: 'bg-limeRun/15 text-limeRun',
+          stimulus: 'Aquecimento, Volta à Calma & Trote Regenerativo',
+          speedRange: [7.0, 7.8],
+          incline: '0,5% – 1,0%',
+          hrZone: 'Zona 1 – Zona 2 (60%–70% FCmáx)',
+          load: 'Baixa (Base Aeróbica)'
+        },
+        {
+          rpe: 'RPE 5 – 5,5',
+          rpeBadge: 'bg-limeRun/15 text-limeRun',
+          stimulus: 'Corrida Leve Aeróbica (Ritmo de Conversa)',
+          speedRange: [8.0, 8.7],
+          incline: '1,0%',
+          hrZone: 'Zona 2 (65%–75% FCmáx)',
+          load: 'Moderada-Baixa (Construção)'
+        },
+        {
+          rpe: 'RPE 6 – 6,5',
+          rpeBadge: 'bg-limeRun/20 text-limeRun',
+          stimulus: 'Longão de Construção e Resistência (5 km a 9,5 km)',
+          speedRange: [8.3, 9.0],
+          incline: '1,0%',
+          hrZone: 'Zona 2 – Zona 3 (70%–80% FCmáx)',
+          load: 'Moderada-Alta (Volume)'
+        },
+        {
+          rpe: 'RPE 7,5 – 8',
+          rpeBadge: 'bg-amberTempo/15 text-amberTempo',
+          stimulus: 'Tempo Run & Ritmo Alvo da Prova de 10 km',
+          speedRange: [9.2, 9.9],
+          incline: '1,0%',
+          hrZone: 'Zona 3 – Zona 4 (80%–87% FCmáx)',
+          load: 'Alta (Limiar Anaeróbico)'
+        },
+        {
+          rpe: 'RPE 8 – 8,5',
+          rpeBadge: 'bg-amberTempo/20 text-amberTempo',
+          stimulus: 'Tiros / Intervalados Curtos e Médios (400m / 600m / 800m)',
+          speedRange: [9.8, 10.6],
+          incline: '1,0%',
+          hrZone: 'Zona 4 – Zona 5 (86%–93% FCmáx)',
+          load: 'Alta (Velocidade & Economia)'
+        },
+        {
+          rpe: 'RPE 5 – 7',
+          rpeBadge: 'bg-cyanFunc/15 text-cyanFunc',
+          stimulus: 'Aula de Funcional com Personal Trainer (3x/semana)',
+          speedRange: null,
+          customSpeed: 'Conforme exercício do Personal',
+          incline: '—',
+          hrZone: 'Zona 2 – Zona 3 (60%–78% FCmáx)',
+          load: 'Moderada (Baixa nas S4, S8, S11, S12)'
+        }
+      ];
+
+      const tbody = document.getElementById('guideReferenceTableBody');
+      tbody.innerHTML = rows
+        .map((r) => {
+          const speedText = r.speedRange ? formatSpeedRange(r.speedRange) : r.customSpeed;
+          return `
+            <tr class="hover:bg-bgElevated/60 transition">
+              <td class="px-4 py-3.5 whitespace-nowrap">
+                <span class="rounded-lg px-2.5 py-1 font-mono text-xs font-extrabold ${r.rpeBadge}">
+                  ${r.rpe}
+                </span>
+              </td>
+              <td class="px-4 py-3.5 font-semibold text-white">${r.stimulus}</td>
+              <td class="px-4 py-3.5 font-mono font-bold text-limeRun whitespace-nowrap">${speedText}</td>
+              <td class="px-4 py-3.5 font-mono text-slate-300 whitespace-nowrap">${r.incline}</td>
+              <td class="px-4 py-3.5 font-mono text-xs text-cyanFunc whitespace-nowrap">${r.hrZone}</td>
+              <td class="px-4 py-3.5 text-xs text-slate-300">${r.load}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * RENDERIZAÇÃO GLOBAL
+     */
+    function renderAll() {
+      renderHeaderAndStats();
+      renderWeeklyTab();
+      renderOverviewTab();
+      renderGuideTab();
+    }
+
+    // Inicializar aplicação ao carregar
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
