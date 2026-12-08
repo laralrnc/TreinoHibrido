@@ -282,7 +282,7 @@
           <div class="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[10px] font-bold">
             <span class="text-runBlue" title="Corridas"><span id="hdrRunDone">0</span>/<span id="hdrRunAll">36</span> corr</span>
             <span class="text-slate-600">•</span>
-            <span class="text-upperTeal" title="Musculação Superiores HO"><span id="hdrUpperDone">0</span>/<span id="hdrUpperAll">24</span> sup</span>
+            <span class="text-upperTeal" title="Fortalecimento Opcional Pós/Pré-Corrida"><span id="hdrUpperDone">0</span> fort.</span>
             <span class="text-slate-600">•</span>
             <span class="text-funcAmber" title="Funcional ou Musculação Academia (3x/sem)"><span id="hdrFuncDone">0</span>/<span id="hdrFuncAll">36</span> func</span>
             <span class="text-slate-600">•</span>
@@ -422,7 +422,7 @@
             Ciclo 1 • Track&amp;Field Cidade Jardim 10K (Sem 1 a 13)
           </span>
           <div class="hidden sm:flex items-center gap-3 text-[11px] text-slate-400">
-            <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-runBlue"></span>Home Office (Corrida + Sup.)</span>
+            <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-runBlue"></span>Home Office (Corrida + Fortalec. Opcional)</span>
             <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-funcAmber"></span>Funcional / Musculação 3x</span>
             <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-pilatesViolet"></span>Pilates Sáb</span>
           </div>
@@ -509,7 +509,7 @@
             onclick="setDayFilter('home_office')"
             class="day-filter-btn rounded-lg border border-borderSubtle bg-bgBase px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition"
           >
-            🏠 Home Office (Corrida + Sup.)
+            🏠 Home Office (Corrida + Fortalec.)
           </button>
           <button
             type="button"
@@ -998,72 +998,63 @@
     }
 
     /**
-     * 1. TEMPLATES DE MUSCULAÇÃO DE SUPERIORES (DIAS DE HOME OFFICE) — VARIAÇÕES 1 E 2
-     * Alternam automaticamente a cada 6 semanas para evitar acomodação muscular.
+     * 1. OPÇÕES FLEXÍVEIS DE FORTALECIMENTO NOS DIAS DE CORRIDA (HOME OFFICE)
+     * Como as aulas de funcional já trabalham corpo inteiro intensamente, o corredor escolhe
+     * livremente entre: Fortalecimento Curto p/ Corrida, Superiores Leve, Inferiores Leve ou Só Corrida.
      */
-    const UPPER_BODY_TEMPLATES_V1 = {
-      upperA: {
-        code: 'Treino A',
-        title: 'Superiores A • Costas, Bíceps & Postura de Corrida (Variação 1)',
-        subtitle: 'Máquinas e Polias • Sem fadiga nas pernas',
+    const RUN_DAY_COMPLEMENT_OPTIONS = {
+      runner_core: {
+        key: 'runner_core',
+        shortLabel: '⚡ Fortalec. Corrida (10 min)',
+        badge: 'Fortalecimento Específico • 10–12 min',
+        title: 'Mini-Circuito de Estabilidade & Prevenção para Corredores',
+        subtitle: 'Ideal antes ou logo após a corrida • Zero exaustão muscular',
         exercises: [
-          { name: 'Puxada Alta na Polia (Pegada Aberta)', fullSets: '3x 12 reps (60s)', lightSets: '2x 12 reps (45s)', cue: 'Escápulas encaixadas, sem balançar o tronco' },
-          { name: 'Remada Baixa Sentada (Triângulo)', fullSets: '3x 12 reps (60s)', lightSets: '2x 12 reps (45s)', cue: 'Puxe em direção ao umbigo mantendo peito aberto' },
-          { name: 'Face Pull na Polia (Corda)', fullSets: '3x 15 reps (45s)', lightSets: '2x 15 reps (40s)', cue: 'Corrige ombros caídos nos quilômetros finais' },
-          { name: 'Rosca Direta na Polia Baixa', fullSets: '3x 12 reps (45s)', lightSets: '2x 12 reps (40s)', cue: 'Cotovelos fixos ao lado do corpo' },
-          { name: 'Prancha Isométrica', fullSets: '3x 35–45s (40s)', lightSets: '2x 30s (30s)', cue: 'Abdômen firme e glúteos contraídos' },
+          { name: 'Elevação de Panturrilha no Degrau / Chão', fullSets: '2x 15 reps (30s)', lightSets: '2x 12 reps (30s)', cue: 'Fortalece tendão de Aquiles e sóleo para absorver impacto' },
+          { name: 'Ponte de Glúteo Unilateral (no Colchonete)', fullSets: '2x 10/lado (30s)', lightSets: '2x 8/lado (30s)', cue: 'Ativa glúteo sem pesar quadríceps antes ou depois da esteira' },
+          { name: 'Prancha Frontal + Prancha Lateral', fullSets: '2x 30s cada', lightSets: '2x 20s cada', cue: 'Estabiliza pelve e tronco para manter postura nos km finais' },
+          { name: 'Deadbug Lento (Controle de Core)', fullSets: '2x 8/lado (30s)', lightSets: '2x 6/lado (30s)', cue: 'Lombar apoiada no chão, respiração fluida' },
         ],
-        tip: 'Faça logo após a Corrida 1 ou em horário separado no dia de Home Office.',
+        tip: 'Leva apenas 10 minutinhos e blinda tornozelos, quadril e lombar sem somar cansaço ao funcional.',
       },
-      upperB: {
-        code: 'Treino B',
-        title: 'Superiores B • Peito, Ombros, Tríceps & Core (Variação 1)',
-        subtitle: 'Máquinas e Halteres • Estabilidade de tronco',
+      upper_light: {
+        key: 'upper_light',
+        shortLabel: '💪 Superiores Leve (15 min)',
+        badge: 'Superiores Ativo • 15 min (Sem Falha)',
+        title: 'Série Rápida de Superiores & Postura (Leve/Ativa)',
+        subtitle: 'Apenas 2 séries controladas para manter tônus e postura sem exaustão',
         exercises: [
-          { name: 'Supino Máquina Articulado', fullSets: '3x 12 reps (60s)', lightSets: '2x 12 reps (45s)', cue: 'Controle a descida em 2 segundos' },
-          { name: 'Desenvolvimento Ombros Máquina / Halteres', fullSets: '3x 12 reps (60s)', lightSets: '2x 12 reps (45s)', cue: 'Sem hiperextensão lombar' },
-          { name: 'Elevação Lateral com Halteres', fullSets: '3x 15 reps (45s)', lightSets: '2x 15 reps (40s)', cue: 'Melhora o balanço econômico dos braços na corrida' },
-          { name: 'Tríceps Pulley (Corda)', fullSets: '3x 12 reps (45s)', lightSets: '2x 12 reps (40s)', cue: 'Abra a corda no final do movimento' },
-          { name: 'Deadbug (Core Estabilizador)', fullSets: '3x 10/lado (40s)', lightSets: '2x 8/lado (30s)', cue: 'Lombar totalmente apoiada no colchonete' },
+          { name: 'Puxada Alta na Polia (Pegada Aberta)', fullSets: '2x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Carga confortável (2–3 reps na reserva), foco na postura' },
+          { name: 'Remada Baixa Sentada (Triângulo)', fullSets: '2x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Abre o peitoral e evita ombros caídos na corrida' },
+          { name: 'Supino Máquina ou Desenvolvimento Halteres Leve', fullSets: '2x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Movimento fluido sem ir até a fadiga' },
+          { name: 'Elevação Lateral + Tríceps Corda (Bi-set leve)', fullSets: '2x 12 + 12 (45s)', lightSets: '2x 10 + 10 (40s)', cue: 'Ativação rápida de braços e ombros' },
         ],
-        tip: 'Ótimo treino complementar para manter energia alta sem pesar quadril ou panturrilhas.',
+        tip: 'Use essa opção nos dias em que o funcional da véspera não exigiu tanto dos braços e você estiver com disposição.',
       },
-    };
-
-    const UPPER_BODY_TEMPLATES_V2 = {
-      upperA: {
-        code: 'Treino A',
-        title: 'Superiores A • Dorsais Unilateral, Posterior de Ombro & Core (Variação 2)',
-        subtitle: 'Novo estímulo muscular • Sem fadiga nas pernas',
+      lower_light: {
+        key: 'lower_light',
+        shortLabel: '🦵 Inferiores Leve (15 min)',
+        badge: 'Inferiores Protetor • 15 min (Sem Fadiga)',
+        title: 'Série Leve de Proteção Articular & Glúteo Médio',
+        subtitle: 'Cargas leves • Foco em joelho, quadril e panturrilha sem dor tardia',
         exercises: [
-          { name: 'Puxada Alta Pegada Supinada ou Neutra', fullSets: '3x 10–12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Foco em puxar com os cotovelos para baixo' },
-          { name: 'Remada Articulada Unilateral na Máquina', fullSets: '3x 10/lado (50s)', lightSets: '2x 10/lado (40s)', cue: 'Corrige assimetrias de tronco durante a passada' },
-          { name: 'Crucifixo Inverso na Máquina (Peck Deck)', fullSets: '3x 15 reps (45s)', lightSets: '2x 12 reps (40s)', cue: 'Abre o peitoral e fortalece escápulas para longões' },
-          { name: 'Rosca Martelo Alternada com Halteres', fullSets: '3x 12/braço (45s)', lightSets: '2x 10/braço (40s)', cue: 'Punhos firmes sem balançar os ombros' },
-          { name: 'Prancha com Toque Alternado no Ombro', fullSets: '3x 16 toques (40s)', lightSets: '2x 12 toques (30s)', cue: 'Evite girar o quadril ao tirar uma mão do chão' },
+          { name: 'Cadeira Abdutora (Glúteo Médio)', fullSets: '2x 15 reps (40s)', lightSets: '2x 12 reps (35s)', cue: 'Carga moderada para estabilizar o joelho na passada' },
+          { name: 'Cadeira Flexora ou Mesa Flexora Leve', fullSets: '2x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Protege posteriores de coxa sem gerar peso nas pernas' },
+          { name: 'Agachamento Isométrico na Parede (Wall-Sit)', fullSets: '2x 30–35s (40s)', lightSets: '2x 25s (35s)', cue: 'Fortalece tendão patelar sem microlesão muscular' },
+          { name: 'Panturrilha Sentado ou em Pé', fullSets: '2x 15 reps (40s)', lightSets: '2x 12 reps (35s)', cue: 'Descida controlada, pausa de 1s no topo' },
         ],
-        tip: 'Variação 2: movimentos unilaterais aumentam o controle anti-rotacional do tronco na corrida.',
+        tip: 'Ideal quando a aula de funcional focou mais em cardio/superiores e você quer um estímulo leve de pernas.',
       },
-      upperB: {
-        code: 'Treino B',
-        title: 'Superiores B • Peito Inclinado, Ombros & Tríceps (Variação 2)',
-        subtitle: 'Novo estímulo muscular • Estabilidade de tronco',
-        exercises: [
-          { name: 'Supino Inclinado Máquina ou Halteres', fullSets: '3x 10–12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Banco a 30°, ombros encaixados no encosto' },
-          { name: 'Desenvolvimento Neutro com Halteres Sentada', fullSets: '3x 12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Palmas voltadas uma para a outra, movimento fluido' },
-          { name: 'Elevação Lateral na Polia Baixa (Unilateral)', fullSets: '3x 12/lado (40s)', lightSets: '2x 10/lado (35s)', cue: 'Tensão constante no deltoide lateral' },
-          { name: 'Tríceps Francês na Polia (Corda acima da cabeça)', fullSets: '3x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Alongamento completo da cabeça longa do tríceps' },
-          { name: 'Bird-Dog com Isometria de 2s', fullSets: '3x 8/lado (40s)', lightSets: '2x 6/lado (30s)', cue: 'Estenda braço e perna opostos mantendo coluna neutra' },
-        ],
-        tip: 'Trocar os ângulos a cada 6 semanas mantém o ganho de força sem sobrecarregar articulações.',
+      rest_only: {
+        key: 'rest_only',
+        shortLabel: '🌿 Só Corrida Hoje',
+        badge: 'Foco 100% na Corrida & Recuperação',
+        title: 'Dia Exclusivo de Corrida (Sem Musculação Extra)',
+        subtitle: 'Respeitando o cansaço muscular acumulado das aulas de funcional',
+        exercises: [],
+        tip: 'Excelente escolha quando o funcional do dia anterior foi puxado! A recuperação inteligente faz você evoluir mais rápido na corrida.',
       },
     };
-
-    function getUpperBodyTemplates(weekNum) {
-      return getStrengthVariationInfo(weekNum).variation === 2
-        ? UPPER_BODY_TEMPLATES_V2
-        : UPPER_BODY_TEMPLATES_V1;
-    }
 
     /**
      * 2. TEMPLATES DOS 3 TREINOS DE MUSCULAÇÃO NA ACADEMIA — VARIAÇÕES 1 E 2
@@ -2651,6 +2642,7 @@
       homeOfficePreset: 'tue_thu',    // 'tue_thu' | 'mon_wed' | 'wed_fri' | 'mon_thu'
       recessGymMode: false,           // false = Padrão Funcional | true = Padrão Musculação Academia (paralelo ativo em todas as semanas)
       dayModeOverrides: {},           // { 'w1-mon': 'func' | 'gym' } -> permite alternar dia a dia!
+      hoComplementChoices: {},        // { 'w1-tue': 'runner_core' | 'upper_light' | 'lower_light' | 'rest_only' }
       weekendStrategy: 'sat_outdoor', // 'sat_outdoor' | 'sun_treadmill'
       speedProfile: 'standard',       // 'comfort' | 'standard' | 'strong'
       energyMode: 'full',             // 'full' | 'express'
@@ -2668,6 +2660,7 @@
           ...DEFAULT_STATE,
           ...parsed,
           dayModeOverrides: parsed.dayModeOverrides || {},
+          hoComplementChoices: parsed.hoComplementChoices || {},
           completed: parsed.completed || {},
           notes: parsed.notes || {},
           openNotes: parsed.openNotes || {},
@@ -2757,7 +2750,6 @@
     function buildChronologicalWeek(weekObj) {
       const preset = HOME_OFFICE_PRESETS[state.homeOfficePreset] || HOME_OFFICE_PRESETS.tue_thu;
       const strengthVarInfo = getStrengthVariationInfo(weekObj.week);
-      const upperTemplates = getUpperBodyTemplates(weekObj.week);
       const gymTemplates = getGymStrengthTemplates(weekObj.week);
       const days = [];
 
@@ -2767,7 +2759,9 @@
         if (slot.type === 'ho1' || slot.type === 'ho2') {
           const isFirstHO = slot.type === 'ho1';
           const runObj = isFirstHO ? weekObj.ho1Run : weekObj.ho2Run;
-          const upperObj = isFirstHO ? upperTemplates.upperA : upperTemplates.upperB;
+          const defaultChoice = isFirstHO ? 'runner_core' : 'upper_light';
+          const selectedChoiceKey = state.hoComplementChoices[noteKey] || defaultChoice;
+          const complementObj = RUN_DAY_COMPLEMENT_OPTIONS[selectedChoiceKey] || RUN_DAY_COMPLEMENT_OPTIONS.runner_core;
 
           days.push({
             kind: 'home_office',
@@ -2779,7 +2773,8 @@
             runBlockId: `w${weekObj.week}-${slot.key}-run`,
             upperBlockId: `w${weekObj.week}-${slot.key}-upper`,
             run: runObj,
-            upper: upperObj,
+            complement: complementObj,
+            selectedChoiceKey,
             upperMode: weekObj.upperMode,
             strengthVarInfo,
           });
@@ -2988,6 +2983,16 @@
       }
     }
 
+    function setHoComplementChoice(noteKey, choiceKey, dayName = '') {
+      state.hoComplementChoices[noteKey] = choiceKey;
+      saveState();
+      renderAll();
+      const opt = RUN_DAY_COMPLEMENT_OPTIONS[choiceKey];
+      if (opt) {
+        showToast(`${dayName}: ${opt.shortLabel}`);
+      }
+    }
+
     function setWeekendStrategy(strategy) {
       state.weekendStrategy = strategy;
       saveState();
@@ -3067,6 +3072,7 @@
       state.notes = {};
       state.openNotes = {};
       state.dayModeOverrides = {};
+      state.hoComplementChoices = {};
       saveState();
       closeResetModal();
       renderAll();
@@ -3148,7 +3154,8 @@
             if (state.completed[d.runBlockId]) { r += 1; km += d.run.distanceKm; }
           }
         });
-        return { r, u, f, p, km, total: r + u + f + p };
+        // O fortalecimento nos dias de Home Office é opcional (não penaliza a meta obrigatória de 7 blocos/semana)
+        return { r, u, f, p, km, mandatoryDone: r + f + p, totalWithOpt: r + u + f + p };
       }
 
       cycleWeeks.forEach((w) => {
@@ -3162,14 +3169,14 @@
       });
 
       let yearDone = 0;
-      const yearAll = WEEKS_DATA.length * 9;
+      const yearAll = WEEKS_DATA.length * 7;
       WEEKS_DATA.forEach((w) => {
-        yearDone += countWeekBlocks(w).total;
+        yearDone += countWeekBlocks(w).mandatoryDone;
       });
 
       const nWeeks = cycleWeeks.length;
-      const totalAll = nWeeks * 9;
-      const totalDone = runDone + upperDone + funcDone + pilatesDone;
+      const totalAll = nWeeks * 7;
+      const totalDone = runDone + funcDone + pilatesDone;
       const pct = totalAll > 0 ? Math.min(100, Math.round((totalDone / totalAll) * 100)) : 0;
       const yearPct = yearAll > 0 ? Math.min(100, Math.round((yearDone / yearAll) * 100)) : 0;
 
@@ -3189,7 +3196,6 @@
       document.getElementById('hdrRunDone').textContent = String(runDone);
       document.getElementById('hdrRunAll').textContent = String(nWeeks * 3);
       document.getElementById('hdrUpperDone').textContent = String(upperDone);
-      document.getElementById('hdrUpperAll').textContent = String(nWeeks * 2);
       document.getElementById('hdrFuncDone').textContent = String(funcDone);
       document.getElementById('hdrFuncAll').textContent = String(nWeeks * 3);
       document.getElementById('hdrPilatesDone').textContent = String(pilatesDone);
@@ -3249,11 +3255,10 @@
         const isSelected = w.week === state.selectedWeek;
         const days = buildChronologicalWeek(w);
         let wDone = 0;
-        const wTotal = 9;
+        const wTotal = 7;
         days.forEach((d) => {
           if (d.kind === 'home_office') {
             if (state.completed[d.runBlockId]) wDone += 1;
-            if (state.completed[d.upperBlockId]) wDone += 1;
           } else if (d.kind === 'func') {
             if (state.completed[d.funcBlockId]) wDone += 1;
           } else if (d.kind === 'sat_outdoor_pilates') {
@@ -3302,7 +3307,6 @@
       chronoDays.forEach((d) => {
         if (d.kind === 'home_office') {
           if (state.completed[d.runBlockId]) weekDoneCount += 1;
-          if (state.completed[d.upperBlockId]) weekDoneCount += 1;
         } else if (d.kind === 'func') {
           if (state.completed[d.funcBlockId]) weekDoneCount += 1;
         } else if (d.kind === 'sat_outdoor_pilates') {
@@ -3321,7 +3325,7 @@
       document.getElementById('weekBannerBadge').textContent = currentWeekObj.badge;
       document.getElementById('weekBannerFocus').textContent = currentWeekObj.focus;
       document.getElementById('weekBannerKm').textContent = `${formatKm(weekKm)} km`;
-      document.getElementById('weekBannerProgress').textContent = `${weekDoneCount}/9`;
+      document.getElementById('weekBannerProgress').textContent = `${weekDoneCount}/7`;
       document.getElementById('weekBannerTotalPass').textContent =
         state.weekendStrategy === 'sun_treadmill'
           ? '🎟️ Check-in Sáb: Pilates | Dom: Longão Esteira'
@@ -3348,7 +3352,7 @@
       const gridEl = document.getElementById('daysGrid');
       gridEl.innerHTML = filteredDays
         .map((d) => {
-          // -------------------- A) DIA DE HOME OFFICE (CORRIDA ESTEIRA + SUPERIORES) --------------------
+          // -------------------- A) DIA DE HOME OFFICE (CORRIDA ESTEIRA + FORTALECIMENTO OPCIONAL) --------------------
           if (d.kind === 'home_office') {
             const rDone = Boolean(state.completed[d.runBlockId]);
             const uDone = Boolean(state.completed[d.upperBlockId]);
@@ -3357,10 +3361,12 @@
             const isNoteOpen = Boolean(state.openNotes[d.noteKey]);
             const hasNote = Boolean(noteObj.metric1 || noteObj.metric2 || noteObj.text);
             const runSlotKey = d.slotOrder === 1 ? 'ho1' : 'ho2';
+            const comp = d.complement;
+            const isRestChoice = d.selectedChoiceKey === 'rest_only';
 
             return `
               <article class="card-enter flex flex-col justify-between rounded-2xl border ${
-                rDone && uDone ? 'border-limeAccent/50 bg-bgCard/95' : 'border-borderSubtle bg-bgCard'
+                rDone ? 'border-limeAccent/50 bg-bgCard/95' : 'border-borderSubtle bg-bgCard'
               } p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle/70 pb-3">
                   <div class="flex flex-wrap items-center gap-2">
@@ -3368,11 +3374,11 @@
                       ${d.dayName}
                     </span>
                     <span class="rounded-lg border border-runBlue/35 bg-runBlue/15 px-2.5 py-1 text-xs font-bold text-runBlue">
-                      🏠 Home Office • Corrida + Superiores
+                      🏠 Home Office • Corrida + Complemento Livre
                     </span>
                   </div>
-                  <span class="font-mono text-xs font-bold ${rDone && uDone ? 'text-limeAccent' : 'text-slate-400'}">
-                    ${(rDone ? 1 : 0) + (uDone ? 1 : 0)}/2 blocos
+                  <span class="font-mono text-xs font-bold ${rDone ? 'text-limeAccent' : 'text-slate-400'}">
+                    ${rDone ? '✓ Corrida OK' : '1 corrida'} ${uDone ? '+ Fortalec. ✓' : ''}
                   </span>
                 </div>
 
@@ -3434,55 +3440,95 @@
                   </div>
                 </div>
 
-                <!-- BLOCO 2: MUSCULAÇÃO DE SUPERIORES -->
+                <!-- BLOCO 2: FORTALECIMENTO OPCIONAL / ESCOLHA LIVRE -->
                 <div class="rounded-xl border ${
-                  uDone ? 'border-upperTeal/60 bg-upperTeal/10' : 'border-upperTeal/30 bg-bgBase/90'
-                } p-3.5 space-y-2.5">
+                  isRestChoice
+                    ? 'border-borderSubtle bg-bgBase/60'
+                    : uDone
+                    ? 'border-upperTeal/60 bg-upperTeal/10'
+                    : 'border-upperTeal/30 bg-bgBase/90'
+                } p-3.5 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-upperTeal">
-                      Bloco 2 • Musculação Superiores (${d.upper.code} • Variação ${d.strengthVarInfo.variation})
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider ${isRestChoice ? 'text-slate-400' : 'text-upperTeal'}">
+                      Bloco 2 (Opcional) • Escolha conforme seu cansaço
                     </span>
-                    <span class="font-mono text-[11px] font-bold text-slate-300">
-                      ${isLightUpper ? '⚡ 15–20 min (2 séries)' : '25–30 min (3 séries)'}
+                    <span class="rounded-full border border-borderSubtle bg-bgCard px-2 py-0.5 font-mono text-[10px] font-bold text-slate-300">
+                      Antes ou após a corrida
                     </span>
+                  </div>
+
+                  <!-- Seletor de 4 Opções para o Dia -->
+                  <div class="grid grid-cols-2 gap-1.5">
+                    ${Object.values(RUN_DAY_COMPLEMENT_OPTIONS)
+                      .map((opt) => {
+                        const isSelectedOpt = opt.key === d.selectedChoiceKey;
+                        return `
+                          <button
+                            type="button"
+                            onclick="setHoComplementChoice('${d.noteKey}', '${opt.key}', '${d.dayName}')"
+                            class="rounded-lg border px-2.5 py-1.5 text-left text-[11px] font-bold transition ${
+                              isSelectedOpt
+                                ? opt.key === 'rest_only'
+                                  ? 'border-slate-400 bg-slate-700/60 text-white'
+                                  : 'border-upperTeal bg-upperTeal/20 text-upperTeal'
+                                : 'border-borderSubtle bg-bgCard text-slate-400 hover:border-slate-500 hover:text-slate-200'
+                            }"
+                          >
+                            ${opt.shortLabel}
+                          </button>
+                        `;
+                      })
+                      .join('')}
                   </div>
 
                   <div>
-                    <h4 class="text-sm font-extrabold text-white">${d.upper.title}</h4>
-                    <p class="text-[11px] text-slate-400">${d.upper.subtitle}</p>
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="text-sm font-extrabold text-white">${comp.title}</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-400">${comp.subtitle}</p>
                   </div>
 
-                  <ul class="space-y-1.5 text-xs">
-                    ${d.upper.exercises
-                      .map(
-                        (ex) => `
-                        <li class="rounded-lg border border-borderSubtle/70 bg-bgCard px-2.5 py-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                          <div>
-                            <span class="font-bold text-slate-100">${ex.name}</span>
-                            <span class="block text-[11px] text-slate-400">${ex.cue}</span>
-                          </div>
-                          <span class="font-mono text-[11px] font-bold text-upperTeal whitespace-nowrap">
-                            ${isLightUpper ? ex.lightSets : ex.fullSets}
-                          </span>
-                        </li>
-                      `
-                      )
-                      .join('')}
-                  </ul>
+                  ${
+                    comp.exercises.length > 0
+                      ? `
+                      <ul class="space-y-1.5 text-xs">
+                        ${comp.exercises
+                          .map(
+                            (ex) => `
+                            <li class="rounded-lg border border-borderSubtle/70 bg-bgCard px-2.5 py-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                              <div>
+                                <span class="font-bold text-slate-100">${ex.name}</span>
+                                <span class="block text-[11px] text-slate-400">${ex.cue}</span>
+                              </div>
+                              <span class="font-mono text-[11px] font-bold text-upperTeal whitespace-nowrap">
+                                ${isLightUpper ? ex.lightSets : ex.fullSets}
+                              </span>
+                            </li>
+                          `
+                          )
+                          .join('')}
+                      </ul>
 
-                  <p class="text-[11px] text-slate-400 italic">💡 ${d.upper.tip}</p>
+                      <p class="text-[11px] text-slate-400 italic">💡 ${comp.tip}</p>
 
-                  <button
-                    type="button"
-                    onclick="toggleBlockComplete('${d.upperBlockId}', '${d.upper.code} (${d.dayName})')"
-                    class="w-full rounded-xl px-3 py-2 text-xs font-extrabold transition ${
-                      uDone
-                        ? 'bg-upperTeal text-bgBase shadow-sm'
-                        : 'border border-upperTeal/40 bg-bgCard text-upperTeal hover:bg-upperTeal hover:text-bgBase'
-                    }"
-                  >
-                    ${uDone ? '✓ Superiores Concluído' : `Concluir ${d.upper.code}`}
-                  </button>
+                      <button
+                        type="button"
+                        onclick="toggleBlockComplete('${d.upperBlockId}', '${comp.shortLabel} (${d.dayName})')"
+                        class="w-full rounded-xl px-3 py-2 text-xs font-extrabold transition ${
+                          uDone
+                            ? 'bg-upperTeal text-bgBase shadow-sm'
+                            : 'border border-upperTeal/40 bg-bgCard text-upperTeal hover:bg-upperTeal hover:text-bgBase'
+                        }"
+                      >
+                        ${uDone ? '✓ Fortalecimento Extra Concluído' : 'Marcar Fortalecimento Concluído (Opcional)'}
+                      </button>
+                    `
+                      : `
+                      <div class="rounded-lg border border-borderSubtle/70 bg-bgCard p-3 text-xs text-slate-300 leading-relaxed">
+                        💡 ${comp.tip}
+                      </div>
+                    `
+                  }
                 </div>
 
                 <!-- Rodapé de Notas do Dia -->
@@ -3495,7 +3541,7 @@
                     } transition"
                   >
                     <span>📝</span>
-                    <span>${hasNote ? 'Ver / Editar Registro do Dia' : 'Registrar Velocidade Real & Notas'}</span>
+                    <span>${hasNote ? 'Ver / Editar Registro do Dia' : 'Registrar Velocidade Real & Treino Extra'}</span>
                   </button>
 
                   ${
@@ -3527,7 +3573,7 @@
                         <textarea
                           rows="2"
                           oninput="updateNoteField('${d.noteKey}', 'text', this.value)"
-                          placeholder="Como se sentiu na corrida e nos exercícios de superiores?"
+                          placeholder="Anote como estava seu cansaço do funcional ou quais exercícios extras você escolheu hoje..."
                           class="w-full rounded-lg border border-borderSubtle bg-bgCard px-2.5 py-1.5 text-xs text-white focus:border-limeAccent focus:outline-none"
                         >${escapeHtml(noteObj.text)}</textarea>
                         <div class="flex justify-end">
@@ -3570,10 +3616,14 @@
                       </span>
                       <span class="rounded-lg border ${
                         isGymActive
-                          ? 'border-upperTeal/35 bg-upperTeal/15 text-upperTeal'
-                          : 'border-funcAmber/35 bg-funcAmber/15 text-funcAmber'
+                          ? 'border-upperTeal/40 bg-upperTeal/15 text-upperTeal'
+                          : 'border-funcAmber/40 bg-funcAmber/15 text-funcAmber'
                       } px-2.5 py-1 text-xs font-bold">
-                        ${isGymActive ? `🏋️ Musculação ${d.slotOrder}/3 • Variação ${d.strengthVarInfo.variation}` : `🧡 Funcional Personal ${d.slotOrder}/3`}
+                        ${
+                          isGymActive
+                            ? `🏋️ ${d.gym.code} • Var. ${d.strengthVarInfo.variation}`
+                            : `🧡 Funcional Personal • Sessão ${d.slotOrder}/3`
+                        }
                       </span>
                     </div>
 
@@ -4731,6 +4781,7 @@
     window.setHomeOfficePreset = setHomeOfficePreset;
     window.setRecessGymMode = setRecessGymMode;
     window.switchDaySlotMode = switchDaySlotMode;
+    window.setHoComplementChoice = setHoComplementChoice;
     window.setWeekendStrategy = setWeekendStrategy;
     window.setSpeedProfile = setSpeedProfile;
     window.setEnergyMode = setEnergyMode;
