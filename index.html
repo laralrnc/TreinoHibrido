@@ -213,8 +213,9 @@
               onchange="setSpeedProfile(this.value)"
               class="w-full sm:w-auto rounded-lg bg-bgBase border border-borderSubtle px-2 py-1 text-xs font-bold text-white focus:border-limeAccent focus:outline-none cursor-pointer"
             >
-              <option value="comfort">Confortável (-0,5 km/h)</option>
-              <option value="standard">Padrão 5k→10k (Incl. 1%)</option>
+              <option value="gentle">Suave / Adaptação (-1,4 km/h)</option>
+              <option value="comfort">Confortável (-0,8 km/h)</option>
+              <option value="standard">Intermediário (Incl. 1%)</option>
               <option value="strong">Forte (+0,5 km/h)</option>
             </select>
           </div>
@@ -1196,14 +1197,20 @@
      * 4. PERFIS DE VELOCIDADE ESTEIRA (KM/H) & PREVISÃO 10K / 21,1K
      */
     const SPEED_PROFILES = {
+      gentle: {
+        label: 'Suave / Adaptação (-1,4 km/h)',
+        offset: -1.4,
+        predicted10k: '~1h15m',
+        predicted21k: '~2h44m',
+      },
       comfort: {
-        label: 'Confortável (-0,5 km/h)',
-        offset: -0.5,
-        predicted10k: '~1h09m',
-        predicted21k: '~2h31m',
+        label: 'Confortável (-0,8 km/h)',
+        offset: -0.8,
+        predicted10k: '~1h10m',
+        predicted21k: '~2h33m',
       },
       standard: {
-        label: 'Padrão 5k→10k (Incl. 1%)',
+        label: 'Intermediário (Incl. 1%)',
         offset: 0.0,
         predicted10k: '~1h04m',
         predicted21k: '~2h20m',
@@ -1282,34 +1289,34 @@
         phase: 'Fase 1 • Adaptação & Base Aeróbica',
         badge: 'Base Inicial',
         badgeType: 'base',
-        focus: 'Adaptar articulações ao ritmo híbrido com tiros curtos de 400m e longão confortável de 5 km.',
+        focus: 'Adaptar articulações ao ritmo híbrido com estímulos curtos de 300m controlados e longão confortável de 5 km.',
         upperMode: 'full',
         ho1Run: {
-          title: 'Corrida 1 • Tiros Curtos 4x 400m',
-          subtitle: '4x 400m firmes (90s recuperação leve)',
+          title: 'Corrida 1 • Acelerações Controladas 4x 300m',
+          subtitle: '4x 300m moderados/firmes (90s caminhada ou trote lento)',
           category: 'Velocidade',
-          distanceKm: 4.0,
+          distanceKm: 3.8,
           duration: '~32 min',
           incline: '1,0%',
-          rpe: 'RPE 8/10',
-          mainSpeedRange: [9.6, 10.2],
-          warmup: { text: '10 min trote bem leve', speedRange: [7.2, 7.8] },
-          mainSet: { text: '4x 400m firmes (90s caminhada ou trote lento)', speedRange: [9.6, 10.2] },
-          cooldown: { text: '5 min desaquecimento suave', speedRange: [6.5, 7.0] },
-          coachTip: 'Foque em cadência rápida e postura leve, sem chegar à exaustão no primeiro dia.',
+          rpe: 'RPE 7–7,5/10',
+          mainSpeedRange: [9.2, 9.8],
+          warmup: { text: '10 min trote bem leve', speedRange: [6.8, 7.4] },
+          mainSet: { text: '4x 300m firmes sem forçar ao máximo (90s caminhada)', speedRange: [9.2, 9.8] },
+          cooldown: { text: '5 min desaquecimento suave', speedRange: [6.2, 6.8] },
+          coachTip: 'O tiro deve ser apenas ~1 km/h mais rápido que sua corrida leve — se ofegar demais, baixe 0,5 km/h na esteira.',
         },
         ho2Run: {
           title: 'Corrida 2 • Rodagem Leve em Zona 2',
           subtitle: '4,0 km contínuos em ritmo de conversa',
           category: 'Base Aeróbica',
           distanceKm: 4.0,
-          duration: '~30 min',
+          duration: '~31 min',
           incline: '1,0%',
           rpe: 'RPE 5/10',
-          mainSpeedRange: [8.0, 8.6],
-          warmup: { text: '6 min início suave', speedRange: [7.0, 7.5] },
-          mainSet: { text: '3,2 km contínuos mantendo respiração controlada', speedRange: [8.0, 8.6] },
-          cooldown: { text: '5 min volta à calma', speedRange: [6.5, 7.0] },
+          mainSpeedRange: [7.8, 8.4],
+          warmup: { text: '6 min início suave', speedRange: [6.8, 7.3] },
+          mainSet: { text: '3,2 km contínuos mantendo respiração controlada', speedRange: [7.8, 8.4] },
+          cooldown: { text: '5 min volta à calma', speedRange: [6.2, 6.8] },
           coachTip: 'Você deve conseguir falar frases completas durante todo o treino.',
         },
         satRun: {
@@ -1317,13 +1324,13 @@
           subtitle: '5,0 km contínuos em ritmo estável',
           category: 'Longão',
           distanceKm: 5.0,
-          duration: '~37 min',
+          duration: '~38 min',
           incline: '1,0%',
           rpe: 'RPE 5,5–6/10',
-          mainSpeedRange: [8.2, 8.8],
-          warmup: { text: '6 min início controlado', speedRange: [7.2, 7.8] },
-          mainSet: { text: '4,2 km contínuos mantendo ritmo constante', speedRange: [8.2, 8.8] },
-          cooldown: { text: '5 min caminhada/trote solto', speedRange: [6.5, 7.0] },
+          mainSpeedRange: [8.0, 8.6],
+          warmup: { text: '6 min início controlado', speedRange: [7.0, 7.6] },
+          mainSet: { text: '4,2 km contínuos mantendo ritmo constante', speedRange: [8.0, 8.6] },
+          cooldown: { text: '5 min caminhada/trote solto', speedRange: [6.2, 6.8] },
           coachTip: 'Comece controlado nos primeiros 2 km para fechar os 5 km se sentindo bem.',
         },
         funcSessions: [
@@ -1355,21 +1362,21 @@
         phase: 'Fase 1 • Adaptação & Base Aeróbica',
         badge: 'Progressão +1',
         badgeType: 'base',
-        focus: 'Adicionar 1 tiro de 400m e subir o longão para 5,5 km consolidando a rotina semanal.',
+        focus: 'Avançar para 4x 400m controlados e subir o longão para 5,5 km consolidando a rotina semanal.',
         upperMode: 'full',
         ho1Run: {
-          title: 'Corrida 1 • Tiros Curtos 5x 400m',
-          subtitle: '5x 400m firmes (90s recuperação leve)',
+          title: 'Corrida 1 • Tiros Controlados 4x 400m',
+          subtitle: '4x 400m firmes (90s caminhada/trote leve)',
           category: 'Velocidade',
-          distanceKm: 4.5,
-          duration: '~35 min',
+          distanceKm: 4.2,
+          duration: '~34 min',
           incline: '1,0%',
-          rpe: 'RPE 8/10',
-          mainSpeedRange: [9.7, 10.3],
-          warmup: { text: '10 min trote leve', speedRange: [7.2, 7.8] },
-          mainSet: { text: '5x 400m firmes e regulares (90s caminhada/trote)', speedRange: [9.7, 10.3] },
-          cooldown: { text: '5 min desaquecimento', speedRange: [6.5, 7.0] },
-          coachTip: 'Mantenha a mesma velocidade do 1º ao 5º tiro.',
+          rpe: 'RPE 7,5/10',
+          mainSpeedRange: [9.3, 9.9],
+          warmup: { text: '10 min trote leve', speedRange: [6.9, 7.5] },
+          mainSet: { text: '4x 400m firmes e regulares (90s caminhada/trote)', speedRange: [9.3, 9.9] },
+          cooldown: { text: '5 min desaquecimento', speedRange: [6.2, 6.8] },
+          coachTip: 'Mantenha a mesma velocidade do 1º ao 4º tiro, terminando com fôlego sobrando.',
         },
         ho2Run: {
           title: 'Corrida 2 • Rodagem Aeróbica (4,5 km)',
@@ -2644,7 +2651,7 @@
       dayModeOverrides: {},           // { 'w1-mon': 'func' | 'gym' } -> permite alternar dia a dia!
       hoComplementChoices: {},        // { 'w1-tue': 'runner_core' | 'upper_light' | 'lower_light' | 'rest_only' }
       weekendStrategy: 'sat_outdoor', // 'sat_outdoor' | 'sun_treadmill'
-      speedProfile: 'standard',       // 'comfort' | 'standard' | 'strong'
+      speedProfile: 'gentle',         // 'gentle' | 'comfort' | 'standard' | 'strong'
       energyMode: 'full',             // 'full' | 'express'
       completed: {},                  // { blockId: true }
       notes: {},                      // { noteKey: { metric1, metric2, rpe, loadLevel, text } }
