@@ -107,12 +107,12 @@
                 </h1>
                 <span id="headerPhaseBadge" class="rounded-full border border-runBlue/35 bg-runBlue/10 px-2.5 py-0.5 text-[11px] font-bold text-runBlue">
                   Ciclo 1: Estreia 10K
-                </span>
-              </div>
-              <p class="text-xs text-slate-400">
-                Corrida + Superiores (HO) • Funcional / Musculação Academia • Longão + Pilates (Sáb)
-              </p>
-              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">
+              3 Corridas (HO + Sábado) • 3 Funcional / Musculação Academia • Domingo Descanso
+            </p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onclick="selectCycle('10k')"
@@ -188,18 +188,18 @@
             </select>
           </div>
 
-          <!-- 3. Seletor Estratégia TotalPass Fim de Semana -->
-          <div class="flex items-center gap-1.5 rounded-xl border border-pilatesViolet/40 bg-bgCard px-2.5 py-1.5 flex-1 sm:flex-initial">
-            <label for="weekendStrategySelect" class="text-[11px] font-bold uppercase tracking-wider text-pilatesViolet whitespace-nowrap flex items-center gap-1">
-              <span>🎟️</span> TotalPass FDS:
+          <!-- 3. Seletor Dia do Longão Fim de Semana -->
+          <div class="flex items-center gap-1.5 rounded-xl border border-runBlue/40 bg-bgCard px-2.5 py-1.5 flex-1 sm:flex-initial">
+            <label for="weekendStrategySelect" class="text-[11px] font-bold uppercase tracking-wider text-runBlue whitespace-nowrap flex items-center gap-1">
+              <span>🏃‍♀️</span> Fim de Semana:
             </label>
             <select
               id="weekendStrategySelect"
               onchange="setWeekendStrategy(this.value)"
-              class="w-full sm:w-auto rounded-lg bg-bgBase border border-borderSubtle px-2 py-1 text-xs font-bold text-white focus:border-pilatesViolet focus:outline-none cursor-pointer"
+              class="w-full sm:w-auto rounded-lg bg-bgBase border border-borderSubtle px-2 py-1 text-xs font-bold text-white focus:border-runBlue focus:outline-none cursor-pointer"
             >
-              <option value="sat_outdoor">Sáb: Longão Rua + Pilates (Check-in) | Dom: Descanso</option>
-              <option value="sun_treadmill">Sáb: Pilates (Check-in) | Dom: Longão Esteira (Check-in)</option>
+              <option value="sat_outdoor">Sáb: Longão Fixo | Dom: Descanso</option>
+              <option value="sun_treadmill">Sáb: Descanso | Dom: Longão Alternativo</option>
             </select>
           </div>
 
@@ -269,7 +269,7 @@
             <div id="hdrProgressBar" class="h-full rounded-full bg-limeAccent transition-all duration-500" style="width: 0%"></div>
           </div>
           <div class="mt-1 flex items-center justify-between text-[10px] font-mono text-slate-400">
-            <span>Jornada 2027 (51 sem):</span>
+            <span>Jornada 2027 (50 sem):</span>
             <span id="hdrTotalYearProgress" class="font-bold text-white">0%</span>
           </div>
         </div>
@@ -278,16 +278,14 @@
         <div class="col-span-1 lg:col-span-3 rounded-xl border border-borderSubtle/80 bg-bgCard/90 px-3 py-2 flex flex-col justify-center">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold text-slate-400">Blocos do Ciclo</span>
-            <span class="font-mono text-xs font-extrabold text-white"><span id="hdrTotalDone">0</span>/<span id="hdrTotalAll">108</span></span>
+            <span class="font-mono text-xs font-extrabold text-white"><span id="hdrTotalDone">0</span>/<span id="hdrTotalAll">78</span></span>
           </div>
           <div class="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[10px] font-bold">
-            <span class="text-runBlue" title="Corridas"><span id="hdrRunDone">0</span>/<span id="hdrRunAll">36</span> corr</span>
+            <span class="text-runBlue" title="Corridas"><span id="hdrRunDone">0</span>/<span id="hdrRunAll">39</span> corr</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-funcAmber" title="Funcional ou Musculação Academia (3x/sem)"><span id="hdrFuncDone">0</span>/<span id="hdrFuncAll">39</span> func/musc</span>
             <span class="text-slate-600">•</span>
             <span class="text-upperTeal" title="Fortalecimento Opcional Pós/Pré-Corrida"><span id="hdrUpperDone">0</span> fort.</span>
-            <span class="text-slate-600">•</span>
-            <span class="text-funcAmber" title="Funcional ou Musculação Academia (3x/sem)"><span id="hdrFuncDone">0</span>/<span id="hdrFuncAll">36</span> func</span>
-            <span class="text-slate-600">•</span>
-            <span class="text-pilatesViolet" title="Pilates Sábado"><span id="hdrPilatesDone">0</span>/<span id="hdrPilatesAll">12</span> pil</span>
           </div>
         </div>
 
@@ -346,7 +344,7 @@
           <svg class="h-4 w-4 text-runBlue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
           </svg>
-          <span>Visão Geral 2027 (51 Sem.)</span>
+          <span>Visão Geral 2027 (50 Sem.)</span>
         </button>
 
         <button
@@ -386,9 +384,9 @@
           >
             <div class="flex items-center justify-between">
               <span class="text-xs font-black text-limeAccent">Ciclo 1 • Track&amp;Field Cidade Jardim 10K</span>
-              <span class="font-mono text-[10px] font-bold text-slate-300">Sem 1–13</span>
+              <span class="font-mono text-[10px] font-bold text-slate-300">Sem 1–12</span>
             </div>
-            <p class="mt-0.5 font-mono text-[11px] text-slate-300">07/12/2026 → 07/03/2027 (Prova 05h30)</p>
+            <p class="mt-0.5 font-mono text-[11px] text-slate-300">14/12/2026 → 07/03/2027 (Prova 05h30)</p>
           </button>
 
           <button
@@ -399,7 +397,7 @@
           >
             <div class="flex items-center justify-between">
               <span class="text-xs font-black text-runBlue">Ciclo 2 • Consolidação 10K</span>
-              <span class="font-mono text-[10px] font-bold text-slate-300">Sem 14–35</span>
+              <span class="font-mono text-[10px] font-bold text-slate-300">Sem 13–34</span>
             </div>
             <p class="mt-0.5 font-mono text-[11px] text-slate-400">08/03/2027 → 08/08/2027 (22 sem)</p>
           </button>
@@ -412,7 +410,7 @@
           >
             <div class="flex items-center justify-between">
               <span class="text-xs font-black text-pilatesViolet">Ciclo 3 • Meia Maratona 21,1K</span>
-              <span class="font-mono text-[10px] font-bold text-slate-300">Sem 36–51</span>
+              <span class="font-mono text-[10px] font-bold text-slate-300">Sem 35–50</span>
             </div>
             <p class="mt-0.5 font-mono text-[11px] text-slate-400">09/08/2027 → 28/11/2027 (Venus)</p>
           </button>
@@ -420,12 +418,12 @@
 
         <div class="flex items-center justify-between border-t border-borderSubtle/60 pt-2.5">
           <span id="weekStripHeaderLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Ciclo 1 • Track&amp;Field Cidade Jardim 10K (Sem 1 a 13)
+            Ciclo 1 • Track&amp;Field Cidade Jardim 10K (Sem 1 a 12)
           </span>
           <div class="hidden sm:flex items-center gap-3 text-[11px] text-slate-400">
             <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-runBlue"></span>Home Office (Corrida + Fortalec. Opcional)</span>
             <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-funcAmber"></span>Funcional / Musculação 3x</span>
-            <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-pilatesViolet"></span>Pilates Sáb</span>
+            <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-limeAccent"></span>Longão FDS</span>
           </div>
         </div>
         <div id="weekSelectorStrip" class="week-strip flex gap-2 overflow-x-auto pb-1.5">
@@ -438,14 +436,14 @@
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span id="recessBannerPill" class="rounded-md bg-funcAmber/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-funcAmber">
-              🔄 Paralelo Ativo • Todas as 51 Semanas (2026–2027)
+              🔄 Paralelo Ativo • Todas as 50 Semanas (2026–2027)
             </span>
             <h3 id="recessBannerTitle" class="text-sm sm:text-base font-extrabold text-white">
               Padrão Atual: Aula de Funcional (3x/semana)
             </h3>
           </div>
           <p id="recessBannerDesc" class="text-xs text-slate-300 leading-relaxed">
-            Desde a <strong>Segunda-feira (07/12)</strong> até a <strong>Meia Maratona Venus (28/11/2027)</strong>, se você não conseguir ir à aula de <strong>Funcional</strong> no horário, use o seletor <strong>“🧡 Funcional | 🏋️ Musculação”</strong> dentro do card do dia para abrir o treino equivalente na academia!
+            Desde a <strong>Segunda-feira (14/12)</strong> até a <strong>Meia Maratona Venus (28/11/2027)</strong>, se você não conseguir ir à aula de <strong>Funcional</strong> no horário, use o seletor <strong>“🧡 Funcional | 🏋️ Musculação”</strong> dentro do card do dia para abrir o treino equivalente na academia!
           </p>
         </div>
         <button
@@ -469,8 +467,8 @@
               <span id="weekBannerBadge" class="rounded-full bg-limeAccent/15 px-2.5 py-0.5 text-[11px] font-bold text-limeAccent">
                 Base Inicial
               </span>
-              <span id="weekBannerTotalPass" class="rounded-full border border-pilatesViolet/40 bg-pilatesViolet/15 px-2.5 py-0.5 text-[11px] font-bold text-pilatesViolet">
-                🎟️ Check-in Sáb: Pilates | Longão: Rua/Parque
+              <span id="weekBannerTotalPass" class="rounded-full border border-runBlue/40 bg-runBlue/15 px-2.5 py-0.5 text-[11px] font-bold text-runBlue">
+                🏃‍♀️ Sábado: Longão Rua/Parque | Pilates Livre
               </span>
               <span id="weekBannerStrengthVar" class="rounded-full border border-upperTeal/45 bg-upperTeal/15 px-2.5 py-0.5 text-[11px] font-bold text-upperTeal">
                 🏋️ Musculação: Ficha Variação 1 (Sem 1–6)
@@ -488,7 +486,7 @@
             </div>
             <div class="rounded-xl border border-borderSubtle bg-bgBase px-3 py-2 text-center">
               <span class="block text-[10px] font-bold uppercase text-slate-400">Blocos Semana</span>
-              <span id="weekBannerProgress" class="font-mono text-sm font-black text-limeAccent">0/9</span>
+              <span id="weekBannerProgress" class="font-mono text-sm font-black text-limeAccent">0/6</span>
             </div>
           </div>
         </div>
@@ -526,7 +524,7 @@
             onclick="setDayFilter('weekend')"
             class="day-filter-btn rounded-lg border border-borderSubtle bg-bgBase px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition"
           >
-            🗓️ Fim de Semana (Longão + Pilates)
+            🗓️ Fim de Semana (Longão &amp; Descanso)
           </button>
         </div>
       </div>
@@ -571,20 +569,20 @@
           >
             <div class="flex items-center justify-between gap-2">
               <span class="rounded-full bg-limeAccent/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-limeAccent">
-                ● Ciclo 1 • Semanas 1 a 13
+                ● Ciclo 1 • Semanas 1 a 12
               </span>
-              <span class="font-mono text-xs font-bold text-slate-300">13 Semanas</span>
+              <span class="font-mono text-xs font-bold text-slate-300">12 Semanas</span>
             </div>
             <div>
               <h3 class="text-base font-extrabold text-white">Track&amp;Field Cidade Jardim I (10 km)</h3>
-              <p class="font-mono text-xs font-bold text-limeAccent">07/12/2026 → 07/03/2027 (Dom • 05h30)</p>
+              <p class="font-mono text-xs font-bold text-limeAccent">14/12/2026 → 07/03/2027 (Dom • 05h30)</p>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Construção aeróbica, tiros, Tempo Run e 2 semanas de polimento para estrear nos <strong>10 km planos do Shopping Cidade Jardim</strong> (Av. Magalhães de Castro, 12000).
+              Construção aeróbica, tiros, Tempo Run e polimento final para estrear nos <strong>10 km planos do Shopping Cidade Jardim</strong> (Av. Magalhães de Castro, 12000).
             </p>
             <div class="pt-1 border-t border-borderSubtle/70 flex items-center justify-between text-[11px] font-mono text-slate-400">
               <span>Pico: 9,5 km (Sem 10)</span>
-              <span class="text-limeAccent font-bold">Abrir Sem 1–13 →</span>
+              <span class="text-limeAccent font-bold">Abrir Sem 1–12 →</span>
             </div>
           </div>
 
@@ -595,7 +593,7 @@
           >
             <div class="flex items-center justify-between gap-2">
               <span class="rounded-full bg-runBlue/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-runBlue">
-                Ciclo 2 • Semanas 14 a 35
+                Ciclo 2 • Semanas 13 a 34
               </span>
               <span class="font-mono text-xs font-bold text-slate-300">22 Semanas</span>
             </div>
@@ -608,7 +606,7 @@
             </p>
             <div class="pt-1 border-t border-borderSubtle/70 flex items-center justify-between text-[11px] font-mono text-slate-400">
               <span>Longões: 7–12 km</span>
-              <span class="text-runBlue font-bold">Abrir Sem 14–35 →</span>
+              <span class="text-runBlue font-bold">Abrir Sem 13–34 →</span>
             </div>
           </div>
 
@@ -619,7 +617,7 @@
           >
             <div class="flex items-center justify-between gap-2">
               <span class="rounded-full bg-pilatesViolet/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-pilatesViolet">
-                Ciclo 3 • Semanas 36 a 51
+                Ciclo 3 • Semanas 35 a 50
               </span>
               <span class="font-mono text-xs font-bold text-slate-300">16 Semanas</span>
             </div>
@@ -631,8 +629,8 @@
               Preparação específica de 16 semanas com longões progressivos até <strong>18 km</strong> e polimento para estrear nos <strong>21,1 km</strong> no percurso plano da Marginal Pinheiros / Zona Sul.
             </p>
             <div class="pt-1 border-t border-borderSubtle/70 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>Pico: 18 km (Sem 47)</span>
-              <span class="text-pilatesViolet font-bold">Abrir Sem 36–51 →</span>
+              <span>Pico: 18 km (Sem 46)</span>
+              <span class="text-pilatesViolet font-bold">Abrir Sem 35–50 →</span>
             </div>
           </div>
         </div>
@@ -642,14 +640,14 @@
       <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 sm:p-6 space-y-4">
         <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 id="overviewChartTitle" class="text-lg sm:text-xl font-black text-white">Evolução de Volume Semanal • Ciclo 1: T&amp;F Cidade Jardim 10K (Sem 1–13)</h2>
+            <h2 id="overviewChartTitle" class="text-lg sm:text-xl font-black text-white">Evolução de Volume Semanal • Ciclo 1: T&amp;F Cidade Jardim 10K (Sem 1–12)</h2>
             <p class="text-xs sm:text-sm text-slate-400">
               Alterne entre os ciclos ou clique em qualquer barra para abrir diretamente os treinos daquela semana.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" data-ov-cycle="10k" onclick="setOverviewCycle('10k')" class="ov-cycle-btn rounded-lg bg-limeAccent px-2.5 py-1 text-xs font-extrabold text-bgBase transition">
-              Ciclo 1: T&amp;F 10K (13 sem)
+              Ciclo 1: T&amp;F 10K (12 sem)
             </button>
             <button type="button" data-ov-cycle="consolidation" onclick="setOverviewCycle('consolidation')" class="ov-cycle-btn rounded-lg border border-borderSubtle bg-bgBase px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">
               Ciclo 2: Consolidação (22 sem)
@@ -693,68 +691,70 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ABA 3: GUIA ESTEIRA, RUA & SMARTWATCH                                -->
+    <!-- ABA 3: GUIA ESTEIRA, RUA & SMARTWATCH                               -->
     <!-- =================================================================== -->
     <section id="tabGuide" class="hidden space-y-6">
       <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 sm:p-6 space-y-4">
-        <div>
-          <h2 class="text-lg sm:text-xl font-black text-white">Tabela de Conversão: Esteira (km/h) × Rua (min/km) × Smartwatch</h2>
-          <p class="text-xs sm:text-sm text-slate-400">
-            Valores ajustados automaticamente conforme o perfil selecionado no topo (<strong class="text-limeAccent" id="guideActiveProfileLabel">Padrão 5k→10k</strong>). Na esteira, mantenha <strong>inclinação 1,0%</strong> para simular a resistência do vento ao ar livre.
-          </p>
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">Tabela de Conversão: Esteira × Rua × Smartwatch</h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Use <strong class="text-white">inclinação de 1,0% na esteira</strong> para simular a resistência do ar ao ar livre.
+            </p>
+          </div>
+          <span class="self-start sm:self-center rounded-xl border border-limeAccent/40 bg-limeAccent/15 px-3 py-1.5 font-mono text-xs font-extrabold text-limeAccent">
+            Perfil Ativo: <span id="guideActiveProfileLabel">Suave / Adaptação</span>
+          </span>
         </div>
 
         <div class="overflow-x-auto rounded-xl border border-borderSubtle">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="border-b border-borderSubtle bg-bgBase text-[11px] font-bold uppercase tracking-wider text-slate-400">
               <tr>
-                <th class="px-4 py-3">Zona / Tipo de Treino</th>
+                <th class="px-4 py-3">Zona de Treino</th>
                 <th class="px-4 py-3">Esforço (RPE)</th>
-                <th class="px-4 py-3 text-runBlue">Esteira (km/h)</th>
-                <th class="px-4 py-3 text-limeAccent">Pace Rua (min/km)</th>
-                <th class="px-4 py-3 text-funcAmber">Zona FC Smartwatch</th>
+                <th class="px-4 py-3">Esteira (km/h • 1%)</th>
+                <th class="px-4 py-3">Pace Rua (min/km)</th>
+                <th class="px-4 py-3">Frequência Cardíaca</th>
               </tr>
             </thead>
             <tbody id="guideZonesTableBody" class="divide-y divide-borderSubtle/60 bg-bgCard">
-              <!-- Linhas via JS -->
+              <!-- Zonas renderizadas via JS -->
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Cards de Estratégia Híbrida e Recesso -->
       <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div class="rounded-2xl border border-runBlue/35 bg-bgCard p-5 space-y-2.5">
-          <span class="inline-block rounded-lg bg-runBlue/15 px-2.5 py-1 text-xs font-extrabold text-runBlue">
-            🏠 Dias de Home Office (2x/sem)
-          </span>
-          <h3 class="text-base font-extrabold text-white">Corrida + Superiores (Treinos A &amp; B)</h3>
+        <div class="rounded-2xl border border-runBlue/35 bg-bgCard p-4 sm:p-5 space-y-2">
+          <span class="inline-block rounded-lg bg-runBlue/15 px-2.5 py-1 text-xs font-extrabold text-runBlue">🏃‍♀️ Gestão de Fadiga</span>
+          <h3 class="text-base font-extrabold text-white">Corrida Antes da Força</h3>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Nos dois dias de Home Office você mantém a <strong>Corrida na esteira</strong> primeiro (pernas frescas) seguida pelos <strong>Treinos A e B de Superiores</strong>. Isso libera os outros 3 dias úteis para focar em inferiores, core e estabilidade sem repetir grupamentos musculares.
+            Nos dias de Home Office, faça sempre a corrida primeiro. Se o funcional da véspera deixou as pernas pesadas, escolha <strong>“🌿 Só Corrida Hoje”</strong> sem culpa.
           </p>
         </div>
 
-        <div class="rounded-2xl border border-upperTeal/35 bg-bgCard p-5 space-y-2.5">
-          <span class="inline-block rounded-lg bg-upperTeal/15 px-2.5 py-1 text-xs font-extrabold text-upperTeal">
-            🔄 Paralelo Funcional ↔ Musculação • Rotação a cada 6 Semanas
-          </span>
-          <h3 class="text-base font-extrabold text-white">Variação 1 &amp; Variação 2 Automáticas</h3>
+        <div class="rounded-2xl border border-funcAmber/35 bg-bgCard p-4 sm:p-5 space-y-2">
+          <span class="inline-block rounded-lg bg-funcAmber/15 px-2.5 py-1 text-xs font-extrabold text-funcAmber">🔄 Paralelo Funcional ↔ Academia</span>
+          <h3 class="text-base font-extrabold text-white">Troca Rápida em 1 Clique</h3>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Para evitar estagnação muscular ao longo do ano, a plataforma alterna automaticamente a cada <strong>6 semanas</strong> entre a <strong>Ficha Variação 1</strong> (Sem 1–6, 13–18, 25–30, 37–42, 49–51) e a <strong>Ficha Variação 2</strong> (Sem 7–12, 19–24, 31–36, 43–48) tanto nos <strong>Superiores (Home Office)</strong> quanto nos <strong>3 treinos de Academia</strong>.
+            Perdeu o horário da aula de funcional? Alterne o card do dia para <strong>Musculação</strong> (com rotação automática entre <strong>Variação 1</strong> e <strong>Variação 2</strong> a cada 6 semanas).
           </p>
         </div>
 
-        <div class="rounded-2xl border border-pilatesViolet/35 bg-bgCard p-5 space-y-2.5">
-          <span class="inline-block rounded-lg bg-pilatesViolet/15 px-2.5 py-1 text-xs font-extrabold text-pilatesViolet">
-            🎟️ Regra 1 Check-in/Dia TotalPass
-          </span>
-          <h3 class="text-base font-extrabold text-white">Sábado de Pilates + Longão</h3>
+        <div class="rounded-2xl border border-limeAccent/35 bg-bgCard p-4 sm:p-5 space-y-2">
+          <span class="inline-block rounded-lg bg-limeAccent/15 px-2.5 py-1 text-xs font-extrabold text-limeAccent">👟 Rodízio New Balance</span>
+          <h3 class="text-base font-extrabold text-white">Kaiha Road v2 + FuelCell Rebel</h3>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Como o Pilates só acontece aos sábados e usa seu único check-in diário do TotalPass, você pode fazer o <strong>Longão ao ar livre no sábado</strong> (antes do Pilates) ou fazer <strong>Pilates no sábado e Longão na esteira no domingo</strong>.
+            Use o <strong>Kaiha Road v2</strong> para rodagens leves e longões de base; reserve o <strong>FuelCell Rebel</strong> para tiros, Tempo Runs e os dias das duas provas oficiais.
           </p>
         </div>
       </div>
     </section>
+
+    <!-- =================================================================== -->
+    <!-- FIM DAS ABAS PRINCIPAIS                                             -->
+    <!-- =================================================================== -->
   </main>
 
   <!-- ===================================================================== -->
@@ -984,6 +984,56 @@
   <!-- ===================================================================== -->
   <script>
     /**
+     * OPÇÕES DE COMPLEMENTO FLEXÍVEL NOS DIAS DE HOME OFFICE (CORRIDA)
+     */
+    const RUN_DAY_COMPLEMENT_OPTIONS = {
+      runner_core: {
+        key: 'runner_core',
+        shortLabel: '⚡ Fortalec. Corrida (10 min)',
+        title: 'Mini-Circuito Protetor para Corrida (10–12 min)',
+        subtitle: 'Blindagem de tendões, glúteo médio e core sem somar cansaço',
+        tip: 'Faça após a corrida (ou em outro horário do dia) para proteger joelhos e panturrilhas.',
+        exercises: [
+          { name: 'Elevação de Panturrilha Unilateral (Slow)', fullSets: '3x 12/lado', lightSets: '2x 10/lado', cue: 'Subida rápida, descida controlada em 3s' },
+          { name: 'Ponte de Glúteo Unilateral no Solo', fullSets: '3x 12/lado', lightSets: '2x 10/lado', cue: 'Estabiliza quadril e evita sobrecarga lombar' },
+          { name: 'Prancha Frontal + Deadbug Alternado', fullSets: '3x 30s + 8/lado', lightSets: '2x 25s + 6/lado', cue: 'Core firme sem fadigar pernas' },
+        ],
+      },
+      upper_light: {
+        key: 'upper_light',
+        shortLabel: '💪 Superiores Leve (15 min)',
+        title: 'Superiores Ativo & Postura (Sem Falha)',
+        subtitle: '2 séries leves para manter tônus e postura sem comprometer a recuperação',
+        tip: 'Pare 2 a 3 repetições antes da falha para não competir com o funcional.',
+        exercises: [
+          { name: 'Remada Curvada / Elástico ou Halteres', fullSets: '2x 12 reps', lightSets: '2x 10 reps', cue: 'Escápulas encaixadas, postura aberta' },
+          { name: 'Desenvolvimento + Elevação Lateral Leve', fullSets: '2x 12 + 12', lightSets: '2x 10 + 10', cue: 'Ombros relaxados na passada' },
+          { name: 'Flexão Inclinada + Tríceps Banco/Polia', fullSets: '2x 10 + 12', lightSets: '2x 8 + 10', cue: 'Estímulo leve de empurrar' },
+        ],
+      },
+      lower_light: {
+        key: 'lower_light',
+        shortLabel: '🦵 Inferiores Leve (15 min)',
+        title: 'Ativação Protetora de Inferiores (Baixa Fadiga)',
+        subtitle: 'Estabilidade articular sem dor muscular tardia',
+        tip: 'Ideal apenas se o funcional da semana tiver focado mais em superiores.',
+        exercises: [
+          { name: 'Wall-Sit (Isometria na Parede)', fullSets: '3x 35s', lightSets: '2x 25s', cue: 'Proteção patelar sem impacto' },
+          { name: 'Ostra (Clamshell) ou Abdutora Leve', fullSets: '3x 15/lado', lightSets: '2x 12/lado', cue: 'Ativação direta de glúteo médio' },
+          { name: 'Panturrilha Bilateral + Mobilidade Tornozelo', fullSets: '3x 15 reps', lightSets: '2x 12 reps', cue: 'Amplitude confortável' },
+        ],
+      },
+      rest_only: {
+        key: 'rest_only',
+        shortLabel: '🌿 Só Corrida Hoje',
+        title: 'Foco 100% na Corrida & Recuperação Muscular',
+        subtitle: 'Sem exercícios extras hoje — ideal quando o funcional foi intenso',
+        tip: 'Como suas aulas de funcional já exigem bastante de superiores e inferiores, focar apenas na corrida hoje acelera sua recuperação.',
+        exercises: [],
+      },
+    };
+
+    /**
      * HELPER DE ROTAÇÃO DE MUSCULAÇÃO A CADA 6 SEMANAS (VARIAÇÃO 1 ↔ VARIAÇÃO 2)
      */
     function getStrengthVariationInfo(weekNum) {
@@ -991,7 +1041,7 @@
       const blockIndex = Math.floor((w - 1) / 6);
       const variation = blockIndex % 2 === 0 ? 1 : 2;
       const startW = blockIndex * 6 + 1;
-      const endW = Math.min(51, startW + 5);
+      const endW = Math.min(50, startW + 5);
       return {
         variation,
         blockRangeLabel: `Sem ${startW}–${endW}`,
@@ -999,236 +1049,139 @@
     }
 
     /**
-     * 1. OPÇÕES FLEXÍVEIS DE FORTALECIMENTO NOS DIAS DE CORRIDA (HOME OFFICE)
-     * Como as aulas de funcional já trabalham corpo inteiro intensamente, o corredor escolhe
-     * livremente entre: Fortalecimento Curto p/ Corrida, Superiores Leve, Inferiores Leve ou Só Corrida.
+     * TEMPLATES DE MUSCULAÇÃO NA ACADEMIA (ALTERNAM A CADA 6 SEMANAS)
      */
-    const RUN_DAY_COMPLEMENT_OPTIONS = {
-      runner_core: {
-        key: 'runner_core',
-        shortLabel: '⚡ Fortalec. Corrida (10 min)',
-        badge: 'Fortalecimento Específico • 10–12 min',
-        title: 'Mini-Circuito de Estabilidade & Prevenção para Corredores',
-        subtitle: 'Ideal antes ou logo após a corrida • Zero exaustão muscular',
-        exercises: [
-          { name: 'Elevação de Panturrilha no Degrau / Chão', fullSets: '2x 15 reps (30s)', lightSets: '2x 12 reps (30s)', cue: 'Fortalece tendão de Aquiles e sóleo para absorver impacto' },
-          { name: 'Ponte de Glúteo Unilateral (no Colchonete)', fullSets: '2x 10/lado (30s)', lightSets: '2x 8/lado (30s)', cue: 'Ativa glúteo sem pesar quadríceps antes ou depois da esteira' },
-          { name: 'Prancha Frontal + Prancha Lateral', fullSets: '2x 30s cada', lightSets: '2x 20s cada', cue: 'Estabiliza pelve e tronco para manter postura nos km finais' },
-          { name: 'Deadbug Lento (Controle de Core)', fullSets: '2x 8/lado (30s)', lightSets: '2x 6/lado (30s)', cue: 'Lombar apoiada no chão, respiração fluida' },
-        ],
-        tip: 'Leva apenas 10 minutinhos e blinda tornozelos, quadril e lombar sem somar cansaço ao funcional.',
-      },
-      upper_light: {
-        key: 'upper_light',
-        shortLabel: '💪 Superiores Leve (15 min)',
-        badge: 'Superiores Ativo • 15 min (Sem Falha)',
-        title: 'Série Rápida de Superiores & Postura (Leve/Ativa)',
-        subtitle: 'Apenas 2 séries controladas para manter tônus e postura sem exaustão',
-        exercises: [
-          { name: 'Puxada Alta na Polia (Pegada Aberta)', fullSets: '2x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Carga confortável (2–3 reps na reserva), foco na postura' },
-          { name: 'Remada Baixa Sentada (Triângulo)', fullSets: '2x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Abre o peitoral e evita ombros caídos na corrida' },
-          { name: 'Supino Máquina ou Desenvolvimento Halteres Leve', fullSets: '2x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Movimento fluido sem ir até a fadiga' },
-          { name: 'Elevação Lateral + Tríceps Corda (Bi-set leve)', fullSets: '2x 12 + 12 (45s)', lightSets: '2x 10 + 10 (40s)', cue: 'Ativação rápida de braços e ombros' },
-        ],
-        tip: 'Use essa opção nos dias em que o funcional da véspera não exigiu tanto dos braços e você estiver com disposição.',
-      },
-      lower_light: {
-        key: 'lower_light',
-        shortLabel: '🦵 Inferiores Leve (15 min)',
-        badge: 'Inferiores Protetor • 15 min (Sem Fadiga)',
-        title: 'Série Leve de Proteção Articular & Glúteo Médio',
-        subtitle: 'Cargas leves • Foco em joelho, quadril e panturrilha sem dor tardia',
-        exercises: [
-          { name: 'Cadeira Abdutora (Glúteo Médio)', fullSets: '2x 15 reps (40s)', lightSets: '2x 12 reps (35s)', cue: 'Carga moderada para estabilizar o joelho na passada' },
-          { name: 'Cadeira Flexora ou Mesa Flexora Leve', fullSets: '2x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Protege posteriores de coxa sem gerar peso nas pernas' },
-          { name: 'Agachamento Isométrico na Parede (Wall-Sit)', fullSets: '2x 30–35s (40s)', lightSets: '2x 25s (35s)', cue: 'Fortalece tendão patelar sem microlesão muscular' },
-          { name: 'Panturrilha Sentado ou em Pé', fullSets: '2x 15 reps (40s)', lightSets: '2x 12 reps (35s)', cue: 'Descida controlada, pausa de 1s no topo' },
-        ],
-        tip: 'Ideal quando a aula de funcional focou mais em cardio/superiores e você quer um estímulo leve de pernas.',
-      },
-      rest_only: {
-        key: 'rest_only',
-        shortLabel: '🌿 Só Corrida Hoje',
-        badge: 'Foco 100% na Corrida & Recuperação',
-        title: 'Dia Exclusivo de Corrida (Sem Musculação Extra)',
-        subtitle: 'Respeitando o cansaço muscular acumulado das aulas de funcional',
-        exercises: [],
-        tip: 'Excelente escolha quando o funcional do dia anterior foi puxado! A recuperação inteligente faz você evoluir mais rápido na corrida.',
-      },
-    };
-
-    /**
-     * 2. TEMPLATES DOS 3 TREINOS DE MUSCULAÇÃO NA ACADEMIA — VARIAÇÕES 1 E 2
-     * Alternam automaticamente a cada 6 semanas ao longo de todo o plano.
-     */
-    const GYM_STRENGTH_TEMPLATES_V1 = {
-      gym1: {
-        code: 'Musculação 1/3',
-        title: 'Musculação 1 • Inferiores Base, Glúteo Médio & Panturrilha (Variação 1)',
-        subtitle: 'Força estrutural para absorção de impacto',
-        rpeTarget: 'RPE 6,5–7,5/10',
-        loadTarget: 'Moderada (2–3 reps na reserva)',
-        exercises: [
-          { name: 'Leg Press 45° (Pés médios)', fullSets: '3x 12 reps (75s)', lightSets: '2x 12 reps (60s)', cue: 'Amplitude confortável sem tirar o quadril do banco' },
-          { name: 'Afundo Estático ou Búlgaro com Halteres', fullSets: '3x 10/lado (60s)', lightSets: '2x 10/lado (45s)', cue: 'Estabilidade unilateral essencial para cada passada' },
-          { name: 'Cadeira Flexora', fullSets: '3x 12 reps (60s)', lightSets: '2x 12 reps (45s)', cue: 'Protege posteriores de coxa nos treinos de tiros' },
-          { name: 'Panturrilha em Pé (Máquina ou Degrau)', fullSets: '3x 15 reps (45s)', lightSets: '2x 15 reps (40s)', cue: 'Pausa de 1s no topo e descida controlada' },
-          { name: 'Prancha Lateral', fullSets: '3x 30s/lado (30s)', lightSets: '2x 25s/lado (30s)', cue: 'Estabiliza pelve durante a corrida' },
-        ],
-        coachNote: 'Evite ir até a falha muscular para manter as pernas leves para as corridas da semana.',
-      },
-      gym2: {
-        code: 'Musculação 2/3',
-        title: 'Musculação 2 • Quadril, Core Anti-Rotacional & Postura (Variação 1)',
-        subtitle: 'Sessão intermediária sem sobrecarga de quadríceps',
-        rpeTarget: 'RPE 6–7/10',
-        loadTarget: 'Moderada',
-        exercises: [
-          { name: 'Elevação Pélvica (Hip Thrust Máquina/Barra)', fullSets: '3x 12 reps (75s)', lightSets: '2x 12 reps (60s)', cue: 'Potência de extensão de quadril na passada' },
-          { name: 'Cadeira Abdutora (Tronco levemente inclinado)', fullSets: '3x 15 reps (45s)', lightSets: '2x 15 reps (40s)', cue: 'Fortalece glúteo médio e previne dor lateral no joelho' },
-          { name: 'Remada Unilateral com Halter (Serrote)', fullSets: '3x 12/lado (45s)', lightSets: '2x 10/lado (40s)', cue: 'Reforça postura ereta e anti-rotação de tronco' },
-          { name: 'Pallof Press na Polia (Anti-Rotação)', fullSets: '3x 12/lado (40s)', lightSets: '2x 10/lado (30s)', cue: 'Segure 2s à frente do peito sem girar o tronco' },
-          { name: 'Abdominal Infra no Banco / Colchonete', fullSets: '3x 15 reps (40s)', lightSets: '2x 12 reps (30s)', cue: 'Controle a descida das pernas' },
-        ],
-        coachNote: 'Treino perfeito entre as duas corridas de Home Office: ativa glúteos e core sem gerar dor tardia.',
-      },
-      gym3: {
-        code: 'Musculação 3/3',
-        title: 'Musculação 3 • Posterior, Estabilidade de Joelho & Mobilidade (Variação 1)',
-        subtitle: 'Sessão pré-longão de baixa fadiga residual',
-        rpeTarget: 'RPE 5,5–6,5/10',
-        loadTarget: 'Leve a Moderada',
-        exercises: [
-          { name: 'Mesa Flexora', fullSets: '3x 12 reps (60s)', lightSets: '2x 12 reps (45s)', cue: 'Fase excêntrica lenta (3 segundos)' },
-          { name: 'Cadeira Extensora (Isometria leve no topo)', fullSets: '3x 12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Proteção patelar para o longão do fim de semana' },
-          { name: 'Panturrilha Sentado (Sóleo)', fullSets: '3x 15 reps (45s)', lightSets: '2x 15 reps (40s)', cue: 'Músculo chave para corridas contínuas acima de 5 km' },
-          { name: 'Bird-Dog (Perdigueiro Lento)', fullSets: '3x 10/lado (30s)', lightSets: '2x 8/lado (30s)', cue: 'Coordenação cruzada entre ombro e quadril' },
-          { name: 'Mobilidade Dinâmica de Quadril e Tornozelo', fullSets: '5 minutos', lightSets: '4 minutos', cue: 'Soltura final deixando pernas prontas para o longão' },
-        ],
-        coachNote: 'Na véspera do longão, mantenha cargas moderadas e nunca saia exausta da academia.',
-      },
-    };
-
-    const GYM_STRENGTH_TEMPLATES_V2 = {
-      gym1: {
-        code: 'Musculação 1/3',
-        title: 'Musculação 1 • Potência Unilateral, Posterior & Panturrilha (Variação 2)',
-        subtitle: 'Novo estímulo funcional • Economia de passada',
-        rpeTarget: 'RPE 6,5–7,5/10',
-        loadTarget: 'Moderada (2–3 reps na reserva)',
-        exercises: [
-          { name: 'Agachamento Goblet com Halter (ou Hack Machine)', fullSets: '3x 12 reps (75s)', lightSets: '2x 10 reps (60s)', cue: 'Descida controlada em 3s, joelhos alinhados com a ponta dos pés' },
-          { name: 'Passada / Avanço Alternado com Halteres', fullSets: '3x 10/perna (60s)', lightSets: '2x 8/perna (45s)', cue: 'Simula exatamente a transição de apoio da corrida' },
-          { name: 'Stiff Romeno com Halteres', fullSets: '3x 12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Quadril para trás mantendo coluna alinhada, sem ir até a falha' },
-          { name: 'Panturrilha no Leg Press (Joelhos Estendidos)', fullSets: '3x 15 reps (45s)', lightSets: '2x 12 reps (40s)', cue: 'Amplitude máxima de tornozelo com controle' },
-          { name: 'Prancha Lateral com Elevação de Quadril', fullSets: '3x 10/lado (30s)', lightSets: '2x 8/lado (30s)', cue: 'Reforça quadrado lombar e glúteo médio' },
-        ],
-        coachNote: 'Variação 2 introduz padrões livres controlados para melhorar equilíbrio e propulsão.',
-      },
-      gym2: {
-        code: 'Musculação 2/3',
-        title: 'Musculação 2 • Glúteo Isolado, Rotação de Tronco & Dorsais (Variação 2)',
-        subtitle: 'Sessão intermediária de estabilidade pélvica',
-        rpeTarget: 'RPE 6–7/10',
-        loadTarget: 'Moderada',
-        exercises: [
-          { name: 'Glúteo Coice na Polia Baixa ou Máquina', fullSets: '3x 12/lado (50s)', lightSets: '2x 12/lado (40s)', cue: 'Extensão de quadril sem arquear a lombar' },
-          { name: 'Cadeira Adutora + Abdutora (Bi-set controlado)', fullSets: '3x 12 + 12 (50s)', lightSets: '2x 12 + 12 (40s)', cue: 'Equilibra estabilizadores internos e externos do quadril' },
-          { name: 'Puxada Alta Neutra (Triângulo)', fullSets: '3x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Mantém postura aberta sem fadigar pernas' },
-          { name: 'Lenhador (Woodchopper) na Polia Média', fullSets: '3x 12/lado (40s)', lightSets: '2x 10/lado (30s)', cue: 'Controle rotacional do core durante a corrida' },
-          { name: 'Abdominal Supra na Bola Suíça ou Colchonete', fullSets: '3x 15 reps (40s)', lightSets: '2x 12 reps (30s)', cue: 'Expiração ativa na subida' },
-        ],
-        coachNote: 'Excelente sessão no meio da semana para sustentar o alinhamento da pelve nos treinos de ritmo.',
-      },
-      gym3: {
-        code: 'Musculação 3/3',
-        title: 'Musculação 3 • Isometria Patelar, Stiff Unilateral & Soltura (Variação 2)',
-        subtitle: 'Blindagem de joelho e tornozelo pré-longão',
-        rpeTarget: 'RPE 5,5–6,5/10',
-        loadTarget: 'Leve a Moderada',
-        exercises: [
-          { name: 'Stiff Unilateral com Halter Leve (Apoio de equilíbrio)', fullSets: '3x 10/lado (50s)', lightSets: '2x 8/lado (45s)', cue: 'Propriocepção de tornozelo e controle de posterior' },
-          { name: 'Agachamento Isométrico na Parede (Wall-Sit)', fullSets: '3x 35–45s (45s)', lightSets: '2x 30s (40s)', cue: 'Isometria analgésica e protetora para o tendão patelar' },
-          { name: 'Panturrilha Unilateral no Degrau (Sem carga extra)', fullSets: '3x 12/lado (40s)', lightSets: '2x 10/lado (35s)', cue: 'Corrige diferenças de força entre panturrilha direita e esquerda' },
-          { name: 'Deadbug Cruzado Lento', fullSets: '3x 10/lado (30s)', lightSets: '2x 8/lado (30s)', cue: 'Estabilidade lombo-pélvica sem impacto' },
-          { name: 'Liberação & Mobilidade de Flexores de Quadril', fullSets: '5 minutos', lightSets: '4 minutos', cue: 'Prepara amplitude de passada para o longão do fim de semana' },
-        ],
-        coachNote: 'O Wall-Sit isométrico fortalece o joelho sem gerar microlesões musculares antes do longão!',
-      },
-    };
-
     function getGymStrengthTemplates(weekNum) {
-      return getStrengthVariationInfo(weekNum).variation === 2
-        ? GYM_STRENGTH_TEMPLATES_V2
-        : GYM_STRENGTH_TEMPLATES_V1;
+      const { variation } = getStrengthVariationInfo(weekNum);
+      if (variation === 2) {
+        return {
+          gym1: {
+            code: 'Musculação 1/3',
+            title: 'Inferiores Unilaterais, Glúteo Médio & Panturrilha (Var. 2)',
+            subtitle: 'Força funcional de corrida sem falha muscular extrema',
+            rpeTarget: 'RPE 6,5–7/10',
+            loadTarget: 'Moderada (2 reps na reserva)',
+            coachNote: 'Foco em estabilidade unilateral para proteger joelhos e quadril.',
+            exercises: [
+              { name: 'Agachamento Goblet ou Hack Leve', fullSets: '3x 12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Controle a descida em 2 segundos' },
+              { name: 'Passada Alternada ou Avanço Curto', fullSets: '3x 10/lado (60s)', lightSets: '2x 8/lado (45s)', cue: 'Tronco alinhado, sem bater o joelho atrás' },
+              { name: 'Stiff Romeno com Halteres / Barra', fullSets: '3x 12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Alongamento controlado de posteriores' },
+              { name: 'Panturrilha Unilateral no Degrau', fullSets: '3x 12/lado (45s)', lightSets: '2x 10/lado (40s)', cue: 'Blinda tendão de Aquiles para a corrida' },
+            ],
+          },
+          gym2: {
+            code: 'Musculação 2/3',
+            title: 'Core Anti-Rotacional, Quadril & Postura (Var. 2)',
+            subtitle: 'Treino intermediário sem pesar pernas entre as corridas',
+            rpeTarget: 'RPE 6–6,5/10',
+            loadTarget: 'Leve a Moderada',
+            coachNote: 'Mantém pernas leves para a segunda corrida da semana.',
+            exercises: [
+              { name: 'Glúteo Coice na Polia ou Elevação Pélvica', fullSets: '3x 12/lado (45s)', lightSets: '2x 10/lado (40s)', cue: 'Ativação pura de glúteo sem fadigar coxa' },
+              { name: 'Woodchopper na Polia (Rotação Controlada)', fullSets: '3x 12/lado (45s)', lightSets: '2x 10/lado (40s)', cue: 'Estabiliza tronco durante a passada' },
+              { name: 'Remada Unilateral com Halter + Supino Inclinado', fullSets: '3x 12 + 12 (60s)', lightSets: '2x 10 + 10 (45s)', cue: 'Postura ereta nos quilômetros finais' },
+              { name: 'Prancha com Toque no Ombro', fullSets: '3x 30s (40s)', lightSets: '2x 25s (35s)', cue: 'Evite balançar o quadril' },
+            ],
+          },
+          gym3: {
+            code: 'Musculação 3/3',
+            title: 'Proteção Patelar, Posterior & Estabilizadores (Var. 2)',
+            subtitle: 'Treino pré-longão de baixo impacto articular',
+            rpeTarget: 'RPE 6/10',
+            loadTarget: 'Leve a Moderada',
+            coachNote: 'Evita dor muscular tardia no longão do fim de semana.',
+            exercises: [
+              { name: 'Wall-Sit (Isometria na Parede)', fullSets: '3x 35s (45s)', lightSets: '2x 25s (40s)', cue: 'Fortalece tendão patelar com zero microlesão' },
+              { name: 'Stiff Unilateral Leve / Mesa Flexora', fullSets: '3x 10/lado (45s)', lightSets: '2x 8/lado (40s)', cue: 'Equilíbrio de tornozelo e posterior' },
+              { name: 'Cadeira Abdutora (Inclinação Neutra)', fullSets: '3x 15 reps (45s)', lightSets: '2x 12 reps (40s)', cue: 'Estabilidade lateral do joelho' },
+              { name: 'Panturrilha Sentado + Deadbug', fullSets: '3x 15 + 10/lado', lightSets: '2x 12 + 8/lado', cue: 'Finalização leve sem exaustão' },
+            ],
+          },
+        };
+      }
+
+      return {
+        gym1: {
+          code: 'Musculação 1/3',
+          title: 'Inferiores Base, Glúteo & Panturrilha (Var. 1)',
+          subtitle: 'Força estrutural para suportar o impacto da corrida',
+          rpeTarget: 'RPE 6,5–7/10',
+          loadTarget: 'Moderada (2 reps na reserva)',
+          coachNote: 'Não leve as séries até a falha para não comprometer os tiros.',
+          exercises: [
+            { name: 'Leg Press 45° ou Horizontal', fullSets: '3x 12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Pés na largura do quadril, amplitude confortável' },
+            { name: 'Afundo Estático com Halteres Leves', fullSets: '3x 10/lado (60s)', lightSets: '2x 8/lado (45s)', cue: 'Joelho alinhado com a ponta do pé' },
+            { name: 'Cadeira Flexora', fullSets: '3x 12 reps (45s)', lightSets: '2x 10 reps (45s)', cue: 'Proteção de posteriores de coxa' },
+            { name: 'Panturrilha em Pé + Prancha Lateral', fullSets: '3x 15 + 25s/lado', lightSets: '2x 12 + 20s/lado', cue: 'Base de tornozelo e quadril' },
+          ],
+        },
+        gym2: {
+          code: 'Musculação 2/3',
+          title: 'Hip Thrust, Core & Postura de Tronco (Var. 1)',
+          subtitle: 'Sessão intermediária com baixa fadiga de quadríceps',
+          rpeTarget: 'RPE 6–6,5/10',
+          loadTarget: 'Leve a Moderada',
+          coachNote: 'Excelente no meio da semana para manter pernas soltas.',
+          exercises: [
+            { name: 'Elevação Pélvica (Hip Thrust) Máquina/Barra', fullSets: '3x 12 reps (60s)', lightSets: '2x 10 reps (45s)', cue: 'Pausa de 1s no topo contraindo glúteos' },
+            { name: 'Pallof Press na Polia (Anti-Rotação)', fullSets: '3x 12/lado (45s)', lightSets: '2x 10/lado (40s)', cue: 'Estabilidade de core para economia de corrida' },
+            { name: 'Puxada Aberta + Supino Máquina', fullSets: '3x 12 + 12 (60s)', lightSets: '2x 10 + 10 (45s)', cue: 'Força postural sem fadiga sistêmica' },
+            { name: 'Abdominal Infra Controlado', fullSets: '3x 12 reps (40s)', lightSets: '2x 10 reps (35s)', cue: 'Lombar bem apoiada' },
+          ],
+        },
+        gym3: {
+          code: 'Musculação 3/3',
+          title: 'Posterior, Joelho & Estabilizadores (Var. 1)',
+          subtitle: 'Preparação leve pré-longão de fim de semana',
+          rpeTarget: 'RPE 6/10',
+          loadTarget: 'Leve a Moderada',
+          coachNote: 'Saia da academia se sentindo ativada, nunca exausta.',
+          exercises: [
+            { name: 'Mesa Flexora', fullSets: '3x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Movimento controlado sem trancos' },
+            { name: 'Cadeira Abdutora', fullSets: '3x 15 reps (45s)', lightSets: '2x 12 reps (40s)', cue: 'Fortalece glúteo médio contra valgo dinâmico' },
+            { name: 'Cadeira Extensora (Controle Excêntrico)', fullSets: '3x 12 reps (45s)', lightSets: '2x 10 reps (40s)', cue: 'Carga moderada para proteção do joelho' },
+            { name: 'Panturrilha Sentado + Deadbug', fullSets: '3x 15 + 8/lado', lightSets: '2x 12 + 6/lado', cue: 'Estabilidade de sóleo e core' },
+          ],
+        },
+      };
     }
 
     /**
-     * 3. TEMPLATES DE PILATES AOS SÁBADOS (50 MIN • CHECK-IN TOTALPASS)
-     */
-    const PILATES_TEMPLATES = [
-      {
-        title: 'Pilates Studio • Mobilidade de Quadril & Coluna Torácica',
-        focus: 'Soltura miofascial pós-longão, respiração diafragmática e estabilidade pélvica',
-        duration: '50 min (Aparelhos / Solo)',
-        tip: 'Se fizer o longão no sábado, faça a corrida primeiro e use o Pilates como recuperação ativa.',
-      },
-      {
-        title: 'Pilates Studio • Core Profundo & Alongamento de Cadeia Posterior',
-        focus: 'Fortalecimento de transverso abdominal, isquiotibiais e panturrilhas',
-        duration: '50 min (Aparelhos / Solo)',
-        tip: 'Excelente para aliviar a tensão acumulada nas panturrilhas durante os treinos na esteira.',
-      },
-      {
-        title: 'Pilates Studio • Estabilidade Unilateral & Equilíbrio Pélvico',
-        focus: 'Controle de glúteo médio, tornozelos e alinhamento postural',
-        duration: '50 min (Aparelhos / Solo)',
-        tip: 'Ajuda a manter a passada simétrica mesmo nos quilômetros finais dos 10 km e 21,1 km.',
-      },
-      {
-        title: 'Pilates Studio • Descompressão Articular & Respiração',
-        focus: 'Mobilidade de tornozelo, quadril e controle respiratório sob esforço',
-        duration: '50 min (Aparelhos / Solo)',
-        tip: 'Aproveite a aula para checar pontos de tensão antes de iniciar a próxima semana.',
-      },
-    ];
-
-    /**
-     * 4. PERFIS DE VELOCIDADE ESTEIRA (KM/H) & PREVISÃO 10K / 21,1K
+     * PERFIS DE VELOCIDADE DA ESTEIRA & PREVISÃO DE PROVA
      */
     const SPEED_PROFILES = {
       gentle: {
         label: 'Suave / Adaptação (-1,4 km/h)',
         offset: -1.4,
-        predicted10k: '~1h15m',
-        predicted21k: '~2h44m',
+        predicted10k: '~1h12m',
+        predicted21k: '~2h38m',
       },
       comfort: {
         label: 'Confortável (-0,8 km/h)',
         offset: -0.8,
-        predicted10k: '~1h10m',
-        predicted21k: '~2h33m',
+        predicted10k: '~1h08m',
+        predicted21k: '~2h29m',
       },
       standard: {
         label: 'Intermediário (Incl. 1%)',
-        offset: 0.0,
+        offset: 0,
         predicted10k: '~1h04m',
         predicted21k: '~2h20m',
       },
       strong: {
         label: 'Forte (+0,5 km/h)',
         offset: 0.5,
-        predicted10k: '~59m40s',
-        predicted21k: '~2h10m',
+        predicted10k: '~1h00m',
+        predicted21k: '~2h12m',
       },
     };
 
     /**
-     * 5. PRESETS DE DIAS DE HOME OFFICE (SEGUNDA A SEXTA)
+     * PRESETS DOS DIAS DE HOME OFFICE (2 CORRIDAS) vs PRESENCIAL (3 FUNCIONAL/MUSCULAÇÃO)
      */
     const HOME_OFFICE_PRESETS = {
       tue_thu: {
-        label: 'Terça & Quinta',
+        label: 'Terça & Quinta (Academia: Seg/Qua/Sex)',
         days: [
           { key: 'mon', name: 'Segunda', type: 'func', slotIndex: 0 },
           { key: 'tue', name: 'Terça', type: 'ho1', slotIndex: 0 },
@@ -1238,7 +1191,7 @@
         ],
       },
       mon_wed: {
-        label: 'Segunda & Quarta',
+        label: 'Segunda & Quarta (Academia: Ter/Qui/Sex)',
         days: [
           { key: 'mon', name: 'Segunda', type: 'ho1', slotIndex: 0 },
           { key: 'tue', name: 'Terça', type: 'func', slotIndex: 0 },
@@ -1248,7 +1201,7 @@
         ],
       },
       wed_fri: {
-        label: 'Quarta & Sexta',
+        label: 'Quarta & Sexta (Academia: Seg/Ter/Qui)',
         days: [
           { key: 'mon', name: 'Segunda', type: 'func', slotIndex: 0 },
           { key: 'tue', name: 'Terça', type: 'func', slotIndex: 1 },
@@ -1258,7 +1211,7 @@
         ],
       },
       mon_thu: {
-        label: 'Segunda & Quinta',
+        label: 'Segunda & Quinta (Academia: Ter/Qua/Sex)',
         days: [
           { key: 'mon', name: 'Segunda', type: 'ho1', slotIndex: 0 },
           { key: 'tue', name: 'Terça', type: 'func', slotIndex: 0 },
@@ -1270,10 +1223,10 @@
     };
 
     /**
-     * 6. DATAS REAIS DO CALENDÁRIO (INÍCIO SEGUNDA 07/12/2026 → 28/11/2027)
+     * 6. DATAS REAIS DO CALENDÁRIO (INÍCIO SEGUNDA 14/12/2026 → 28/11/2027)
      */
     function getWeekDateRange(weekNum) {
-      const baseMonday = new Date(2026, 11, 7); // 07/12/2026
+      const baseMonday = new Date(2026, 11, 14); // 14/12/2026
       const start = new Date(baseMonday.getTime() + (weekNum - 1) * 7 * 86400000);
       const end = new Date(start.getTime() + 6 * 86400000);
       const pad = (n) => (n < 10 ? '0' + n : '' + n);
@@ -1281,7 +1234,7 @@
     }
 
     /**
-     * 7. DADOS DAS 51 SEMANAS (CICLO 1: 10K | CICLO 2: CONSOLIDAÇÃO | CICLO 3: VENUS 21,1K)
+     * 7. DADOS DAS 50 SEMANAS (CICLO 1: 10K | CICLO 2: CONSOLIDAÇÃO | CICLO 3: VENUS 21,1K)
      */
     const WEEKS_DATA = [
       {
@@ -2019,7 +1972,7 @@
         phase: 'Fase 3 • Polimento (Taper Pré-10K)',
         badge: 'Polimento',
         badgeType: 'regen',
-        focus: 'Reduzir o volume total em ~35% mantendo pequenos toques de velocidade para supercompensação.',
+        focus: 'A 10 dias da prova: reduzir o volume em ~35% mantendo pequenos toques de velocidade para supercompensação.',
         upperMode: 'light',
         ho1Run: {
           title: 'Corrida 1 • Ativação 4x 400m',
@@ -2050,18 +2003,18 @@
           coachTip: 'Bloco curto só para lembrar o corpo do ritmo ideal da prova.',
         },
         satRun: {
-          title: 'Corrida 3 • Longão de Polimento (6,0 km)',
-          subtitle: '6,0 km bem confortáveis a 1 semana dos 10 km',
+          title: 'Corrida 3 • Longão de Polimento (5,5 km)',
+          subtitle: '5,5 km bem confortáveis a 8 dias do Track&Field Cidade Jardim',
           category: 'Longão',
-          distanceKm: 6.0,
-          duration: '~43 min',
+          distanceKm: 5.5,
+          duration: '~40 min',
           incline: '1,0%',
           rpe: 'RPE 5/10',
           mainSpeedRange: [8.2, 8.8],
           warmup: { text: '6 min início suave', speedRange: [7.3, 7.8] },
-          mainSet: { text: '5,2 km muito confortáveis', speedRange: [8.2, 8.8] },
+          mainSet: { text: '4,7 km muito confortáveis sem forçar', speedRange: [8.2, 8.8] },
           cooldown: { text: '5 min solto', speedRange: [6.5, 7.0] },
-          coachTip: 'É normal sentir pernas pesadas no início do polimento — na semana que vem elas ficam super leves!',
+          coachTip: 'É normal sentir pernas pesadas no início do polimento — na semana da prova elas ficam super leves!',
         },
         funcSessions: [
           {
@@ -2079,7 +2032,7 @@
             legManagement: '🌿 Sem exercícios excêntricos pesados de pernas.',
           },
           {
-            title: 'Funcional 3 • Soltura Pré-6 km',
+            title: 'Funcional 3 • Soltura Pré-5,5 km',
             rpe: 'RPE 5/10',
             hrZone: 'Zona 2 (60–70% FCmáx)',
             trainingLoad: 'Baixa / Regenerativa',
@@ -2089,79 +2042,6 @@
       },
       {
         week: 12,
-        phase: 'Fase 3 • Polimento Final (Pré-Track&Field)',
-        badge: 'Polimento 2',
-        badgeType: 'regen',
-        focus: 'A 7 dias da prova no Shopping Cidade Jardim (07/03): treinos curtos, leves e com pequenos estímulos para manter pernas elásticas.',
-        upperMode: 'light',
-        ho1Run: {
-          title: 'Corrida 1 • Ativação Leve 4x 300m',
-          subtitle: '4,0 km leves com 4 tiros soltos de 300m',
-          category: 'Velocidade',
-          distanceKm: 4.0,
-          duration: '~30 min',
-          incline: '1,0%',
-          rpe: 'RPE 6,5/10',
-          mainSpeedRange: [9.4, 10.0],
-          warmup: { text: '10 min trote bem leve', speedRange: [7.2, 7.7] },
-          mainSet: { text: '4x 300m soltos e fluidos (90s caminhada/trote)', speedRange: [9.4, 10.0] },
-          cooldown: { text: '5 min caminhada/trote leve', speedRange: [6.4, 6.9] },
-          coachTip: 'Apenas para manter o ritmo vivo sem gastar reservas de glicogênio.',
-        },
-        ho2Run: {
-          title: 'Corrida 2 • Rodagem Solta Pré-Polimento (4,0 km)',
-          subtitle: '4,0 km bem confortáveis em Zona 2',
-          category: 'Base Aeróbica',
-          distanceKm: 4.0,
-          duration: '~30 min',
-          incline: '1,0%',
-          rpe: 'RPE 5/10',
-          mainSpeedRange: [8.0, 8.6],
-          warmup: { text: '6 min início bem suave', speedRange: [7.1, 7.6] },
-          mainSet: { text: '3,2 km confortáveis e relaxados', speedRange: [8.0, 8.6] },
-          cooldown: { text: '5 min caminhada suave', speedRange: [6.4, 6.8] },
-          coachTip: 'Hidrate-se bem ao longo de toda a semana que antecede a prova.',
-        },
-        satRun: {
-          title: 'Corrida 3 • Longão Leve Pré-Prova (5,0 km)',
-          subtitle: '5,0 km leves a exatos 7 dias do Track&Field Cidade Jardim',
-          category: 'Longão',
-          distanceKm: 5.0,
-          duration: '~37 min',
-          incline: '1,0%',
-          rpe: 'RPE 5/10',
-          mainSpeedRange: [8.1, 8.7],
-          warmup: { text: '6 min início suave', speedRange: [7.2, 7.7] },
-          mainSet: { text: '4,2 km leves curtindo a corrida sem forçar', speedRange: [8.1, 8.7] },
-          cooldown: { text: '5 min caminhada leve', speedRange: [6.5, 7.0] },
-          coachTip: 'Falta 1 semana! Já deixe separado o número de peito/retirada de kit no app TFSports.',
-        },
-        funcSessions: [
-          {
-            title: 'Funcional 1 • Polimento Leve (-35% Carga)',
-            rpe: 'RPE 5/10',
-            hrZone: 'Zona 2 (60–70% FCmáx)',
-            trainingLoad: 'Baixa / Regenerativa',
-            legManagement: '🌿 Reduza cargas em ~35% nesta semana pré-prova.',
-          },
-          {
-            title: 'Funcional 2 • Core & Mobilidade',
-            rpe: 'RPE 5/10',
-            hrZone: 'Zona 2 (60–70% FCmáx)',
-            trainingLoad: 'Baixa / Regenerativa',
-            legManagement: '🌿 Sem exercícios pesados de membros inferiores.',
-          },
-          {
-            title: 'Funcional 3 • Soltura Pré-5 km',
-            rpe: 'RPE 4,5–5/10',
-            hrZone: 'Zona 1–2 (58–68% FCmáx)',
-            trainingLoad: 'Baixa / Regenerativa',
-            legManagement: '🌿 Foco total em mobilidade e respiração.',
-          },
-        ],
-      },
-      {
-        week: 13,
         phase: 'Fase 3 • Prova Track&Field Cidade Jardim I 🏆',
         badge: 'PROVA 10K 07/03 🏆',
         badgeType: 'race',
@@ -2241,7 +2121,7 @@
         w.dateRange = getWeekDateRange(w.week);
       });
 
-      // CICLO 2: CONSOLIDAÇÃO 10K (SEMANAS 14 A 35 — 22 SEMANAS • 08/03 A 08/08/2027)
+      // CICLO 2: CONSOLIDAÇÃO 10K (SEMANAS 13 A 34 — 22 SEMANAS • 08/03 A 08/08/2027)
       const consLongRuns = [
         6.0, 7.0, 8.0, 9.0, 7.5, 9.0, 10.0, 8.0, 10.0, 11.0,
         8.5, 10.5, 11.5, 9.0, 11.0, 12.0, 9.0, 11.0, 12.0, 9.0,
@@ -2249,7 +2129,7 @@
       ];
 
       consLongRuns.forEach((longKm, idx) => {
-        const wNum = 14 + idx;
+        const wNum = 13 + idx;
         const isPost10kRecovery = idx < 2;
         const isRegen = isPost10kRecovery || idx % 4 === 3;
         const isPeakCons = longKm >= 11.5;
@@ -2406,7 +2286,7 @@
         });
       });
 
-      // CICLO 3: MEIA MARATONA VENUS 21,1 KM (SEMANAS 36 A 51 — 16 SEMANAS • 09/08 A 28/11/2027)
+      // CICLO 3: MEIA MARATONA VENUS 21,1 KM (SEMANAS 35 A 50 — 16 SEMANAS • 09/08 A 28/11/2027)
       const halfSpecs = [
         { longKm: 10.0, badge: 'Início 21K', type: 'base', ho1Type: '800x5', tempoKm: 4.0, focus: 'Abertura oficial do ciclo de 16 semanas para a Meia Maratona Venus (28/11): longão de 10 km confortável.' },
         { longKm: 11.5, badge: 'Construção 21K', type: 'base', ho1Type: '1000x4', tempoKm: 4.5, focus: 'Progressão aeróbica para 11,5 km com intervalos de 1.000m e Tempo Run de 4,5 km.' },
@@ -2427,7 +2307,7 @@
       ];
 
       halfSpecs.forEach((spec, idx) => {
-        const wNum = 36 + idx;
+        const wNum = 35 + idx;
         const isRegen = spec.type === 'regen';
         const isRaceWeek = spec.longKm === 21.1;
 
@@ -2586,7 +2466,7 @@
               cooldown: { text: '5 min caminhada/trote solto', speedRange: [6.5, 7.1] },
               coachTip:
                 spec.longKm >= 13
-                  ? 'Treino acima de 1h30: hidrate-se a cada 20–25 min e consuma 1 gel de carboidrato a cada 45 min. Se possível, deixe o Pilates isolado no sábado e faça este longão no domingo.'
+                  ? 'Treino acima de 1h30: hidrate-se a cada 20–25 min e consuma 1 gel de carboidrato a cada 45 min.'
                   : 'Mantenha cadência confortável e ombros relaxados durante todo o percurso.',
             };
 
@@ -2809,28 +2689,29 @@
         }
       });
 
-      const pilatesObj = PILATES_TEMPLATES[(weekObj.week - 1) % PILATES_TEMPLATES.length];
-      const isOfficialSundayRace = weekObj.week === 13 || weekObj.week === 51;
+      const isOfficialSundayRace = weekObj.week === 12 || weekObj.week === 50;
 
       if (state.weekendStrategy === 'sun_treadmill' || isOfficialSundayRace) {
         days.push({
-          kind: 'sat_pilates_only',
+          kind: 'sat_rest_prep',
           filterGroup: 'weekend',
           dayKey: 'sat',
           dayName: 'Sábado',
           noteKey: `w${weekObj.week}-sat`,
-          pilatesBlockId: `w${weekObj.week}-sat-pilates`,
-          pilates: pilatesObj,
+          title: isOfficialSundayRace ? 'Véspera da Prova Oficial • Descanso & Kit' : 'Sábado de Descanso • Pré-Longão de Domingo',
+          summary: isOfficialSundayRace
+            ? 'Dia de poupar totalmente as pernas para a largada de amanhã, retirar o kit da prova e hidratar bem.'
+            : 'Dia livre de corrida para descansar e preparar a rotina antes do longão de domingo.',
           restChecklist: isOfficialSundayRace
             ? [
-                weekObj.week === 13
+                weekObj.week === 12
                   ? 'Retirar kit Track&Field Cidade Jardim e separar roupa/tênis para domingo (05h30)'
                   : 'Retirar kit Meia Maratona Venus e separar roupa/tênis/géis para domingo',
                 'Hidratação reforçada, jantar leve em carboidratos e dormir cedo',
               ]
             : [
-                'Separar tênis, meia e garrafinha para o Longão na esteira amanhã',
-                'Hidratação reforçada (mínimo 2L de água ao longo do sábado)',
+                'Separar tênis, meia e garrafinha para o Longão de domingo',
+                'Hidratação leve e descanso muscular ao longo do dia',
               ],
           restBlockIds: [`w${weekObj.week}-sat-prep1`, `w${weekObj.week}-sat-prep2`],
         });
@@ -2847,15 +2728,13 @@
         });
       } else {
         days.push({
-          kind: 'sat_outdoor_pilates',
+          kind: 'sat_run_only',
           filterGroup: 'weekend',
           dayKey: 'sat',
           dayName: 'Sábado',
           noteKey: `w${weekObj.week}-sat`,
           runBlockId: `w${weekObj.week}-sat-run`,
-          pilatesBlockId: `w${weekObj.week}-sat-pilates`,
           run: weekObj.satRun,
-          pilates: pilatesObj,
         });
 
         days.push({
@@ -2865,7 +2744,7 @@
           dayName: 'Domingo',
           noteKey: `w${weekObj.week}-sun`,
           rest: {
-            summary: 'Você já completou as 3 corridas, os 2 treinos de superiores, os 3 treinos presenciais e o Pilates. Aproveite o domingo sem impacto para consolidar os ganhos da semana.',
+            summary: 'Você já completou as 3 corridas e os 3 treinos de funcional/musculação da semana. Aproveite o domingo sem impacto para consolidar os ganhos e descansar.',
             checklist: [
               'Sono reparador (7h30 a 8h30) e hidratação leve',
               'Caminhada recreativa leve ou 10 min de alongamento relaxante',
@@ -2934,9 +2813,9 @@
       saveState();
       renderAll();
       const cycleLabels = {
-        '10k': 'Ciclo 1: Track&Field Cidade Jardim 10K (Sem 1 a 13 • Prova 07/03/2027)',
-        consolidation: 'Ciclo 2: Consolidação 10K (Sem 14 a 35 • 08/03 a 08/08/2027)',
-        half: 'Ciclo 3: Meia Maratona Venus 21,1 km (Sem 36 a 51 • Prova 28/11/2027)',
+        '10k': 'Ciclo 1: Track&Field Cidade Jardim 10K (Sem 1 a 12 • Prova 07/03/2027)',
+        consolidation: 'Ciclo 2: Consolidação 10K (Sem 13 a 34 • 08/03 a 08/08/2027)',
+        half: 'Ciclo 3: Meia Maratona Venus 21,1 km (Sem 35 a 50 • Prova 28/11/2027)',
       };
       showToast(cycleLabels[cycleKey] || 'Ciclo atualizado');
     }
@@ -3006,8 +2885,8 @@
       renderAll();
       showToast(
         strategy === 'sun_treadmill'
-          ? 'TotalPass FDS: Sáb Pilates | Dom Longão na Esteira'
-          : 'TotalPass FDS: Sáb Longão Rua + Pilates | Dom Descanso'
+          ? 'Longão FDS definido para Domingo (Sábado livre)'
+          : 'Longão FDS definido para Sábado (Domingo descanso)'
       );
     }
 
@@ -3112,7 +2991,7 @@
       if (state.recessGymMode) {
         recessBanner.className = 'rounded-2xl border border-upperTeal/45 bg-bgCard p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between';
         recessPill.className = 'rounded-md bg-upperTeal/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-upperTeal';
-        recessPill.textContent = '🔄 Paralelo Ativo • Todas as 51 Semanas (2026–2027)';
+        recessPill.textContent = '🔄 Paralelo Ativo • Todas as 50 Semanas (2026–2027)';
         recessTitle.textContent = 'Padrão Atual: Musculação na Academia (3x/semana)';
         recessDesc.innerHTML = 'Seus 3 dias complementares estão exibindo os treinos de <strong>Musculação na Academia</strong>. Em qualquer dia em que você conseguir ir à aula de <strong>Funcional</strong>, basta alternar no próprio card ou clicar em <strong>“Marcar Funcional”</strong> para registrar RPE e nível de carga.';
         recessQuickBtn.className = 'flex-shrink-0 rounded-xl border border-funcAmber/50 bg-funcAmber/15 px-4 py-2.5 text-xs font-extrabold text-funcAmber hover:bg-funcAmber hover:text-bgBase transition';
@@ -3120,9 +2999,9 @@
       } else {
         recessBanner.className = 'rounded-2xl border border-funcAmber/40 bg-bgCard p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between';
         recessPill.className = 'rounded-md bg-funcAmber/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-funcAmber';
-        recessPill.textContent = '🔄 Paralelo Ativo • Todas as 51 Semanas (2026–2027)';
+        recessPill.textContent = '🔄 Paralelo Ativo • Todas as 50 Semanas (2026–2027)';
         recessTitle.textContent = 'Padrão Atual: Aula de Funcional (3x/semana)';
-        recessDesc.innerHTML = 'Desde a <strong>Segunda-feira (07/12)</strong> até a <strong>Meia Maratona Venus (28/11/2027)</strong>, se você não conseguir ir à aula de <strong>Funcional</strong> no horário, use o seletor <strong>“🧡 Funcional | 🏋️ Musculação”</strong> dentro do card do dia para abrir o treino equivalente na academia!';
+        recessDesc.innerHTML = 'Desde a <strong>Segunda-feira (14/12)</strong> até a <strong>Meia Maratona Venus (28/11/2027)</strong>, se você não conseguir ir à aula de <strong>Funcional</strong> no horário, use o seletor <strong>“🧡 Funcional | 🏋️ Musculação”</strong> dentro do card do dia para abrir o treino equivalente na academia!';
         recessQuickBtn.className = 'flex-shrink-0 rounded-xl border border-upperTeal/50 bg-upperTeal/15 px-4 py-2.5 text-xs font-extrabold text-upperTeal hover:bg-upperTeal hover:text-bgBase transition';
         recessQuickBtn.textContent = '🏋️ Definir Musculação como Padrão';
       }
@@ -3144,7 +3023,7 @@
       let kmTotal = 0;
 
       function countWeekBlocks(w) {
-        let r = 0, u = 0, f = 0, p = 0, km = 0;
+        let r = 0, u = 0, f = 0, km = 0;
         const days = buildChronologicalWeek(w);
         days.forEach((d) => {
           if (d.kind === 'home_office') {
@@ -3152,17 +3031,12 @@
             if (state.completed[d.upperBlockId]) { u += 1; }
           } else if (d.kind === 'func') {
             if (state.completed[d.funcBlockId]) { f += 1; }
-          } else if (d.kind === 'sat_outdoor_pilates') {
-            if (state.completed[d.runBlockId]) { r += 1; km += d.run.distanceKm; }
-            if (state.completed[d.pilatesBlockId]) { p += 1; }
-          } else if (d.kind === 'sat_pilates_only') {
-            if (state.completed[d.pilatesBlockId]) { p += 1; }
-          } else if (d.kind === 'sun_treadmill_run') {
+          } else if (d.kind === 'sat_run_only' || d.kind === 'sun_treadmill_run') {
             if (state.completed[d.runBlockId]) { r += 1; km += d.run.distanceKm; }
           }
         });
-        // O fortalecimento nos dias de Home Office é opcional (não penaliza a meta obrigatória de 7 blocos/semana)
-        return { r, u, f, p, km, mandatoryDone: r + f + p, totalWithOpt: r + u + f + p };
+        // 6 blocos obrigatórios/semana (3 corridas + 3 funcional/musculação); fortalecimento extra é bônus opcional
+        return { r, u, f, km, mandatoryDone: r + f, totalWithOpt: r + u + f };
       }
 
       cycleWeeks.forEach((w) => {
@@ -3171,19 +3045,18 @@
         runDone += c.r;
         upperDone += c.u;
         funcDone += c.f;
-        pilatesDone += c.p;
         kmDone += c.km;
       });
 
       let yearDone = 0;
-      const yearAll = WEEKS_DATA.length * 7;
+      const yearAll = WEEKS_DATA.length * 6;
       WEEKS_DATA.forEach((w) => {
         yearDone += countWeekBlocks(w).mandatoryDone;
       });
 
       const nWeeks = cycleWeeks.length;
-      const totalAll = nWeeks * 7;
-      const totalDone = runDone + funcDone + pilatesDone;
+      const totalAll = nWeeks * 6;
+      const totalDone = runDone + funcDone;
       const pct = totalAll > 0 ? Math.min(100, Math.round((totalDone / totalAll) * 100)) : 0;
       const yearPct = yearAll > 0 ? Math.min(100, Math.round((yearDone / yearAll) * 100)) : 0;
 
@@ -3202,11 +3075,9 @@
       document.getElementById('hdrTotalAll').textContent = String(totalAll);
       document.getElementById('hdrRunDone').textContent = String(runDone);
       document.getElementById('hdrRunAll').textContent = String(nWeeks * 3);
-      document.getElementById('hdrUpperDone').textContent = String(upperDone);
       document.getElementById('hdrFuncDone').textContent = String(funcDone);
       document.getElementById('hdrFuncAll').textContent = String(nWeeks * 3);
-      document.getElementById('hdrPilatesDone').textContent = String(pilatesDone);
-      document.getElementById('hdrPilatesAll').textContent = String(nWeeks);
+      document.getElementById('hdrUpperDone').textContent = String(upperDone);
 
       document.getElementById('hdrKmDone').textContent = formatKm(kmDone);
       document.getElementById('hdrKmTotal').textContent = `/${Math.round(kmTotal)}km`;
@@ -3251,9 +3122,9 @@
 
       const cycleWeeks = WEEKS_DATA.filter((w) => w.cycle === state.activeCycle);
       const stripHeaderMap = {
-        '10k': 'Ciclo 1 • Track&Field Cidade Jardim 10K (Semanas 1 a 13 • 07/12/2026 → 07/03/2027)',
-        consolidation: 'Ciclo 2 • Consolidação 10K (Semanas 14 a 35 • 08/03/2027 → 08/08/2027)',
-        half: 'Ciclo 3 • Meia Maratona Venus 21,1 km (Semanas 36 a 51 • 09/08/2027 → 28/11/2027)',
+        '10k': 'Ciclo 1 • Track&Field Cidade Jardim 10K (Semanas 1 a 12 • 14/12/2026 → 07/03/2027)',
+        consolidation: 'Ciclo 2 • Consolidação 10K (Semanas 13 a 34 • 08/03/2027 → 08/08/2027)',
+        half: 'Ciclo 3 • Meia Maratona Venus 21,1 km (Semanas 35 a 50 • 09/08/2027 → 28/11/2027)',
       };
       document.getElementById('weekStripHeaderLabel').textContent = stripHeaderMap[state.activeCycle] || 'Selecione a Semana';
 
@@ -3262,18 +3133,13 @@
         const isSelected = w.week === state.selectedWeek;
         const days = buildChronologicalWeek(w);
         let wDone = 0;
-        const wTotal = 7;
+        const wTotal = 6;
         days.forEach((d) => {
           if (d.kind === 'home_office') {
             if (state.completed[d.runBlockId]) wDone += 1;
           } else if (d.kind === 'func') {
             if (state.completed[d.funcBlockId]) wDone += 1;
-          } else if (d.kind === 'sat_outdoor_pilates') {
-            if (state.completed[d.runBlockId]) wDone += 1;
-            if (state.completed[d.pilatesBlockId]) wDone += 1;
-          } else if (d.kind === 'sat_pilates_only') {
-            if (state.completed[d.pilatesBlockId]) wDone += 1;
-          } else if (d.kind === 'sun_treadmill_run') {
+          } else if (d.kind === 'sat_run_only' || d.kind === 'sun_treadmill_run') {
             if (state.completed[d.runBlockId]) wDone += 1;
           }
         });
@@ -3316,27 +3182,23 @@
           if (state.completed[d.runBlockId]) weekDoneCount += 1;
         } else if (d.kind === 'func') {
           if (state.completed[d.funcBlockId]) weekDoneCount += 1;
-        } else if (d.kind === 'sat_outdoor_pilates') {
-          if (state.completed[d.runBlockId]) weekDoneCount += 1;
-          if (state.completed[d.pilatesBlockId]) weekDoneCount += 1;
-        } else if (d.kind === 'sat_pilates_only') {
-          if (state.completed[d.pilatesBlockId]) weekDoneCount += 1;
-        } else if (d.kind === 'sun_treadmill_run') {
+        } else if (d.kind === 'sat_run_only' || d.kind === 'sun_treadmill_run') {
           if (state.completed[d.runBlockId]) weekDoneCount += 1;
         }
       });
 
       const weekKm = currentWeekObj.ho1Run.distanceKm + currentWeekObj.ho2Run.distanceKm + currentWeekObj.satRun.distanceKm;
+      const isOfficialSundayRace = currentWeekObj.week === 12 || currentWeekObj.week === 50;
 
       document.getElementById('weekBannerTitle').textContent = `Semana ${currentWeekObj.week} (${currentWeekObj.dateRange}) • ${currentWeekObj.phase}`;
       document.getElementById('weekBannerBadge').textContent = currentWeekObj.badge;
       document.getElementById('weekBannerFocus').textContent = currentWeekObj.focus;
       document.getElementById('weekBannerKm').textContent = `${formatKm(weekKm)} km`;
-      document.getElementById('weekBannerProgress').textContent = `${weekDoneCount}/7`;
+      document.getElementById('weekBannerProgress').textContent = `${weekDoneCount}/6`;
       document.getElementById('weekBannerTotalPass').textContent =
-        state.weekendStrategy === 'sun_treadmill'
-          ? '🎟️ Check-in Sáb: Pilates | Dom: Longão Esteira'
-          : '🎟️ Check-in Sáb: Pilates | Longão: Rua/Parque';
+        isOfficialSundayRace || state.weekendStrategy === 'sun_treadmill'
+          ? '🏃‍♀️ Domingo: Longão / Prova Oficial | Sábado Descanso'
+          : '🏃‍♀️ Sábado: Longão Fixo | Domingo Descanso';
 
       const strVarInfo = getStrengthVariationInfo(currentWeekObj.week);
       const strVarEl = document.getElementById('weekBannerStrengthVar');
@@ -3870,41 +3732,27 @@
             `;
           }
 
-          // -------------------- C) SÁBADO OPÇÃO A: LONGÃO AO AR LIVRE + PILATES (CHECK-IN TOTALPASS) --------------------
-          if (d.kind === 'sat_outdoor_pilates') {
+          // -------------------- C) SÁBADO OPÇÃO A: SOMENTE LONGÃO DE CORRIDA (PILATES LIVRE) --------------------
+          if (d.kind === 'sat_run_only') {
             const rDone = Boolean(state.completed[d.runBlockId]);
-            const pDone = Boolean(state.completed[d.pilatesBlockId]);
-            const bothDone = rDone && pDone;
             const noteObj = state.notes[d.noteKey] || { metric1: '', metric2: '', text: '' };
             const isNoteOpen = Boolean(state.openNotes[d.noteKey]);
             const hasNote = Boolean(noteObj.metric1 || noteObj.metric2 || noteObj.text);
 
             return `
               <article class="card-enter flex flex-col justify-between rounded-2xl border ${
-                bothDone ? 'border-limeAccent/50 bg-bgCard/95' : 'border-pilatesViolet/40 bg-bgCard'
+                rDone ? 'border-limeAccent/50 bg-bgCard/95' : 'border-runBlue/40 bg-bgCard'
               } p-4 sm:p-5 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle/70 pb-3">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="rounded-lg bg-bgBase border border-borderSubtle px-2.5 py-1 text-xs font-extrabold text-white">
-                      ${d.dayName}
-                    </span>
-                    <span class="rounded-lg border border-pilatesViolet/40 bg-pilatesViolet/15 px-2.5 py-1 text-xs font-bold text-pilatesViolet">
-                      🎟️ 1 Check-in TotalPass: Pilates • Longão Rua
-                    </span>
-                  </div>
-                  <span class="font-mono text-xs font-bold ${bothDone ? 'text-limeAccent' : 'text-slate-400'}">
-                    ${(rDone ? 1 : 0) + (pDone ? 1 : 0)}/2 blocos
-                  </span>
-                </div>
-
-                <!-- BLOCO 1: LONGÃO AO AR LIVRE -->
-                <div class="rounded-xl border ${
-                  rDone ? 'border-runBlue/60 bg-runBlue/10' : 'border-runBlue/30 bg-bgBase/90'
-                } p-3.5 space-y-2.5">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-runBlue">
-                      Bloco 1 • Longão ao Ar Livre (Rua / Parque)
-                    </span>
+                <div class="space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle/70 pb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="rounded-lg bg-bgBase border border-borderSubtle px-2.5 py-1 text-xs font-extrabold text-white">
+                        ${d.dayName}
+                      </span>
+                      <span class="rounded-lg border border-runBlue/40 bg-runBlue/15 px-2.5 py-1 text-xs font-bold text-runBlue">
+                        🏃‍♀️ Corrida 3/3 • Longão ao Ar Livre / Esteira
+                      </span>
+                    </div>
                     <span class="font-mono text-xs font-bold text-white">
                       ${formatKm(d.run.distanceKm)} km • ${d.run.duration}
                     </span>
@@ -3915,12 +3763,12 @@
                     <p class="text-xs text-slate-400">${d.run.subtitle}</p>
                   </div>
 
-                  <div class="rounded-lg border border-runBlue/30 bg-bgCard px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                  <div class="rounded-lg border border-runBlue/30 bg-bgBase px-3 py-2 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span class="block text-[10px] font-bold uppercase text-limeAccent">Pace Alvo Rua (Smartwatch)</span>
+                      <span class="block text-[10px] font-bold uppercase text-limeAccent">Pace Alvo Rua (Smartwatch) • Esteira: ${formatSpeedRange(d.run.mainSpeedRange)}</span>
                       <span class="font-mono text-base sm:text-lg font-black text-white">${formatPaceRangeFromSpeed(d.run.mainSpeedRange)}</span>
                     </div>
-                    <span class="rounded-md bg-bgBase px-2 py-1 font-mono text-[11px] font-bold text-slate-200">${d.run.rpe}</span>
+                    <span class="rounded-md bg-bgCard px-2 py-1 font-mono text-[11px] font-bold text-slate-200">${d.run.rpe}</span>
                   </div>
 
                   ${renderRunnaWorkoutChart(d.run, 'outdoor')}
@@ -3937,53 +3785,22 @@
                     <button
                       type="button"
                       onclick="openWorkoutPlayer(${currentWeekObj.week}, 'sat', '${d.runBlockId}', 'outdoor')"
-                      class="rounded-xl border border-limeAccent/50 bg-limeAccent/15 px-3 py-2 text-xs font-extrabold text-limeAccent hover:bg-limeAccent hover:text-bgBase transition"
+                      class="rounded-xl border border-limeAccent/50 bg-limeAccent/15 px-3 py-2.5 text-xs font-extrabold text-limeAccent hover:bg-limeAccent hover:text-bgBase transition"
                     >
                       ▶️ Iniciar Treino Guiado
                     </button>
                     <button
                       type="button"
                       onclick="toggleBlockComplete('${d.runBlockId}', '${d.run.title} (${d.dayName})')"
-                      class="rounded-xl px-3 py-2 text-xs font-extrabold transition ${
+                      class="rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
                         rDone
                           ? 'bg-runBlue text-bgBase shadow-sm'
-                          : 'border border-runBlue/40 bg-bgCard text-runBlue hover:bg-runBlue hover:text-bgBase'
+                          : 'border border-runBlue/40 bg-bgBase text-runBlue hover:bg-runBlue hover:text-bgBase'
                       }"
                     >
                       ${rDone ? '✓ Longão Concluído' : `Concluir (${formatKm(d.run.distanceKm)} km)`}
                     </button>
                   </div>
-                </div>
-
-                <!-- BLOCO 2: PILATES SÁBADO -->
-                <div class="rounded-xl border ${
-                  pDone ? 'border-pilatesViolet/60 bg-pilatesViolet/15' : 'border-pilatesViolet/35 bg-bgBase/90'
-                } p-3.5 space-y-2.5">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-pilatesViolet">
-                      Bloco 2 • Pilates (Check-in TotalPass)
-                    </span>
-                    <span class="font-mono text-[11px] font-bold text-slate-300">${d.pilates.duration}</span>
-                  </div>
-
-                  <div>
-                    <h4 class="text-sm font-extrabold text-white">${d.pilates.title}</h4>
-                    <p class="text-xs text-slate-400">${d.pilates.focus}</p>
-                  </div>
-
-                  <p class="text-[11px] text-slate-400 italic">💡 ${d.pilates.tip}</p>
-
-                  <button
-                    type="button"
-                    onclick="toggleBlockComplete('${d.pilatesBlockId}', 'Pilates Sábado')"
-                    class="w-full rounded-xl px-3 py-2 text-xs font-extrabold transition ${
-                      pDone
-                        ? 'bg-pilatesViolet text-bgBase shadow-sm'
-                        : 'border border-pilatesViolet/45 bg-bgCard text-pilatesViolet hover:bg-pilatesViolet hover:text-bgBase'
-                    }"
-                  >
-                    ${pDone ? '✓ Pilates Concluído' : 'Concluir Aula de Pilates'}
-                  </button>
                 </div>
 
                 <!-- Notas do Sábado -->
@@ -3996,7 +3813,7 @@
                     } transition"
                   >
                     <span>📝</span>
-                    <span>${hasNote ? 'Ver / Editar Registro do Longão & Pilates' : 'Registrar Pace Real & Notas do Sábado'}</span>
+                    <span>${hasNote ? 'Ver / Editar Registro do Longão' : 'Registrar Pace Real & FC do Longão'}</span>
                   </button>
 
                   ${
@@ -4028,7 +3845,7 @@
                         <textarea
                           rows="2"
                           oninput="updateNoteField('${d.noteKey}', 'text', this.value)"
-                          placeholder="Como foi o longão ao ar livre e o Pilates?"
+                          placeholder="Como foi o longão hoje?"
                           class="w-full rounded-lg border border-borderSubtle bg-bgCard px-2.5 py-1.5 text-xs text-white focus:border-limeAccent focus:outline-none"
                         >${escapeHtml(noteObj.text)}</textarea>
                         <div class="flex justify-end">
@@ -4045,34 +3862,27 @@
             `;
           }
 
-          // -------------------- D) SÁBADO OPÇÃO B: PILATES EXCLUSIVO (CHECK-IN TOTALPASS) --------------------
-          if (d.kind === 'sat_pilates_only') {
-            const pDone = Boolean(state.completed[d.pilatesBlockId]);
+          // -------------------- D) SÁBADO OPÇÃO B: DIA LIVRE / PRÉ-LONGÃO DE DOMINGO --------------------
+          if (d.kind === 'sat_rest_prep') {
             return `
-              <article class="card-enter flex flex-col justify-between rounded-2xl border ${
-                pDone ? 'border-pilatesViolet/60 bg-bgCard/95' : 'border-pilatesViolet/35 bg-bgCard'
-              } p-4 sm:p-5 space-y-4">
+              <article class="card-enter flex flex-col justify-between rounded-2xl border border-borderSubtle bg-bgCard/85 p-4 sm:p-5 space-y-4">
                 <div class="space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle/70 pb-3">
                     <div class="flex flex-wrap items-center gap-2">
                       <span class="rounded-lg bg-bgBase border border-borderSubtle px-2.5 py-1 text-xs font-extrabold text-white">
                         ${d.dayName}
                       </span>
-                      <span class="rounded-lg border border-pilatesViolet/40 bg-pilatesViolet/15 px-2.5 py-1 text-xs font-bold text-pilatesViolet">
-                        🎟️ Check-in TotalPass: Pilates • Pré-Longão
+                      <span class="rounded-lg border border-slate-600/50 bg-slate-800/60 px-2.5 py-1 text-xs font-bold text-slate-300">
+                        🌿 Descanso &amp; Pré-Prova
                       </span>
                     </div>
-                    <span class="font-mono text-xs font-bold text-pilatesViolet">${d.pilates.duration}</span>
+                    <span class="font-mono text-xs text-slate-400">0 km</span>
                   </div>
 
                   <div>
-                    <h3 class="text-sm sm:text-base font-extrabold text-white">${d.pilates.title}</h3>
-                    <p class="text-xs text-slate-400">${d.pilates.focus}</p>
+                    <h3 class="text-sm sm:text-base font-extrabold text-white">${d.title}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mt-1">${d.summary}</p>
                   </div>
-
-                  <p class="text-xs text-slate-300 leading-relaxed">
-                    Como o Longão na esteira fica para amanhã (Domingo), você usa o check-in único de hoje exclusivamente no Pilates e chega com articulações soltas para correr!
-                  </p>
 
                   <div class="rounded-xl border border-borderSubtle bg-bgBase p-3 space-y-2">
                     <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Preparação para Domingo</span>
@@ -4084,10 +3894,10 @@
                           <button
                             type="button"
                             onclick="toggleBlockComplete('${rId}', 'Checklist Sábado')"
-                            class="flex w-full items-center gap-2.5 rounded-lg border border-borderSubtle/70 bg-bgCard px-3 py-2 text-left text-xs transition hover:border-pilatesViolet/50"
+                            class="flex w-full items-center gap-2.5 rounded-lg border border-borderSubtle/70 bg-bgCard px-3 py-2 text-left text-xs transition hover:border-limeAccent/50"
                           >
                             <span class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border ${
-                              checked ? 'border-pilatesViolet bg-pilatesViolet text-bgBase font-black' : 'border-slate-500'
+                              checked ? 'border-limeAccent bg-limeAccent text-bgBase font-black' : 'border-slate-500'
                             }">${checked ? '✓' : ''}</span>
                             <span class="${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${item}</span>
                           </button>
@@ -4096,18 +3906,6 @@
                       .join('')}
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onclick="toggleBlockComplete('${d.pilatesBlockId}', 'Pilates Sábado')"
-                  class="w-full rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
-                    pDone
-                      ? 'bg-pilatesViolet text-bgBase shadow-sm'
-                      : 'border border-pilatesViolet/45 bg-bgBase text-pilatesViolet hover:bg-pilatesViolet hover:text-bgBase'
-                  }"
-                >
-                  ${pDone ? '✓ Pilates Concluído' : 'Concluir Aula de Pilates'}
-                </button>
               </article>
             `;
           }
@@ -4139,7 +3937,7 @@
                           ? 'border-limeAccent/50 bg-limeAccent/15 text-limeAccent'
                           : 'border-runBlue/40 bg-runBlue/15 text-runBlue'
                       } px-2.5 py-1 text-xs font-bold">
-                        ${isRace ? '🏆 Prova Oficial de Rua • Sem uso de TotalPass' : '🎟️ Check-in TotalPass: Academia (Esteira)'}
+                        ${isRace ? '🏆 Prova Oficial de Rua' : '🏃‍♀️ Corrida 3/3 • Longão de Domingo'}
                       </span>
                     </div>
                     <span class="font-mono text-xs font-bold text-white">
@@ -4259,20 +4057,20 @@
           return `
             <article class="card-enter flex flex-col justify-between rounded-2xl border border-borderSubtle bg-bgCard/85 p-4 sm:p-5 space-y-4">
               <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2 border-b border-borderSubtle/70 pb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="rounded-lg bg-bgBase border border-borderSubtle px-2.5 py-1 text-xs font-extrabold text-white">
-                      ${d.dayName}
-                    </span>
-                    <span class="rounded-lg border border-slate-600/50 bg-slate-800/60 px-2.5 py-1 text-xs font-bold text-slate-300">
-                      🌿 Descanso Total &amp; Supercompensação
-                    </span>
-                  </div>
-                  <span class="font-mono text-xs text-slate-400">0 km</span>
+              <div class="flex items-center justify-between gap-2 border-b border-borderSubtle/70 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="rounded-lg bg-bgBase border border-borderSubtle px-2.5 py-1 text-xs font-extrabold text-white">
+                    ${d.dayName}
+                  </span>
+                  <span class="rounded-lg border border-slate-600/50 bg-slate-800/60 px-2.5 py-1 text-xs font-bold text-slate-300">
+                    🌿 Descanso Total &amp; Supercompensação
+                  </span>
                 </div>
+                <span class="font-mono text-xs text-slate-400">0 km</span>
+              </div>
 
-                <h3 class="text-sm sm:text-base font-extrabold text-white">Dia Livre para Recuperação Muscular</h3>
-                <p class="text-xs text-slate-300 leading-relaxed">${d.rest.summary}</p>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">Dia Livre para Recuperação Muscular</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${d.rest.summary}</p>
 
                 <div class="rounded-xl border border-borderSubtle bg-bgBase p-3 space-y-2">
                   <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Checklist de Recuperação</span>
@@ -4317,14 +4115,14 @@
 
       const cycleWeeks = WEEKS_DATA.filter((w) => w.cycle === ovCycle);
       const titlesMap = {
-        '10k': 'Evolução de Volume Semanal • Ciclo 1: Track&Field Cidade Jardim 10K (Sem 1–13)',
-        consolidation: 'Evolução de Volume Semanal • Ciclo 2: Consolidação 10K (Sem 14–35)',
-        half: 'Evolução de Volume Semanal • Ciclo 3: Meia Maratona Venus 21,1K (Sem 36–51)',
+        '10k': 'Evolução de Volume Semanal • Ciclo 1: Track&Field Cidade Jardim 10K (Sem 1–12)',
+        consolidation: 'Evolução de Volume Semanal • Ciclo 2: Consolidação 10K (Sem 13–34)',
+        half: 'Evolução de Volume Semanal • Ciclo 3: Meia Maratona Venus 21,1K (Sem 35–50)',
       };
       const tableTitlesMap = {
-        '10k': 'Mapa Resumido • Ciclo 1: Track&Field Cidade Jardim 10 km (Semanas 1 a 13 • Prova 07/03/2027)',
-        consolidation: 'Mapa Resumido • Ciclo 2: Consolidação 10 km (Semanas 14 a 35 • 08/03 a 08/08/2027)',
-        half: 'Mapa Resumido • Ciclo 3: Meia Maratona Venus 21,1 km (Semanas 36 a 51 • 09/08 a 28/11/2027)',
+        '10k': 'Mapa Resumido • Ciclo 1: Track&Field Cidade Jardim 10 km (Semanas 1 a 12 • Prova 07/03/2027)',
+        consolidation: 'Mapa Resumido • Ciclo 2: Consolidação 10 km (Semanas 13 a 34 • 08/03 a 08/08/2027)',
+        half: 'Mapa Resumido • Ciclo 3: Meia Maratona Venus 21,1 km (Semanas 35 a 50 • 09/08 a 28/11/2027)',
       };
 
       document.getElementById('overviewChartTitle').textContent = titlesMap[ovCycle] || titlesMap['10k'];
